@@ -74,7 +74,7 @@ The fix: open the theme editor and use what is there. Place the review block. Tu
 
 ## Good enough for now: why these pages stay unfinished
 
-Founders get a site up so they can start selling. It's good enough for now, and it usually is. But no one ever specifies how long "now" is. A couple of weeks turns into a couple of years. At the agency, brands came to us for a rebuild after four years live with half a website the whole time. They thought the website was a dead end because it didn't make them money. And it won't, if it stays half finished. Only your most loyal people buy.
+Founders get a site up so they can start selling. It's good enough for now, and it usually is. But no one ever specifies how long "now" is. A couple of weeks turns into a couple of years. I've seen brands come in for a rebuild after four years live with half a website the whole time. They thought the website was a dead end because it didn't make them money. And it won't, if it stays half finished. Only your most loyal people buy.
 
 A half-built page can waste the attention you worked very hard to earn, or pay for. You're running ads, sending emails, landing the brand in stores. Then someone hits the product page and every gap trips a wire. Each one triggers the next, like dominoes, and it's up to you whether they finish where the person buys or where the person leaves. The cost isn't just a missed order. It's more support tickets, fewer repeat purchases, and marketing decisions based on a website that never gave the product a fair chance.
 

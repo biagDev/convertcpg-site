@@ -219,7 +219,7 @@ def home():
 <div class="founder__copy">
 <div class="kicker">A note from the founder</div>
 <blockquote>“I spent ten years rebuilding product pages by hand for Shopify brands. Conviction is that page, built into a theme.”</blockquote>
-<p>I ran ecommerce for a Shopify agency, worked on hundreds of brands, and built and sold my own. The pages that sold told a story and kept the buy button close. Now that's the default. When you email support, you get me.</p>
+<p>I've built Shopify stores since I was 16, worked on hundreds of brands, and built and sold my own. The pages that sold told a story and kept the buy button close. Now that's the default. When you email support, you get me.</p>
 <div class="founder__foot"><div class="sig">Biagio<small>Biagio Mendolia, founder of ConvertCPG</small></div><a href="/about/">Read the full story →</a></div>
 </div>
 </div>
@@ -298,7 +298,7 @@ def about():
 </div>
 <div class="letter__body">
 <p>I built my first online store at 16. I've been doing some version of this ever since.</p>
-<p>I ran ecommerce for a Shopify agency for three years. Hundreds of brands came through. Supplements, skincare, drinks, gadgets, food. I built a DTC brand of my own and sold it. Today I work with CPG founders on one thing: getting more of the people who land on their store to buy.</p>
+<p>I've spent ten years building and fixing Shopify stores for other people's brands. Hundreds of them. Supplements, skincare, drinks, gadgets, food. I built a DTC brand of my own and sold it. Today I work with CPG founders on one thing: getting more of the people who land on their store to buy.</p>
 <p>Over all those stores, the same thing kept happening. A founder picks a beautiful theme. They load their product. The page looks great and sells badly. There's a gallery, a price and a button, and nowhere to make the argument. What this is. Why it's different. Why it's worth the money. What happens if it doesn't work.</p>
 <p>So I'd rebuild the product page by hand. Story first. Proof right next to the claim. Objections answered before anyone asks. A buy button that never leaves the screen and knows what the shopper just read. It worked, over and over, on stores of every size.</p>
 <p>Conviction is that page, built into a theme. So you get it without hiring me to rebuild yours.</p>
@@ -310,7 +310,7 @@ def about():
 <section class="section section--tint">
 <div class="section-head">
 <h2 class="h2" style="max-width:720px;font-size:clamp(32px,3.6vw,48px)">What the approach did before it was a theme.</h2>
-<p style="font-size:14px;color:#6B6B68">Client results from my agency and consulting work. Same brand, before and after a product page rebuild. Not results from the Conviction theme.</p>
+<p style="font-size:14px;color:#6B6B68">Client results from my past work. Same brand, before and after a product page rebuild. Not results from the Conviction theme.</p>
 </div>
 <div class="cases">{cs}</div>
 </section>
