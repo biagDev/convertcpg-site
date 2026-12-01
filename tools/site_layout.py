@@ -30,7 +30,6 @@ NAV = [
     ("Services", "/services/", "services"),
     ("Blog", "/blog/", "blog"),
     ("About", "/about/", "about"),
-    ("Contact", "/#help", "home"),
 ]
 
 
@@ -73,6 +72,7 @@ def header(active=None, cta=("Install the app", LISTING)):
 <a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
 <nav class="site-nav" id="site-nav" aria-label="Main">
 {chr(10).join(links)}
+<a class="pill pill--ghost" href="/#help">Store Locator support</a>
 <a class="pill" href="{cta[1]}">{cta[0]}</a>
 </nav>
 <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
@@ -88,7 +88,6 @@ FOOTER = """<footer class="site-footer">
 <a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
 <a href="/apps/where-to-buy/docs/">Store Locator docs</a>
 <a href="/conviction/">Conviction theme</a>
-<a href="/conviction/support/">Conviction support</a>
 <a href="/services/">Setup and CRO services</a>
 <a href="/about/">About</a>
 <a href="/#help">Contact</a>

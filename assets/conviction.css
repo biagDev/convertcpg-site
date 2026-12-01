@@ -489,3 +489,7 @@ body.has-rail .site-footer{padding-bottom:110px}
 }
 .button{text-align:center;line-height:1.3}
 @media (max-width:640px){.button{padding:10px 22px}}
+.site-nav .pill.pill--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.site-nav .pill.pill--ghost:hover{background:var(--tint);color:var(--ink)}
+.site-nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1180px){.site-nav{gap:2px;font-size:14px}.site-nav a:not(.pill){padding:10px 6px}.site-nav .pill{padding:10px 14px}}
