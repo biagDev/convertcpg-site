@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_layout import head, header, tail, FOOTER, add_clarity  # noqa: E402
+from site_layout import head, header, tail, FOOTER, LISTING, add_clarity  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = "/assets/conviction/img/"
@@ -66,7 +66,7 @@ DIFF = [
 ]
 
 
-def home():
+def conviction_page():
     e = html.escape
     steps = []
     for i, (sec, hint, hl, body, rail, sup, btn, _img) in enumerate(RAIL_STEPS):
@@ -82,7 +82,7 @@ def home():
     for k, a, b in DIFF:
         diff.append(f'<div class="k">{e(k)}</div><div>{e(a)}</div><div class="us">{e(b)}</div>')
     body = f"""<div class="announce">Conviction is in review for the Shopify Theme Store. <a href="/conviction/docs/">Read the docs</a></div>
-{header('home')}
+{header('conviction')}
 <main id="content">
 <section class="hero" data-rail-hide>
 <div class="hero__copy">
@@ -260,9 +260,254 @@ def home():
     jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG",'
               '"legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/","logo":"https://convertcpg.com/assets/brand/convertcpg-mark-512.png",'
               '"email":"support@convertcpg.com","founder":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia"}}</script>\n')
-    write("index.html", head("Conviction · A Shopify theme by ConvertCPG",
-                             "Conviction is a Shopify theme for brands that teach and sell on the same page. Story sections and the Adaptive Conviction Rail. Coming soon to the Shopify Theme Store.",
-                             "/", extra=jsonld) + body + tail())
+    write("conviction/index.html", head("Conviction · A Shopify theme by ConvertCPG",
+                                        "Conviction is a Shopify theme for brands that teach and sell on the same page. Story sections and the Adaptive Conviction Rail. Coming soon to the Shopify Theme Store.",
+                                        "/conviction/", extra=jsonld) + body + tail())
+
+
+# ---------------------------------------------------------------- HOME (company page, app first; 2026-12-01)
+APP_IMG = "/assets/apps/locator/"
+FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFqsEktudF5mVP9ejOATatsoR8jIpyc_XU69UpLYkAUVA4H9FTzPpFqZKhz1RdTMSsAg/exec"
+# value, label, product the request is about (the backend's emails follow it)
+TOPICS = [
+    ("question", "Question about the app", "ConvertCPG Store Locator"),
+    ("setup", "Help setting up the app", "ConvertCPG Store Locator"),
+    ("demo", "Free demo for my brand", "ConvertCPG Store Locator"),
+    ("audit", "Conversion audit of my store", "ConvertCPG"),
+    ("next", "News on the next app", "ConvertCPG"),
+    ("other", "Something else", "ConvertCPG"),
+]
+APP_STEPS = [
+    ("Add your stores", "Add them one by one or upload a spreadsheet. Each store is placed on the map for you. No map account or API key.", "admin-home.jpg",
+     "The app's home page in the Shopify admin: the setup guide with all five steps done, and 306 stores across 7 retailers"),
+    ("Pick what each retailer sells", "Tick the products each retailer carries once. Every store of that retailer follows, so shoppers only see stores that stock what they want.", "admin-products.jpg",
+     "The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product"),
+    ("Show it on your store", "A store finder on your Where to buy page and “Find it at” on your product pages, added from your theme editor. No code.", "find-it-at.jpg",
+     "A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button"),
+]
+
+HOME_CSS = """<style>
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px var(--gutter,32px) 64px;max-width:1280px;margin:0 auto}
+.home-hero h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.018em}
+.home-hero .lead{margin:22px 0 0}
+.home-hero .buttons{margin-top:30px}
+.home-hero__micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
+.home-hero__micro span::before{content:"✓ ";color:var(--sand-text)}
+.shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -28px rgba(20,20,18,.35);background:var(--paper)}
+.shot img{display:block;width:100%;height:auto}
+.app-steps{display:grid;gap:72px}
+.app-step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.app-step:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.app-step:nth-child(even) .app-step__copy{order:2}
+.app-step small{font-family:var(--serif);font-size:22px;color:var(--sand-text)}
+.app-step h3{margin:8px 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.app-step p{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
+.help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.help__side p{margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--text-2)}
+.help-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.help-form .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}
+.help-form .field--full{grid-column:1/-1}
+.help-form select{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;font-size:16px;color:inherit}
+.help-form select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.help-form .field textarea{min-height:130px}
+.help-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.help-form button{justify-self:start}
+.help-msg{grid-column:1/-1;margin:0;padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.5}
+.help-msg--err{background:#FBEAE7;color:#8A2A1B}
+.help-thanks{padding:32px;border-radius:18px;background:var(--tint)}
+.help-thanks h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:30px}
+.help-thanks p{margin:0;font-size:16px;line-height:1.6;color:var(--text-2)}
+.founder-home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.founder-home .portrait{position:relative}
+.founder-home .letter__body{display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--text-2)}
+.founder-home h2{margin:0 0 6px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.next article{display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.next small{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--sand-text)}
+.next h3{margin:0;font-family:var(--serif);font-weight:400;font-size:30px}
+.next p{margin:0;font-size:16px;line-height:1.65;color:var(--text-2)}
+.next a{margin-top:auto;font-weight:500}
+.svc-mini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.svc-mini .process{grid-template-columns:1fr 1fr}
+@media (max-width:900px){
+.home-hero,.app-step,.app-step:nth-child(even),.help,.founder-home,.svc-mini,.next{grid-template-columns:minmax(0,1fr);gap:32px}
+.home-hero{padding:40px 16px 40px}
+.app-step:nth-child(even) .app-step__copy{order:0}
+.app-steps{gap:56px}
+.help-form{grid-template-columns:minmax(0,1fr);padding:22px}
+.help-form button{justify-self:stretch}
+.home-hero .buttons .button{width:100%}
+.founder-home .portrait img{max-width:360px}
+.svc-mini .process{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+"""
+
+HOME_JS = """<script>
+(function () {
+  var form = document.getElementById('help-form');
+  if (!form) return;
+  var err = document.getElementById('help-error');
+  var send = document.getElementById('help-send');
+  var topic = form.elements.topic;
+  function v(n) { return form.elements[n].value.trim(); }
+  function showError(msg) { err.innerHTML = msg; err.hidden = false; }
+  // Buttons elsewhere on the page that open the form on a topic ("Book a free demo").
+  document.querySelectorAll('[data-topic-link]').forEach(function (a) {
+    a.addEventListener('click', function () { topic.value = a.getAttribute('data-topic-link'); });
+  });
+  if (location.hash === '#demo') topic.value = 'demo';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var missing = ['name', 'email', 'store', 'message'].filter(function (n) { return !v(n); });
+    if (missing.length) {
+      showError('Please fill in: ' + missing.map(function (n) { return form.elements[n].getAttribute('data-label'); }).join(', ') + '.');
+      form.elements[missing[0]].focus();
+      return;
+    }
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v('email'))) { showError('Please check your email address.'); form.elements.email.focus(); return; }
+    if (form.elements.website.value) return;
+    var opt = topic.options[topic.selectedIndex];
+    send.disabled = true; send.textContent = 'Sending...';
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name: v('name'), email: v('email'), store: v('store'),
+        theme: opt.getAttribute('data-product'), subject: opt.text,
+        description: v('message'), presale: topic.value === 'demo' || topic.value === 'audit',
+        files: [], page: location.href, website: form.elements.website.value
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error('failed');
+      document.getElementById('help-thanks-email').textContent = v('email');
+      form.hidden = true;
+      var t = document.getElementById('help-thanks'); t.hidden = false; t.focus();
+    }).catch(function () {
+      showError('Something went wrong sending your message. Please try again, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.');
+    }).then(function () { send.disabled = false; send.textContent = 'Send'; });
+  });
+})();
+</script>
+"""
+
+
+def home():
+    e = html.escape
+    steps = "".join(f"""<div class="app-step">
+<div class="app-step__copy"><small>0{i+1}</small><h3>{e(t)}</h3><p>{e(d)}</p></div>
+<figure class="shot"><img src="{APP_IMG}{img}" alt="{e(alt)}" width="1600" height="900" loading="lazy"></figure>
+</div>""" for i, (t, d, img, alt) in enumerate(APP_STEPS))
+    options = "".join(f'<option value="{v}" data-product="{e(p)}">{e(l)}</option>' for v, l, p in TOPICS)
+    body = f"""{header('home')}
+<main id="content">
+<section class="home-hero" id="app">
+<div>
+<div class="kicker">New on the Shopify App Store</div>
+<h1>Show shoppers where to buy you in stores.</h1>
+<p class="lead">ConvertCPG Store Locator is a store finder for brands sold in grocery, pharmacy and specialty retail. Shoppers search by ZIP code, city or their location and see the nearest stores that carry the product they want.</p>
+<div class="buttons"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="#help" data-topic-link="demo">Book a free demo</a></div>
+<div class="home-hero__micro"><span>Free plan</span><span>No map account or API key</span><span>US, Canada and Mexico</span></div>
+</div>
+<figure class="shot"><img src="{APP_IMG}finder.jpg" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
+</section>
+
+<section class="section section--tint">
+<div class="section-head">
+<h2 class="h2" style="max-width:640px">Live in five steps.</h2>
+<p>A setup guide in the app walks you through them and ticks each one off once shoppers can see it.</p>
+</div>
+<div class="app-steps">{steps}</div>
+<div class="buttons" style="margin-top:56px"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/docs/">Read the docs</a></div>
+</section>
+
+<section class="section" id="help">
+<div class="help">
+<div class="help__side">
+<div class="kicker kicker--plain" style="margin-bottom:16px">Need help?</div>
+<h2 class="h2" style="margin:0 0 20px">Ask the person who built it.</h2>
+<p>Questions about the app, help with setup, or a free demo for your brand. I read every message myself and reply within one business day.</p>
+<p>Already installed? Chat with us from inside the app, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.</p>
+</div>
+<div>
+<form id="help-form" class="help-form" novalidate data-endpoint="{FORM_ENDPOINT}">
+<label class="field field--full"><span>What do you need?</span><select name="topic">{options}</select></label>
+<label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required data-label="Name"></label>
+<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required data-label="Email"></label>
+<label class="field field--full"><span>Your store</span><input type="text" name="store" inputmode="url" required placeholder="yourbrand.com" data-label="Your store"></label>
+<label class="field field--full"><span>Message</span><textarea name="message" required data-label="Message"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="help-error" class="help-msg help-msg--err" role="alert" hidden></p>
+<button class="button" type="submit" id="help-send">Send</button>
+</form>
+<div id="help-thanks" class="help-thanks" tabindex="-1" hidden><h3>Got it. Thank you.</h3><p>A copy is on its way to <span id="help-thanks-email"></span>. I reply within one business day, Monday to Friday.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section section--tint">
+<div class="founder-home">
+<figure class="portrait" style="margin:0">
+<img src="{IMG}biagio-portrait.jpg" alt="Biagio Mendolia" width="960" height="1200" loading="lazy">
+<figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG</span></figcaption>
+</figure>
+<div>
+<div class="kicker kicker--plain" style="margin-bottom:16px">Who builds this</div>
+<h2 class="h2">Hi, I'm Biagio.</h2>
+<div class="letter__body">
+<p>I built my first online store at 16. I've spent the ten years since building and fixing Shopify stores for other people's brands. Hundreds of them. Supplements, skincare, drinks, food. I built a DTC brand of my own and sold it.</p>
+<p>ConvertCPG makes Shopify apps and themes for CPG brands. Each one is something I kept doing by hand for clients, built so you can have it without hiring me.</p>
+<p>When you write in, you get me.</p>
+<div class="sig" style="padding-top:4px">Biagio<small>Biagio Mendolia, founder</small></div>
+<p style="margin-top:8px"><a href="/about/">More about me →</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section--ink">
+<div class="svc-mini">
+<div>
+<div class="kicker kicker--plain" style="color:var(--sand)">Done for you</div>
+<h2 class="h2" style="margin:14px 0 20px">Want more of your visitors to buy?</h2>
+<p style="margin:0 0 28px;font-size:17px;line-height:1.65;color:#D8D6D0">I also rebuild CPG stores for conversion. We find where your store loses sales, then restructure the pages that matter.</p>
+<div class="buttons"><a class="button button--light" href="/services/">See services and results</a><a class="button button--outline-light" href="/services/#call">Book a free audit</a></div>
+</div>
+<div class="process">
+<div><b>01</b><h3>Audit</h3><p>Find exactly where your store loses conversions and revenue.</p></div>
+<div><b>02</b><h3>Rebuild</h3><p>Restructure the store for the traffic you already pay for.</p></div>
+<div><b>03</b><h3>Offers and bundles</h3><p>Offer stacking and bundle logic to lift order value.</p></div>
+<div><b>04</b><h3>30-day check</h3><p>Review the data, tune further, lock in the result.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2 class="h2">Coming next.</h2><p>Two more ways to help a CPG product page sell.</p></div>
+<div class="next">
+<article><small>Shopify theme · In review</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. In review for the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
+<article><small>Shopify app · In development</small><h3>A product page app for CPG</h3><p>Our second app, built to turn more product page visitors into buyers on any theme.</p><a href="#help" data-topic-link="next">Tell me when it launches →</a></article>
+</div>
+</section>
+
+<section class="final">
+<h2>Show shoppers where to buy you.</h2>
+<p>Free plan available. A setup guide walks you through every step.</p>
+<div class="buttons" style="justify-content:center"><a class="button button--light" href="{LISTING}">Install on Shopify</a><a class="button button--outline-light" href="#help" data-topic-link="demo">Book a free demo</a></div>
+</section>
+</main>
+"""
+    jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
+              '{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG",'
+              '"legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/","logo":"https://convertcpg.com/assets/brand/convertcpg-mark-512.png",'
+              '"email":"support@convertcpg.com","founder":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia"}},'
+              '{"@type":"SoftwareApplication","name":"ConvertCPG Store Locator","applicationCategory":"BusinessApplication","operatingSystem":"Shopify",'
+              '"url":"' + LISTING + '","publisher":{"@id":"https://convertcpg.com/#org"},'
+              '"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}]}</script>\n')
+    write("index.html", head("ConvertCPG · Store locator and conversion tools for CPG brands on Shopify",
+                             "ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.",
+                             "/", og_image=APP_IMG + "finder.jpg", extra=jsonld + HOME_CSS) + body + FOOTER + HOME_JS + "</body>\n</html>\n")
 
 
 # ---------------------------------------------------------------- ABOUT
@@ -323,7 +568,7 @@ def about():
 
 <section class="cta-band">
 <h2>See the page I kept building by hand.</h2>
-<div class="buttons"><a class="button button--light" href="/#rail">See how it works</a><a class="button button--outline-light" href="/conviction/support/">Ask me a question</a></div>
+<div class="buttons"><a class="button button--light" href="/conviction/#rail">See how it works</a><a class="button button--outline-light" href="/conviction/support/">Ask me a question</a></div>
 </section>
 </main>
 """
@@ -484,7 +729,7 @@ def services():
               '"legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/services/","logo":"https://convertcpg.com/assets/convert-cpg.png",'
               '"image":"https://convertcpg.com/og-image.jpg","description":"Shopify conversion rate optimization for CPG brands. Website restructuring that lifts CVR and AOV.",'
               '"serviceType":"Conversion rate optimization for Shopify stores","areaServed":"Worldwide"}</script>\n')
-    foot = FOOTER.replace('<a href="/services/">Setup and CRO services</a>', '<a href="/">Conviction, our Shopify theme</a>')
+    foot = FOOTER
     write("services/index.html", head("ConvertCPG · Shopify Conversion Rate Optimization for CPG Brands",
                                       "Shopify conversion rate optimization for CPG brands. Website restructuring that lifts CVR and AOV. Book a free audit.",
                                       "/services/", og_image="/og-image.jpg", extra=jsonld) + body + foot + "</body>\n</html>\n")
@@ -512,6 +757,7 @@ def docs_header():
 
 if __name__ == "__main__":
     home()
+    conviction_page()
     about()
     faq()
     services()

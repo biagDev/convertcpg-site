@@ -22,14 +22,15 @@ def add_clarity(page):
     return page.replace("</head>", CLARITY + "</head>", 1)
 
 
+LISTING = "https://apps.shopify.com/convertcpg-where-to-buy"
+
 NAV = [
-    ("The Rail", "/#rail", "home"),
-    ("Demos", "/#demos", "home"),
-    ("Docs", "/conviction/docs/", "docs"),
-    ("FAQ", "/conviction/faq/", "faq"),
-    ("Support", "/conviction/support/", "support"),
+    ("Store Locator", "/#app", "home"),
+    ("Conviction", "/conviction/", "conviction"),
+    ("Services", "/services/", "services"),
     ("Blog", "/blog/", "blog"),
     ("About", "/about/", "about"),
+    ("Contact", "/#help", "home"),
 ]
 
 
@@ -62,7 +63,7 @@ def head(title, description, path, og_image="/assets/conviction/img/sowfield-her
 """
 
 
-def header(active=None, cta=("Read the docs", "/conviction/docs/")):
+def header(active=None, cta=("Install the app", LISTING)):
     links = []
     for label, href, key in NAV:
         cur = ' aria-current="page"' if key == active and not href.startswith("/#") else ""
@@ -82,14 +83,15 @@ def header(active=None, cta=("Read the docs", "/conviction/docs/")):
 
 FOOTER = """<footer class="site-footer">
 <div class="site-footer__top">
-<div><div class="site-footer__brand">ConvertCPG</div><div>Makers of Conviction, a Shopify theme for brands that teach and sell on the same page.</div></div>
+<div><div class="site-footer__brand">ConvertCPG</div><div>Shopify apps and themes for CPG brands.</div></div>
 <div class="site-footer__links">
-<a href="/">Conviction</a>
-<a href="/conviction/docs/">Documentation</a>
-<a href="/conviction/faq/">FAQ</a>
-<a href="/conviction/support/">Support</a>
-<a href="/about/">About</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/conviction/support/">Conviction support</a>
 <a href="/services/">Setup and CRO services</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp. ConvertCPG is a Shopify Partner.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>

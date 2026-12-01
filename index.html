@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conviction · A Shopify theme by ConvertCPG</title>
-<meta name="description" content="Conviction is a Shopify theme for brands that teach and sell on the same page. Story sections and the Adaptive Conviction Rail. Coming soon to the Shopify Theme Store.">
+<title>ConvertCPG · Store locator and conversion tools for CPG brands on Shopify</title>
+<meta name="description" content="ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.">
 <link rel="canonical" href="https://convertcpg.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConvertCPG">
-<meta property="og:title" content="Conviction · A Shopify theme by ConvertCPG">
-<meta property="og:description" content="Conviction is a Shopify theme for brands that teach and sell on the same page. Story sections and the Adaptive Conviction Rail. Coming soon to the Shopify Theme Store.">
+<meta property="og:title" content="ConvertCPG · Store locator and conversion tools for CPG brands on Shopify">
+<meta property="og:description" content="ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.">
 <meta property="og:url" content="https://convertcpg.com/">
-<meta property="og:image" content="https://convertcpg.com/assets/conviction/img/sowfield-hero.jpg">
+<meta property="og:image" content="https://convertcpg.com/assets/apps/locator/finder.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -21,7 +21,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/conviction.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG","legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/","logo":"https://convertcpg.com/assets/brand/convertcpg-mark-512.png","email":"support@convertcpg.com","founder":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG","legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/","logo":"https://convertcpg.com/assets/brand/convertcpg-mark-512.png","email":"support@convertcpg.com","founder":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia"}},{"@type":"SoftwareApplication","name":"ConvertCPG Store Locator","applicationCategory":"BusinessApplication","operatingSystem":"Shopify","url":"https://apps.shopify.com/convertcpg-where-to-buy","publisher":{"@id":"https://convertcpg.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}]}</script>
+<style>
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px var(--gutter,32px) 64px;max-width:1280px;margin:0 auto}
+.home-hero h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.018em}
+.home-hero .lead{margin:22px 0 0}
+.home-hero .buttons{margin-top:30px}
+.home-hero__micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
+.home-hero__micro span::before{content:"✓ ";color:var(--sand-text)}
+.shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -28px rgba(20,20,18,.35);background:var(--paper)}
+.shot img{display:block;width:100%;height:auto}
+.app-steps{display:grid;gap:72px}
+.app-step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.app-step:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.app-step:nth-child(even) .app-step__copy{order:2}
+.app-step small{font-family:var(--serif);font-size:22px;color:var(--sand-text)}
+.app-step h3{margin:8px 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.app-step p{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
+.help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.help__side p{margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--text-2)}
+.help-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.help-form .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}
+.help-form .field--full{grid-column:1/-1}
+.help-form select{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;font-size:16px;color:inherit}
+.help-form select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.help-form .field textarea{min-height:130px}
+.help-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.help-form button{justify-self:start}
+.help-msg{grid-column:1/-1;margin:0;padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.5}
+.help-msg--err{background:#FBEAE7;color:#8A2A1B}
+.help-thanks{padding:32px;border-radius:18px;background:var(--tint)}
+.help-thanks h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:30px}
+.help-thanks p{margin:0;font-size:16px;line-height:1.6;color:var(--text-2)}
+.founder-home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.founder-home .portrait{position:relative}
+.founder-home .letter__body{display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--text-2)}
+.founder-home h2{margin:0 0 6px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.next article{display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.next small{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--sand-text)}
+.next h3{margin:0;font-family:var(--serif);font-weight:400;font-size:30px}
+.next p{margin:0;font-size:16px;line-height:1.65;color:var(--text-2)}
+.next a{margin-top:auto;font-weight:500}
+.svc-mini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.svc-mini .process{grid-template-columns:1fr 1fr}
+@media (max-width:900px){
+.home-hero,.app-step,.app-step:nth-child(even),.help,.founder-home,.svc-mini,.next{grid-template-columns:minmax(0,1fr);gap:32px}
+.home-hero{padding:40px 16px 40px}
+.app-step:nth-child(even) .app-step__copy{order:0}
+.app-steps{gap:56px}
+.help-form{grid-template-columns:minmax(0,1fr);padding:22px}
+.help-form button{justify-self:stretch}
+.home-hero .buttons .button{width:100%}
+.founder-home .portrait img{max-width:360px}
+.svc-mini .process{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -32,211 +87,189 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="announce">Conviction is in review for the Shopify Theme Store. <a href="/conviction/docs/">Read the docs</a></div>
 <header class="site-header">
 <div class="site-header__inner">
 <a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
 <nav class="site-nav" id="site-nav" aria-label="Main">
-<a href="/#rail">The Rail</a>
-<a href="/#demos">Demos</a>
-<a href="/conviction/docs/">Docs</a>
-<a href="/conviction/faq/">FAQ</a>
-<a href="/conviction/support/">Support</a>
+<a href="/#app">Store Locator</a>
+<a href="/conviction/">Conviction</a>
+<a href="/services/">Services</a>
 <a href="/blog/">Blog</a>
 <a href="/about/">About</a>
-<a class="pill" href="/conviction/docs/">Read the docs</a>
+<a href="/#help">Contact</a>
+<a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy">Install the app</a>
 </nav>
 <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
 </div>
 </header>
 
 <main id="content">
-<section class="hero" data-rail-hide>
-<div class="hero__copy">
-<div class="kicker">Conviction · A Shopify theme</div>
-<h1>The product page that makes the case.</h1>
-<p class="lead">Conviction turns your product page into a story, section by section. Its Rail keeps Add to cart on screen and changes the message as shoppers read.</p>
-<div class="buttons"><span class="button button--soon" aria-disabled="true">Coming soon to the Shopify Theme Store</span><a class="button button--ghost" href="#rail">Watch the Rail work</a></div>
-<div class="hero__micro"><span>One-time purchase on the Shopify Theme Store</span><span>Free updates</span><span>Support from the founder</span></div>
-</div>
-<div class="mock" aria-label="Example product page built with Conviction" role="img">
-<div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">sowfield-wellness.myshopify.com/products/daily-foundation</span></div>
-<div class="mock__body">
-<img src="/assets/conviction/img/daily-foundation.jpg" alt="" width="967" height="1200">
-<div class="mock__info">
-<div class="mock__brand">Sowfield</div>
-<div class="mock__title">Daily Foundation</div>
-<div>One scoop every morning. Every dose on the label.</div>
-<div class="mock__price">$64 <small>$2.13 per serving</small></div>
-<div style="font-size:11px;color:#6B6B68">Flavor: Unflavored</div>
-<div class="chips"><span class="chip chip--on">Unflavored</span><span class="chip">Citrus</span><span class="chip">Cacao</span></div>
-<div class="mock__atc">Add to cart</div>
-</div>
-</div>
-<div class="rail-demo"><div><strong>One scoop replaces six bottles.</strong><span>Reading: The difference</span></div><em>Add to cart · $64</em></div>
-<div class="mock__tag">The Rail: its message follows the story</div>
-</div>
-</section>
-
-<section class="strip" aria-label="Conviction in numbers" data-rail="Fifteen story sections. Zero apps needed." data-rail-sub="Built into the theme">
-<div><b>15</b><span>story sections built for product pages</span></div>
-<div><b>0</b><span>apps needed for the Rail, bundle tiers or stories</span></div>
-<div><b>92+</b><span>mobile Lighthouse performance on both demo product pages</span></div>
-<div><b>10 yrs</b><span>of Shopify conversion work behind every section</span></div>
-</section>
-
-<section class="section manifesto" data-rail="Your page has to sell the product." data-rail-sub="Not just look good">
-<div class="rule" aria-hidden="true"></div>
-<h2 class="h2">Most themes sell the look. Your product page has to sell the product.</h2>
-<p>A gallery, a price and a button can't explain why yours is worth it. Conviction gives every product page room to make the argument: what it is, why it's different, the proof, and the answer to every doubt.</p>
-</section>
-
-<section class="section" style="padding-top:0" aria-label="Conviction compared with a typical theme" data-rail="Claim, proof, objection, offer." data-rail-sub="The difference">
-<div class="diff"><div class="head" aria-hidden="true"></div><div class="head">A typical theme</div><div class="head us">Conviction</div><div class="k">Product page</div><div>Gallery, price, button, and a description nobody opens.</div><div class="us">A story that runs claim, proof, objection, offer.</div><div class="k">Sticky cart</div><div>Says “Add to cart” forever, whatever the shopper is reading.</div><div class="us">The Rail changes its message to match the section on screen.</div><div class="k">Bundles</div><div>Another app, another monthly bill, another script.</div><div class="us">Native bundle tiers with real savings and per-unit prices.</div><div class="k">Proof</div><div>Trust badges pasted at the bottom of the page.</div><div class="us">Stats, sources and reviews placed next to the claim they back.</div><div class="k">Urgency</div><div>Countdown timers and “12 people are viewing this.”</div><div class="us">None. Persuasion by the product’s real story.</div></div>
-</section>
-
-<section class="section section--ink" id="rail" data-rail="You're looking at one right now." data-rail-sub="This bar is a Conviction Rail">
-<div class="rail-section">
+<section class="home-hero" id="app">
 <div>
-<div class="kicker">The Adaptive Conviction Rail</div>
-<h2 class="h2" style="margin-top:22px">A buy button that knows what they just read.</h2>
-<p class="lead" style="margin-top:22px">The Rail appears once the buy box scrolls away. As each story section crosses the screen, its message changes to match. Its button adds the exact variant, quantity and plan picked in the buy box. Tap a section to see it change.</p>
-<ul class="rail-steps"><li><button type="button" data-rail-step aria-pressed="false" data-section="Story chapter" data-headline="Why we built Sowfield." data-body="Six bottles on the counter and no idea what was in them. So we made one scoop with every dose printed." data-rail-text="One scoop, every morning." data-support="Daily Foundation · $64" data-button="Add to cart"><span class="n">01</span><span class="t"><b>Story chapter</b><span>The opening claim</span></span><span class="on" aria-hidden="true">On screen</span></button></li><li><button type="button" data-rail-step aria-pressed="true" data-section="Ingredients" data-headline="Every ingredient, with its dose." data-body="Nothing hidden behind a proprietary blend. Each card shows the amount and why it is there." data-rail-text="Every dose on the label." data-support="Daily Foundation · $64" data-button="Add to cart"><span class="n">02</span><span class="t"><b>Ingredients</b><span>Proof, with doses and sources</span></span><span class="on" aria-hidden="true">On screen</span></button></li><li><button type="button" data-rail-step aria-pressed="false" data-section="Stats" data-headline="Every batch, tested." data-body="Large numbers with a source line under each, so the claim and the proof sit together." data-rail-text="Tested batch by batch." data-support="Certificates on every batch page" data-button="Add to cart"><span class="n">03</span><span class="t"><b>Stats</b><span>Numbers with sources</span></span><span class="on" aria-hidden="true">On screen</span></button></li><li><button type="button" data-rail-step aria-pressed="false" data-section="Reverse risk" data-headline="Try it for 60 days." data-body="Your guarantee, returns and shipping promises in one place, right before the decision." data-rail-text="Love it or your money back." data-support="Pause or cancel any time" data-button="Subscribe and save"><span class="n">04</span><span class="t"><b>Reverse risk</b><span>Removes the last doubt</span></span><span class="on" aria-hidden="true">On screen</span></button></li></ul>
+<div class="kicker">New on the Shopify App Store</div>
+<h1>Show shoppers where to buy you in stores.</h1>
+<p class="lead">ConvertCPG Store Locator is a store finder for brands sold in grocery, pharmacy and specialty retail. Shoppers search by ZIP code, city or their location and see the nearest stores that carry the product they want.</p>
+<div class="buttons"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="#help" data-topic-link="demo">Book a free demo</a></div>
+<div class="home-hero__micro"><span>Free plan</span><span>No map account or API key</span><span>US, Canada and Mexico</span></div>
 </div>
-<div class="phone" aria-live="polite">
-<div class="phone__screen">
-<div class="phone__img"><img src="/assets/conviction/img/story-chapter.jpg" alt="" loading="lazy" class=""><img src="/assets/conviction/img/ingredients.jpg" alt="" loading="lazy" class="is-on"><img src="/assets/conviction/img/batch-testing.jpg" alt="" loading="lazy" class=""><img src="/assets/conviction/img/morning-glass.jpg" alt="" loading="lazy" class=""></div>
-<div class="phone__copy"><small data-f="section">Ingredients</small><b data-f="headline">Every ingredient, with its dose.</b><p data-f="body">Nothing hidden behind a proprietary blend. Each card shows the amount and why it is there.</p></div>
-<div class="rail-demo"><div><strong data-f="rail">Every dose on the label.</strong><span data-f="support">Daily Foundation · $64</span></div><em data-f="button">Add to cart</em></div>
-</div>
-</div>
-</div>
+<figure class="shot"><img src="/assets/apps/locator/finder.jpg" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
 </section>
 
-<section class="section" id="sections" data-rail="Fifteen ways to make the argument." data-rail-sub="Story sections">
+<section class="section section--tint">
 <div class="section-head">
-<div><div class="kicker">Story sections</div><h2 class="h2" style="margin-top:18px;max-width:760px">Fifteen ways to make the argument.</h2></div>
-<p>Stack them inside a product story or use them on any page. Start from a Supplement or Tech story, then swap in your copy. Connect any field to a metafield and each product tells its own story.</p>
+<h2 class="h2" style="max-width:640px">Live in five steps.</h2>
+<p>A setup guide in the app walks you through them and ticks each one off once shoppers can see it.</p>
 </div>
-<div class="modules"><div class="module"><small>01</small><b>Story chapter</b><span>One moment of the story, with image and link.</span></div><div class="module"><small>02</small><b>Story sequence</b><span>Numbered steps, or pinned on scroll.</span></div><div class="module"><small>03</small><b>Ingredients</b><span>Name, role, amount, benefit and source.</span></div><div class="module"><small>04</small><b>Difference</b><span>“The usual way” next to “Our way”.</span></div><div class="module"><small>05</small><b>Why grid</b><span>Icon, heading and text in 2 to 4 columns.</span></div><div class="module"><small>06</small><b>Why for you</b><span>“If you’re… then this is for you.”</span></div><div class="module"><small>07</small><b>Stats</b><span>Large numbers with labels and sources.</span></div><div class="module"><small>08</small><b>Testimonial</b><span>A review carousel with ratings.</span></div><div class="module"><small>09</small><b>Press</b><span>Press logos with short quotes.</span></div><div class="module"><small>10</small><b>Customer photos</b><span>A lightbox grid with “Shop the look”.</span></div><div class="module"><small>11</small><b>Comparison table</b><span>You against up to 3 competitors.</span></div><div class="module"><small>12</small><b>FAQ</b><span>Filterable accordions, with a jump to buy.</span></div><div class="module"><small>13</small><b>Reverse risk</b><span>Guarantee, returns and shipping promises.</span></div><div class="module"><small>14</small><b>Founder note</b><span>Portrait, letter, video and signature.</span></div><div class="module"><small>15</small><b>Manifesto</b><span>One large statement, plain or dark.</span></div></div>
+<div class="app-steps"><div class="app-step">
+<div class="app-step__copy"><small>01</small><h3>Add your stores</h3><p>Add them one by one or upload a spreadsheet. Each store is placed on the map for you. No map account or API key.</p></div>
+<figure class="shot"><img src="/assets/apps/locator/admin-home.jpg" alt="The app&#x27;s home page in the Shopify admin: the setup guide with all five steps done, and 306 stores across 7 retailers" width="1600" height="900" loading="lazy"></figure>
+</div><div class="app-step">
+<div class="app-step__copy"><small>02</small><h3>Pick what each retailer sells</h3><p>Tick the products each retailer carries once. Every store of that retailer follows, so shoppers only see stores that stock what they want.</p></div>
+<figure class="shot"><img src="/assets/apps/locator/admin-products.jpg" alt="The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product" width="1600" height="900" loading="lazy"></figure>
+</div><div class="app-step">
+<div class="app-step__copy"><small>03</small><h3>Show it on your store</h3><p>A store finder on your Where to buy page and “Find it at” on your product pages, added from your theme editor. No code.</p></div>
+<figure class="shot"><img src="/assets/apps/locator/find-it-at.jpg" alt="A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button" width="1600" height="900" loading="lazy"></figure>
+</div></div>
+<div class="buttons" style="margin-top:56px"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/docs/">Read the docs</a></div>
 </section>
 
-<section class="section section--tint" id="demos" data-rail="Two presets. Two real stores." data-rail-sub="Conviction and Verity">
-<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:48px">
-<div class="kicker kicker--plain">Two presets, two demo stores</div>
-<h2 class="h2">See it on a real store.</h2>
-<p class="lead" style="margin:0 auto">Every preset installs exactly like its demo. The live demos open when Conviction launches.</p>
+<section class="section" id="help">
+<div class="help">
+<div class="help__side">
+<div class="kicker kicker--plain" style="margin-bottom:16px">Need help?</div>
+<h2 class="h2" style="margin:0 0 20px">Ask the person who built it.</h2>
+<p>Questions about the app, help with setup, or a free demo for your brand. I read every message myself and reply within one business day.</p>
+<p>Already installed? Chat with us from inside the app, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.</p>
 </div>
-<div class="demos">
-<article class="demo">
-<img src="/assets/conviction/img/northform-hero.jpg" alt="Northform demo store: a graphite keyboard on a desk" loading="lazy" style="object-position:50% 72%">
-<div class="demo__body">
-<div class="demo__top"><h3 class="sans">Conviction</h3><span class="tag">Electronics</span></div>
-<p>Graphite, steel and clean sans-serif headings. Built for devices, hardware and technical products. Demo store: Northform.</p>
-<span class="button button--soon" aria-disabled="true">Demo coming soon</span>
-</div>
-</article>
-<article class="demo">
-<img src="/assets/conviction/img/sowfield-hero.jpg" alt="Sowfield demo store: a Daily Foundation canister and a green drink on a kitchen counter" loading="lazy">
-<div class="demo__body">
-<div class="demo__top"><h3>Verity</h3><span class="tag">Wellness</span></div>
-<p>Warm sand, moss and editorial serif headings. Built for supplements, wellness and ingredient-led products. Demo store: Sowfield.</p>
-<span class="button button--soon" aria-disabled="true">Demo coming soon</span>
-</div>
-</article>
-</div>
-</section>
-
-<section class="section" data-rail="Built and shot like real brands." data-rail-sub="The demo stores">
-<div class="section-head">
-<h2 class="h2" style="max-width:760px">Two brands, built and shot like real ones.</h2>
-<p>Every product, photo and story section on the demos is set up the way a merchant would do it, in the theme editor.</p>
-</div>
-<div class="mosaic">
-<img class="tall" src="/assets/conviction/img/sowfield-counter.jpg" alt="Sowfield canister on a kitchen counter" loading="lazy">
-<img src="/assets/conviction/img/northform-typing.jpg" alt="Typing on a Northform keyboard" loading="lazy">
-<img src="/assets/conviction/img/sowfield-set.jpg" alt="Sowfield canister and tin together" loading="lazy">
-<img class="wide" src="/assets/conviction/img/northform-desk.jpg" alt="A Northform desk setup from above" loading="lazy">
-</div>
-</section>
-
-<section class="section" style="padding-top:0" data-rail="The selling features, built in." data-rail-sub="No extra apps">
-<div class="included">
-<div style="display:flex;flex-direction:column;gap:20px">
-<div class="kicker">Everything included</div>
-<h2 class="h2">The selling features, built in.</h2>
-<p class="lead">No extra apps for the things every product page needs. Fewer scripts, fewer monthly bills.</p>
-</div>
-<div class="included__cols">
-<div><h3>Selling</h3><ul><li>Bundle tiers with savings</li><li>Subscriptions via selling plans</li><li>Color and image swatches</li><li>Unit pricing</li><li>Shop Pay Installments</li><li>Accelerated checkout</li><li>Gift cards with recipient</li><li>Local pickup</li></ul></div>
-<div><h3>Store</h3><ul><li>Cart drawer or cart page</li><li>Free shipping progress bar</li><li>Predictive search</li><li>Collection filters</li><li>Quick buy and image zoom</li><li>Mega menu</li><li>Editorial blog layouts</li><li>Newsletter and contact</li></ul></div>
-<div><h3>Control</h3><ul><li>App blocks on product pages</li><li>Custom Liquid everywhere</li><li>Metafield-driven stories</li><li>Shopify font library</li><li>French, German, Spanish, Italian</li><li>Keyboard and screen reader tested</li><li>Reduced motion respected</li><li>Free updates</li></ul></div>
+<div>
+<form id="help-form" class="help-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbyFqsEktudF5mVP9ejOATatsoR8jIpyc_XU69UpLYkAUVA4H9FTzPpFqZKhz1RdTMSsAg/exec">
+<label class="field field--full"><span>What do you need?</span><select name="topic"><option value="question" data-product="ConvertCPG Store Locator">Question about the app</option><option value="setup" data-product="ConvertCPG Store Locator">Help setting up the app</option><option value="demo" data-product="ConvertCPG Store Locator">Free demo for my brand</option><option value="audit" data-product="ConvertCPG">Conversion audit of my store</option><option value="next" data-product="ConvertCPG">News on the next app</option><option value="other" data-product="ConvertCPG">Something else</option></select></label>
+<label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required data-label="Name"></label>
+<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required data-label="Email"></label>
+<label class="field field--full"><span>Your store</span><input type="text" name="store" inputmode="url" required placeholder="yourbrand.com" data-label="Your store"></label>
+<label class="field field--full"><span>Message</span><textarea name="message" required data-label="Message"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="help-error" class="help-msg help-msg--err" role="alert" hidden></p>
+<button class="button" type="submit" id="help-send">Send</button>
+</form>
+<div id="help-thanks" class="help-thanks" tabindex="-1" hidden><h3>Got it. Thank you.</h3><p>A copy is on its way to <span id="help-thanks-email"></span>. I reply within one business day, Monday to Friday.</p></div>
 </div>
 </div>
 </section>
 
-<section class="fit" aria-label="Who Conviction is for" data-rail="Built for products worth explaining." data-rail-sub="Is it right for you?">
-<div><h3>Conviction is for you if</h3><ul><li>Your product needs explaining before people buy it</li><li>You sell a hero product or a small, focused catalog</li><li>You run paid traffic to product pages</li><li>You'd rather earn trust than fake urgency</li></ul></div>
-<div class="muted"><h3>Probably not if</h3><ul><li>You sell thousands of SKUs and shoppers mostly browse</li><li>You want a marketplace feel</li><li>Your products sell on the photo alone</li></ul></div>
+<section class="section section--tint">
+<div class="founder-home">
+<figure class="portrait" style="margin:0">
+<img src="/assets/conviction/img/biagio-portrait.jpg" alt="Biagio Mendolia" width="960" height="1200" loading="lazy">
+<figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG</span></figcaption>
+</figure>
+<div>
+<div class="kicker kicker--plain" style="margin-bottom:16px">Who builds this</div>
+<h2 class="h2">Hi, I'm Biagio.</h2>
+<div class="letter__body">
+<p>I built my first online store at 16. I've spent the ten years since building and fixing Shopify stores for other people's brands. Hundreds of them. Supplements, skincare, drinks, food. I built a DTC brand of my own and sold it.</p>
+<p>ConvertCPG makes Shopify apps and themes for CPG brands. Each one is something I kept doing by hand for clients, built so you can have it without hiring me.</p>
+<p>When you write in, you get me.</p>
+<div class="sig" style="padding-top:4px">Biagio<small>Biagio Mendolia, founder</small></div>
+<p style="margin-top:8px"><a href="/about/">More about me →</a></p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" data-rail="Support comes from the person who built it." data-rail-sub="A note from the founder">
-<div class="founder">
-<img src="/assets/conviction/img/biagio-portrait.jpg" alt="Biagio Mendolia, founder of ConvertCPG" width="960" height="1200" loading="lazy">
-<div class="founder__copy">
-<div class="kicker">A note from the founder</div>
-<blockquote>“I spent ten years rebuilding product pages by hand for Shopify brands. Conviction is that page, built into a theme.”</blockquote>
-<p>I've built Shopify stores since I was 16, worked on hundreds of brands, and built and sold my own. The pages that sold told a story and kept the buy button close. Now that's the default. When you email support, you get me.</p>
-<div class="founder__foot"><div class="sig">Biagio<small>Biagio Mendolia, founder of ConvertCPG</small></div><a href="/about/">Read the full story →</a></div>
+<section class="section section--ink">
+<div class="svc-mini">
+<div>
+<div class="kicker kicker--plain" style="color:var(--sand)">Done for you</div>
+<h2 class="h2" style="margin:14px 0 20px">Want more of your visitors to buy?</h2>
+<p style="margin:0 0 28px;font-size:17px;line-height:1.65;color:#D8D6D0">I also rebuild CPG stores for conversion. We find where your store loses sales, then restructure the pages that matter.</p>
+<div class="buttons"><a class="button button--light" href="/services/">See services and results</a><a class="button button--outline-light" href="/services/#call">Book a free audit</a></div>
+</div>
+<div class="process">
+<div><b>01</b><h3>Audit</h3><p>Find exactly where your store loses conversions and revenue.</p></div>
+<div><b>02</b><h3>Rebuild</h3><p>Restructure the store for the traffic you already pay for.</p></div>
+<div><b>03</b><h3>Offers and bundles</h3><p>Offer stacking and bundle logic to lift order value.</p></div>
+<div><b>04</b><h3>30-day check</h3><p>Review the data, tune further, lock in the result.</p></div>
 </div>
 </div>
 </section>
 
-<section class="section" style="padding-top:0" data-rail="Docs, support and updates in the open." data-rail-sub="After you buy">
-<div class="promise">
-<a class="dark" href="/conviction/support/"><h3>Answered by the builder</h3><p>No ticket queue. The person who wrote the code reads your request, within 2 business days.</p><span class="go">Contact support →</span></a>
-<a href="/conviction/docs/"><h3>Docs for every setting</h3><p>Every section, block and setting explained in plain language, with a troubleshooting FAQ.</p><span class="go">Read the docs →</span></a>
-<a href="/conviction/docs/#version-history"><h3>Updated in the open</h3><p>Free updates. Every release is dated and listed with what changed.</p><span class="go">See the changelog →</span></a>
+<section class="section">
+<div class="section-head"><h2 class="h2">Coming next.</h2><p>Two more ways to help a CPG product page sell.</p></div>
+<div class="next">
+<article><small>Shopify theme · In review</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. In review for the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
+<article><small>Shopify app · In development</small><h3>A product page app for CPG</h3><p>Our second app, built to turn more product page visitors into buyers on any theme.</p><a href="#help" data-topic-link="next">Tell me when it launches →</a></article>
 </div>
 </section>
 
-<section class="section" style="padding-top:0" data-rail="Questions before you buy?" data-rail-sub="Straight answers">
-<div class="mini-faq">
-<div style="display:flex;flex-direction:column;gap:20px"><h2 class="h2">Before you buy.</h2><a href="/conviction/faq/">All questions →</a></div>
-<dl>
-<dt>When can I buy Conviction?</dt><dd>Conviction is in review for the Shopify Theme Store. Once it's approved, it will be sold there and only there.</dd>
-<dt>Will I be able to try it first?</dt><dd>Yes. Shopify lets you add a Theme Store theme to your store and customize it with your own products for free. You pay when you publish.</dd>
-<dt>Is it a one-time payment?</dt><dd>Yes. One payment on the Shopify Theme Store, with free updates.</dd>
-<dt>Does it work with my apps?</dt><dd>Reviews and bundle apps plug in with app blocks. Shopify Subscriptions, Recharge, Skio, Smartrr and other selling plan apps show in the buy box on their own.</dd>
-</dl>
-</div>
-</section>
-
-<section class="final" data-rail="Coming soon to the Shopify Theme Store." data-rail-sub="Conviction">
-<h2>Let your product page make the case.</h2>
-<p>Conviction is in review for the Shopify Theme Store.</p>
-<div class="buttons" style="justify-content:center"><span class="button button--soon-dark" aria-disabled="true">Coming soon to the Shopify Theme Store</span><a class="button button--light" href="/conviction/docs/">Read the docs</a></div>
+<section class="final">
+<h2>Show shoppers where to buy you.</h2>
+<p>Free plan available. A setup guide walks you through every step.</p>
+<div class="buttons" style="justify-content:center"><a class="button button--light" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--outline-light" href="#help" data-topic-link="demo">Book a free demo</a></div>
 </section>
 </main>
-
-<div class="site-rail" role="complementary" aria-label="Conviction Rail" aria-hidden="true" inert>
-<div><b>You're looking at a Conviction Rail.</b><span>This site runs its own</span></div>
-<a href="/conviction/docs/">Read the docs</a>
-</div>
 <footer class="site-footer">
 <div class="site-footer__top">
-<div><div class="site-footer__brand">ConvertCPG</div><div>Makers of Conviction, a Shopify theme for brands that teach and sell on the same page.</div></div>
+<div><div class="site-footer__brand">ConvertCPG</div><div>Shopify apps and themes for CPG brands.</div></div>
 <div class="site-footer__links">
-<a href="/">Conviction</a>
-<a href="/conviction/docs/">Documentation</a>
-<a href="/conviction/faq/">FAQ</a>
-<a href="/conviction/support/">Support</a>
-<a href="/about/">About</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/conviction/support/">Conviction support</a>
 <a href="/services/">Setup and CRO services</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp. ConvertCPG is a Shopify Partner.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
 </footer>
 <script src="/assets/conviction.js" defer></script>
+<script>
+(function () {
+  var form = document.getElementById('help-form');
+  if (!form) return;
+  var err = document.getElementById('help-error');
+  var send = document.getElementById('help-send');
+  var topic = form.elements.topic;
+  function v(n) { return form.elements[n].value.trim(); }
+  function showError(msg) { err.innerHTML = msg; err.hidden = false; }
+  // Buttons elsewhere on the page that open the form on a topic ("Book a free demo").
+  document.querySelectorAll('[data-topic-link]').forEach(function (a) {
+    a.addEventListener('click', function () { topic.value = a.getAttribute('data-topic-link'); });
+  });
+  if (location.hash === '#demo') topic.value = 'demo';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var missing = ['name', 'email', 'store', 'message'].filter(function (n) { return !v(n); });
+    if (missing.length) {
+      showError('Please fill in: ' + missing.map(function (n) { return form.elements[n].getAttribute('data-label'); }).join(', ') + '.');
+      form.elements[missing[0]].focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { showError('Please check your email address.'); form.elements.email.focus(); return; }
+    if (form.elements.website.value) return;
+    var opt = topic.options[topic.selectedIndex];
+    send.disabled = true; send.textContent = 'Sending...';
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name: v('name'), email: v('email'), store: v('store'),
+        theme: opt.getAttribute('data-product'), subject: opt.text,
+        description: v('message'), presale: topic.value === 'demo' || topic.value === 'audit',
+        files: [], page: location.href, website: form.elements.website.value
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error('failed');
+      document.getElementById('help-thanks-email').textContent = v('email');
+      form.hidden = true;
+      var t = document.getElementById('help-thanks'); t.hidden = false; t.focus();
+    }).catch(function () {
+      showError('Something went wrong sending your message. Please try again, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.');
+    }).then(function () { send.disabled = false; send.textContent = 'Send'; });
+  });
+})();
+</script>
 </body>
 </html>
