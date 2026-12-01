@@ -404,7 +404,7 @@ def home():
 <main id="content">
 <section class="home-hero" id="app">
 <div>
-<div class="kicker">New on the Shopify App Store</div>
+<div class="app-lockup"><img src="{APP_IMG}icon.png" alt="" width="56" height="56"><div><strong>ConvertCPG Store Locator</strong><span>New on the Shopify App Store</span></div></div>
 <h1>Show shoppers where to buy you in stores.</h1>
 <p class="lead">ConvertCPG Store Locator is a store finder for brands sold in grocery, pharmacy and specialty retail. Shoppers search by ZIP code, city or their location and see the nearest stores that carry the product they want.</p>
 <div class="buttons"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="#help" data-topic-link="demo">Book a free demo</a></div>

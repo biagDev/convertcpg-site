@@ -493,3 +493,9 @@ body.has-rail .site-footer{padding-bottom:110px}
 .site-nav .pill.pill--ghost:hover{background:var(--tint);color:var(--ink)}
 .site-nav a{white-space:nowrap}
 @media (min-width:901px) and (max-width:1180px){.site-nav{gap:2px;font-size:14px}.site-nav a:not(.pill){padding:10px 6px}.site-nav .pill{padding:10px 14px}}
+
+/* Store Locator app icon (2026-12-01) */
+.app-lockup{display:flex;align-items:center;gap:14px;margin:0 0 22px}.app-lockup img{width:56px;height:56px;border-radius:13px;flex:0 0 auto;box-shadow:0 1px 3px rgba(15,15,14,.18)}.app-lockup strong{display:block;font-size:17px;font-weight:600;line-height:1.25}.app-lockup span{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.app-eyebrow{display:flex;align-items:center;gap:10px}.app-eyebrow img{width:28px;height:28px;border-radius:7px;flex:0 0 auto}
+pre.code{max-width:100%;min-width:0;overflow-x:auto;box-sizing:border-box}
+@media (max-width:700px){.prose table{display:block;max-width:100%;overflow-x:auto}}
