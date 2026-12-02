@@ -215,10 +215,10 @@ def page(title, intro, toc, body):
 
 <footer class="site-footer">
 <div class="site-footer__top">
-<div><div class="site-footer__brand">ConvertCPG</div><div>Makers of Conviction, a Shopify theme for brands that teach and sell on the same page.</div></div>
+<div><div class="site-footer__brand">ConvertCPG</div><div class="site-footer__partner">Shopify Partner</div><div>Makers of Conviction, a Shopify theme for brands that teach and sell on the same page.</div></div>
 <div class="site-footer__links"><a href="/conviction/docs/">Documentation</a><a href="/conviction/support/">Support</a><a href="/">ConvertCPG</a></div>
 </div>
-<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp. ConvertCPG is a Shopify Partner.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
+<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
 </footer>
 
 <script>

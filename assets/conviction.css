@@ -38,6 +38,7 @@ a:hover{color:var(--muted)}
 .site-footer a:hover{color:var(--paper)}
 .site-footer__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px}
 .site-footer__brand{color:var(--paper);font-weight:600;font-size:18px;margin-bottom:6px}
+.site-footer__partner{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
 .site-footer__links{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;align-items:flex-start}
 .site-footer__bottom{margin-top:36px;padding-top:20px;border-top:1px solid #2A2A28;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:#9A9892}
 
