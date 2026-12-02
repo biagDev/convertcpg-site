@@ -65,6 +65,8 @@
 .next a{margin-top:auto;font-weight:500}
 .svc-mini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
 .svc-mini .process{grid-template-columns:1fr 1fr}
+.svc-mini .process>div{padding-bottom:28px}
+.svc-mini .process>div:nth-child(odd){border-left:0;padding-left:0}
 @media (max-width:900px){
 .home-hero,.app-step,.app-step:nth-child(even),.help,.founder-home,.svc-mini,.next{grid-template-columns:minmax(0,1fr);gap:32px}
 .home-hero{padding:40px 16px 40px}
@@ -75,6 +77,7 @@
 .home-hero .buttons .button{width:100%}
 .founder-home .portrait img{max-width:360px}
 .svc-mini .process{grid-template-columns:minmax(0,1fr)}
+.svc-mini .process>div{border-left:0;padding-left:0}
 }
 </style>
 <script type="text/javascript">
