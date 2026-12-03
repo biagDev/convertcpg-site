@@ -47,14 +47,14 @@
 <div class="docs-layout">
 <nav class="toc" aria-label="On this page">
 <div class="toc__title">On this page</div>
-<ol><li><a href="#what-the-app-does">What the app does</a></li><li><a href="#setup-in-order">Setup, in order</a></li><li><a href="#the-csv-file">The CSV file</a></li><li><a href="#retailers-and-a-store-s-own-list">Retailers and a store&#x27;s own list</a></li><li><a href="#many-retailers">Many retailers</a></li><li><a href="#find-and-filter-stores">Find and filter stores</a></li><li><a href="#hide-a-store">Hide a store</a></li><li><a href="#store-names">Store names</a></li><li><a href="#check-a-store-s-map-spot">Check a store&#x27;s map spot</a></li><li><a href="#delete-a-store-or-retailer">Delete a store or retailer</a></li><li><a href="#the-two-sections-and-where-they-go">The two sections and where they go</a></li><li><a href="#customize">Customize</a></li><li><a href="#settings">Settings</a></li><li><a href="#how-the-map-looks">How the map looks</a></li><li><a href="#switching-themes">Switching themes</a></li><li><a href="#plans-and-limits">Plans and limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol>
+<ol><li><a href="#what-the-app-does">What the app does</a></li><li><a href="#setup-in-order">Setup, in order</a></li><li><a href="#the-csv-file">The CSV file</a></li><li><a href="#retailers-and-a-store-s-own-list">Retailers and a store&#x27;s own list</a></li><li><a href="#many-retailers">Many retailers</a></li><li><a href="#find-and-filter-stores">Find and filter stores</a></li><li><a href="#hide-a-store">Hide a store</a></li><li><a href="#store-names">Store names</a></li><li><a href="#check-a-store-s-map-spot">Check a store&#x27;s map spot</a></li><li><a href="#delete-a-store-or-retailer">Delete a store or retailer</a></li><li><a href="#the-two-sections-and-where-they-go">The two sections and where they go</a></li><li><a href="#shopper-search">How shoppers search</a></li><li><a href="#customize">Customize</a></li><li><a href="#settings">Settings</a></li><li><a href="#how-the-map-looks">How the map looks</a></li><li><a href="#switching-themes">Switching themes</a></li><li><a href="#plans-and-limits">Plans and limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol>
 <div class="toc__help">Stuck? <a href="/apps/where-to-buy/support/">Contact support</a>. Chat from inside the app or email support@convertcpg.com. We answer within one business day.</div>
 </nav>
 <article class="prose" id="docs">
 <h2 id="what-the-app-does">What the app does<a class="anchor" href="#what-the-app-does" aria-label="Link to What the app does">#</a></h2>
 <p>ConvertCPG Store Locator shows shoppers which stores near them sell your products.</p>
 <ul>
-<li>The <strong>store finder</strong> is a section you add to a page, usually a page called "Where to buy". Shoppers type a ZIP code or city, or click "Use my location", and see the closest stores in a list and on a map.</li>
+<li>The <strong>store finder</strong> is a section you add to a page, usually a page called "Where to buy". Shoppers type a ZIP code or city, or click "Use my location", and see the closest stores in a list and on a map. As they type a US town or city, the search box suggests places, so a search lands where they meant.</li>
 <li><strong>"Find it at"</strong> is a section on your product pages. It lists the retailers that sell that product, with their logos.</li>
 <li>You add your retailers and stores once. You pick which products each retailer sells once. Every store of that retailer then shows those products.</li>
 </ul>
@@ -234,6 +234,15 @@ Copperline Pharmacy #1234,Copperline Pharmacy,&quot;5406 Brodie Ln, Suite 100&qu
 <p>Both are app blocks you place in your theme editor (Online Store &gt; Themes &gt; Customize). The app never changes your theme's code.</p>
 <p><strong>Store finder.</strong> Goes on a page. Shoppers only see it on the page you choose (your Where to buy page by default). On <strong>Dawn</strong> and most themes, the editor puts it in an Apps section on the page. On <strong>Horizon</strong> and other newer themes it works the same way. In the editor you can pick its page under "Show on this page".</p>
 <p><strong>"Find it at".</strong> Goes on product pages only. On <strong>Dawn</strong> the app adds it inside the product information section, under the price and buy buttons. On themes whose product section has a different name, the app finds the right section for you; if it lands at the bottom of the page, drag it under your Buy buttons and Save. It shows nothing for a product with no retailers picked, so it is safe to leave on every product page.</p>
+<h2 id="shopper-search">How shoppers search<a class="anchor" href="#shopper-search" aria-label="Link to How shoppers search">#</a></h2>
+<p>Shoppers can type a ZIP code, a city, or click "Use my location".</p>
+<ul>
+<li><strong>Suggestions.</strong> From the second letter, the search box lists matching US towns and cities, like "Brooklyn, NY" or "Brooklyn Park, MN". Picking one searches that exact place. The list works with arrow keys and Enter, and with screen readers. ZIP codes need no list: a ZIP search is already exact.</li>
+<li><strong>Names in more than one state.</strong> If a shopper types a name like "Brooklyn" and presses Enter, the store finder doesn't guess. It says "That name is in more than one state. Pick one:" with a button for each.</li>
+<li><strong>New York City.</strong> Brooklyn, Queens, Manhattan, Staten Island and the Bronx work as places.</li>
+<li>After a search, the list says which place it searched, for example "Showing stores near Brooklyn, NY."</li>
+</ul>
+<p>Suggestions cover the US for now. The suggestion list loads only when a shopper clicks into the search box, so it doesn't slow your page.</p>
 <h2 id="customize">Customize<a class="anchor" href="#customize" aria-label="Link to Customize">#</a></h2>
 <p><strong>Customize</strong> (in the left menu) sets how your store finder looks and what shoppers see first. A preview shows your colors on the map you pick. Changes show on your store as soon as you save.</p>
 <ul>
@@ -245,6 +254,14 @@ Copperline Pharmacy #1234,Copperline Pharmacy,&quot;5406 Brodie Ln, Suite 100&qu
 <li>What shoppers see first: a map and a list (recommended), or only a list.</li>
 <li>Find the shopper's location when the page opens. On unless you turn it off. Their browser asks first. If they say no, they search by ZIP code as before. It is skipped when a shopper arrives with a search already filled in.</li>
 </ul>
+<p><strong>"Find it at" look.</strong> Also on Customize:</p>
+<ul>
+<li>Button color: the "Find a store near me" button. Empty gives an outlined button in your theme's text color.</li>
+<li>Button text color: empty picks black or white, whichever is easier to read.</li>
+<li>Corners: square, slightly rounded, rounded or fully rounded, for the retailer logos and the button.</li>
+<li>Logo size: small, medium or large.</li>
+</ul>
+<p>A preview shows the result. You can also change these on one "Find it at" in your theme editor; a choice made there wins on that page. Stores that installed before December 3, 2026 keep their look until they change something.</p>
 <p>New installs start with the Color map, black markers and the picked store in gold. Stores that installed before December 2026 keep the look they had until they change it.</p>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h2>
 <p><strong>Settings</strong> (in the left menu) hold the technical setup: which map to use, our map (free, nothing to set up) or Google Maps with your own Google key, and Advanced.</p>
