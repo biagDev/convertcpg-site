@@ -47,7 +47,7 @@
 <div class="docs-layout">
 <nav class="toc" aria-label="On this page">
 <div class="toc__title">On this page</div>
-<ol><li><a href="#what-the-app-does">What the app does</a></li><li><a href="#setup-in-order">Setup, in order</a></li><li><a href="#the-csv-file">The CSV file</a></li><li><a href="#retailers-and-a-store-s-own-list">Retailers and a store&#x27;s own list</a></li><li><a href="#many-retailers">Many retailers</a></li><li><a href="#find-and-filter-stores">Find and filter stores</a></li><li><a href="#delete-a-store-or-retailer">Delete a store or retailer</a></li><li><a href="#the-two-sections-and-where-they-go">The two sections and where they go</a></li><li><a href="#customize">Customize</a></li><li><a href="#settings">Settings</a></li><li><a href="#how-the-map-looks">How the map looks</a></li><li><a href="#switching-themes">Switching themes</a></li><li><a href="#plans-and-limits">Plans and limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol>
+<ol><li><a href="#what-the-app-does">What the app does</a></li><li><a href="#setup-in-order">Setup, in order</a></li><li><a href="#the-csv-file">The CSV file</a></li><li><a href="#retailers-and-a-store-s-own-list">Retailers and a store&#x27;s own list</a></li><li><a href="#many-retailers">Many retailers</a></li><li><a href="#find-and-filter-stores">Find and filter stores</a></li><li><a href="#hide-a-store">Hide a store</a></li><li><a href="#store-names">Store names</a></li><li><a href="#check-a-store-s-map-spot">Check a store&#x27;s map spot</a></li><li><a href="#delete-a-store-or-retailer">Delete a store or retailer</a></li><li><a href="#the-two-sections-and-where-they-go">The two sections and where they go</a></li><li><a href="#customize">Customize</a></li><li><a href="#settings">Settings</a></li><li><a href="#how-the-map-looks">How the map looks</a></li><li><a href="#switching-themes">Switching themes</a></li><li><a href="#plans-and-limits">Plans and limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol>
 <div class="toc__help">Stuck? <a href="/apps/where-to-buy/support/">Contact support</a>. Chat from inside the app or email support@convertcpg.com. We answer within one business day.</div>
 </nav>
 <article class="prose" id="docs">
@@ -61,7 +61,7 @@
 <p>No map account and no key to set up. The map is included.</p>
 <p><strong>New here?</strong> Watch the short setup video: <a href="https://youtu.be/Q3NEdrK0j38">ConvertCPG Store Locator setup walkthrough</a>.</p>
 <h2 id="setup-in-order">Setup, in order<a class="anchor" href="#setup-in-order" aria-label="Link to Setup, in order">#</a></h2>
-<p>Open the app from <strong>Apps</strong> in your Shopify admin. In the admin it is called <strong>ConvertCPG Locator</strong>. App Home shows a setup guide with five steps. Do them in order.</p>
+<p>Open the app from <strong>Apps</strong> in your Shopify admin. In the admin it is called <strong>ConvertCPG Locator</strong>. App Home shows a setup guide with five steps. Do them in order. The <strong>Installation</strong> tab, right after Home, has the same five steps in more detail, plus help if you already have a store locator page or are moving from Stockist.</p>
 <h3 id="1-add-your-stores">1. Add your stores<a class="anchor" href="#1-add-your-stores" aria-label="Link to 1. Add your stores">#</a></h3>
 <p>Upload your store list and we add the retailers for you. Or add one retailer and its stores by hand.</p>
 <p><strong>Upload:</strong> go to <strong>Upload stores</strong>. Click <strong>Download a sample file</strong> to get a spreadsheet you can fill in. Save it as a CSV file and drop it on the page. We check every row first and tell you what we found. Nothing is saved until you click <strong>Save stores</strong>. Then we put each store on the map from its address, usually within a minute. Large lists take a bit longer. You can leave the page; the upload keeps going. The CSV format is below.</p>
@@ -74,11 +74,17 @@
 <h3 id="3-show-find-it-at-on-your-product-pages">3. Show "Find it at" on your product pages<a class="anchor" href="#3-show-find-it-at-on-your-product-pages" aria-label="Link to 3. Show &quot;Find it at&quot; on your product pages">#</a></h3>
 <p>On App Home, click <strong>Add to product pages</strong>. Your theme editor opens on a product page with "Find it at" already added under the product information. Click <strong>Save</strong> in the top right.</p>
 <p>If it lands at the bottom of the page, drag it under your Buy buttons in the editor, then Save.</p>
-<h3 id="4-set-up-your-where-to-buy-page">4. Set up your Where to buy page<a class="anchor" href="#4-set-up-your-where-to-buy-page" aria-label="Link to 4. Set up your Where to buy page">#</a></h3>
-<p>On App Home, click <strong>Set up my Where to buy page</strong>. Shopify asks you to let the app make a page. Say yes, and the app makes a page called "Where to buy" and opens your theme editor with the store finder added. Click <strong>Save</strong>.</p>
-<p>The editor opens on your Where to buy page. At the top it says "Default page": that is the layout all your pages share. Shoppers only see the store finder on your Where to buy page.</p>
-<p>Prefer to do it yourself? Make a page called Where to buy (leave the text empty), then in the theme editor add the store finder to it and click Save. Named your page something else? Click the store finder in the editor and pick your page under "Show on this page".</p>
-<p><strong>Advanced: give the page its own template.</strong> The store finder sits in the shared page layout, but it only shows on your Where to buy page, so most stores never need this. If you want the Where to buy page to have its own layout anyway, in the theme editor open the Where to buy page, click <strong>Default page</strong> at the top, then <strong>Create template</strong>. Name it <code>where-to-buy</code>, based on Default page, and click <strong>Create</strong>. In the new template, click <strong>Add block</strong> under Apps, pick <strong>Store finder</strong>, and click <strong>Save</strong>. Then go to Online Store &gt; Pages, open Where to buy, pick <code>where-to-buy</code> under <strong>Theme template</strong> on the right, and click <strong>Save</strong>. Back in the editor, switch to Default page, click the store finder there, click <strong>Remove block</strong>, and Save once more. App Home sees the block on either template.</p>
+<h3 id="4-set-up-your-where-to-buy-page">4. Pick your store finder page<a class="anchor" href="#4-set-up-your-where-to-buy-page" aria-label="Link to 4. Pick your store finder page">#</a></h3>
+<p>On App Home, open step 4 and click <strong>Pick my page</strong>. Shopify asks you to let the app see your pages. Say yes, and the app lists them.</p>
+<ul>
+<li>If our store finder is already on one of your pages, that page is picked for you and marked "Store finder is here".</li>
+<li>If a page's name looks like a store locator page ("Store locator", "Where to buy", "Find us"), we suggest it. Check that it is right.</li>
+<li>Nothing is saved until you click <strong>Use this page</strong>. Then your theme editor opens on that page with the store finder added. Click <strong>Save</strong>.</li>
+<li>No page yet? Click <strong>Make a new page for me</strong> and we make a page called "Where to buy" with nothing else on it.</li>
+</ul>
+<p>Picked the wrong page? Click <strong>Change page</strong> on the step and pick again.</p>
+<p><strong>Already have a store locator page?</strong> Pick it. Its web address stays the same, so your menu links and search results keep working. If the page has other content, like an old locator, we tell you. Add our store finder first, then take the old locator off the page: if it sits in the page text, open the page in Online Store &gt; Pages, click Show HTML, delete the old code and Save. If it is a block in your theme editor, click it and click Remove block. When our store finder shows on the page, you can remove the old app.</p>
+<p>Prefer to do it yourself? In the theme editor, open your page, add the store finder under Apps, and click Save. Then click the store finder and pick your page under "Show on this page".</p>
 <h3 id="5-look-at-a-product-page">5. Look at a product page<a class="anchor" href="#5-look-at-a-product-page" aria-label="Link to 5. Look at a product page">#</a></h3>
 <p>Open a product that is sold in stores. You should see "Find it at" with its retailers. Open your Where to buy page and search a ZIP code.</p>
 <h2 id="the-csv-file">The CSV file<a class="anchor" href="#the-csv-file" aria-label="Link to The CSV file">#</a></h2>
@@ -161,6 +167,18 @@
 <td><code>original-12oz;mango-12oz</code></td>
 </tr>
 <tr>
+<td><code>store_label</code></td>
+<td>No</td>
+<td>A short label shown after the retailer's name, to tell stores apart. Leave empty and we suggest one when you upload</td>
+<td><code>#391</code>, <code>Downtown</code></td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td>No</td>
+<td><code>Yes</code> shows the store to shoppers. <code>No</code> or an empty cell hides it. Leave the whole column out and every store shows</td>
+<td><code>Yes</code></td>
+</tr>
+<tr>
 <td><code>tags</code></td>
 <td>No</td>
 <td>Your own labels, <code>;</code> between them</td>
@@ -176,6 +194,7 @@ Fernbrook Grocers #380,Fernbrook Grocers,4600 W Lovers Ln,,Dallas,TX,75209,US,21
 Larkspur Fresh Market Lamar,Larkspur Fresh Market,525 N Lamar Blvd,,Austin,TX,78703,US,512-555-0102,30.2706,-97.7530,,grocery;flagship
 Copperline Pharmacy #1234,Copperline Pharmacy,&quot;5406 Brodie Ln, Suite 100&quot;,,Sunset Valley,TX,78745,US,,,,,pharmacy
 </code></pre>
+<p><strong>Moving from Stockist.</strong> In Stockist, export your locations as a CSV file and upload it as it is. We read Stockist's column names, including its <code>Visible</code> column: a store marked Yes shows to shoppers, and a store with an empty Visible cell is saved but hidden, the same as in Stockist. The preview tells you how many stores will be hidden before you save.</p>
 <p><strong>Putting stores on the map.</strong> Leave latitude and longitude empty for stores in the US, Canada and Mexico. For a store in another country, fill in both, or enter its exact spot on the Stores page after the upload (in Google Maps, right-click the store and copy the numbers at the top).</p>
 <p><strong>Uploading again.</strong> Upload the same list any time. We match stores by retailer, street address and ZIP code. Same rows: nothing changes. Changed name or phone: updated. New rows: added.</p>
 <p><strong>What we check.</strong> Rows with a problem are marked "Will be skipped" with the reason; rows we save but want you to look at are "Will be saved". Click <strong>Download rows with problems</strong> to get just those rows with a column that says what to fix. Common ones: a missing street or ZIP, a ZIP that lost its first zero (we fix it and tell you), a retailer spelled almost like one you have ("Fernbrok Grocers" for "Fernbrook Grocers": fix the spelling, or the stores would show none of that retailer's products), a product handle that is not in your store, the same store twice.</p>
@@ -185,15 +204,32 @@ Copperline Pharmacy #1234,Copperline Pharmacy,&quot;5406 Brodie Ln, Suite 100&qu
 <h2 id="many-retailers">Many retailers<a class="anchor" href="#many-retailers" aria-label="Link to Many retailers">#</a></h2>
 <p>Retailers has a search box and shows 50 at a time. On Products, the table shows 8 retailers at a time. Pick the others under <strong>Retailers shown</strong>. Your checks are kept while you switch, and one Save saves them all.</p>
 <h2 id="find-and-filter-stores">Find and filter stores<a class="anchor" href="#find-and-filter-stores" aria-label="Link to Find and filter stores">#</a></h2>
-<p>On Stores, type in the search box and press Enter. The Retailer and Map lists apply as soon as you pick. Map has up to four choices, and every store is in one of them: <strong>On the map</strong>, <strong>Needs a check</strong> (stores marked Fix address or Check location), <strong>Adding to map</strong> and <strong>Set by you</strong>. A choice with no stores is not listed. Each store's row says which one it is.</p>
+<p>On Stores, type in the search box and press Enter. The Retailer and Map lists apply as soon as you pick. Map has up to four choices, and every store is in one of them: <strong>On the map</strong>, <strong>Needs a check</strong> (stores marked Fix address or Check location), <strong>Adding to map</strong> and <strong>Set by you</strong>. A choice with no stores is not listed. Each store's row says which one it is. The <strong>Shoppers</strong> list shows only stores that are shown, or only hidden ones.</p>
 <p>When you open a store from a filtered list, its page leads back to that same list, filters and page included. After you save a change, the store's page says where the store is on the map now and has a <strong>Back to stores</strong> button.</p>
 <p>Search works the same way on Retailers and Products: type and press Enter.</p>
+<h2 id="hide-a-store">Hide a store<a class="anchor" href="#hide-a-store" aria-label="Link to Hide a store">#</a></h2>
+<p>Hide a store when shoppers shouldn't see it for now, for example a store that is closed for a while. A hidden store stays saved with its spot on the map, but it is not in the store finder list, on the map or in search results.</p>
+<p>One store: open it from Stores. Under <strong>Shoppers</strong>, pick <strong>Hide this store</strong> and Save. To show it again, pick <strong>Show this store</strong> and Save.</p>
+<p>Many stores: on Stores, tick the boxes (or "Select all N stores"), then click <strong>Hide from shoppers</strong> or <strong>Show to shoppers</strong>. Hidden stores have a Hidden mark in the list.</p>
+<p>In a file, use the <code>visible</code> column (see The CSV file). Hidden stores still count toward your plan. "Find it at" on product pages still lists the retailer.</p>
+<h2 id="store-names">Store names<a class="anchor" href="#store-names" aria-label="Link to Store names">#</a></h2>
+<p>In the store finder, each result shows the retailer as the title and a short label after it that tells stores apart, like "Huck's · #391" or "Circle K · Downtown". A store whose name is just the retailer needs no label.</p>
+<p>Stores that installed the app before December 3, 2026 show each store's name, then its retailer on the next line, until they switch. To switch, go to <strong>Stores</strong> and click <strong>Review store names</strong>. We suggest a label for each store from its name, grouped by retailer. Check them, then click <strong>Use these names</strong>. We save the labels and switch your store finder. Nothing changes before you click.</p>
+<p>When you upload stores, the preview has a Store names step that works the same way, and the Save button stays off until you click Use these names. If your file has a <code>store_label</code> column, we use your labels as they are. To change one label, open the store and edit <strong>Store label</strong>. You can review labels again any time from Customize &gt; Store names.</p>
+<h2 id="check-a-store-s-map-spot">Check a store's map spot<a class="anchor" href="#check-a-store-s-map-spot" aria-label="Link to Check a store&#x27;s map spot">#</a></h2>
+<p>We place each store on the map from its address. Sometimes we can only find the street, or only the city, so the spot may be a little off. Those stores are marked <strong>Check location</strong>, and App Home and Stores show how many need a check.</p>
+<p>Open the store. Under Map location you see why we flagged it in plain words, and a small map with the spot.</p>
+<ul>
+<li>Spot is right? Click <strong>Looks right</strong>. We stop asking. If you change the address later, we find it again.</li>
+<li>Spot is wrong? Fix the address and save, or pick "I'll enter the exact spot" and type in the latitude and longitude.</li>
+</ul>
+<p>Many to check? On Stores, click <strong>Check them one by one</strong>. You see one store at a time with its map. Click Looks right or fix it, then go to the next store. The count goes down as you go.</p>
 <h2 id="delete-a-store-or-retailer">Delete a store or retailer<a class="anchor" href="#delete-a-store-or-retailer" aria-label="Link to Delete a store or retailer">#</a></h2>
 <p>One store: open it from Stores, click Delete store at the bottom, then confirm.</p>
 <p>Many stores: on Stores, tick the boxes, or tick the box at the top for the whole page. To pick every store that matches your search and filters, click "Select all N stores". Then click Delete stores and confirm.</p>
 <p>A retailer: open it from Retailers, click Delete retailer at the bottom, then confirm. Its stores are deleted with it, and it comes off "Find it at" on every product page. To keep its stores, move them to another retailer first.</p>
 <p>Many retailers: on Retailers, tick the boxes, or tick the box at the top for the whole page. To pick every retailer that matches your search, click "Select all N retailers". Then click Delete retailers. The confirm says how many retailers and how many stores will be deleted, for example "Delete 3 retailers and 0 stores?".</p>
-<p>Deleted stores leave the store finder within a few minutes and stop counting toward your plan. You can't undo a delete. To bring stores back, upload them again.</p>
+<p>Deleted stores leave the store finder within a few minutes and stop counting toward your plan. To take a store off the store finder but keep it, hide it instead. You can't undo a delete. To bring stores back, upload them again.</p>
 <h2 id="the-two-sections-and-where-they-go">The two sections and where they go<a class="anchor" href="#the-two-sections-and-where-they-go" aria-label="Link to The two sections and where they go">#</a></h2>
 <p>Both are app blocks you place in your theme editor (Online Store &gt; Themes &gt; Customize). The app never changes your theme's code.</p>
 <p><strong>Store finder.</strong> Goes on a page. Shoppers only see it on the page you choose (your Where to buy page by default). On <strong>Dawn</strong> and most themes, the editor puts it in an Apps section on the page. On <strong>Horizon</strong> and other newer themes it works the same way. In the editor you can pick its page under "Show on this page".</p>
@@ -254,13 +290,15 @@ Copperline Pharmacy #1234,Copperline Pharmacy,&quot;5406 Brodie Ln, Suite 100&qu
 </tr>
 </tbody>
 </table>
-<p>Paid plans start with a 14-day free trial. Every plan has every feature. Partners and developers use any plan free on a development store.</p>
+<p>Paid plans start with a 14-day free trial. Every plan has every feature. Hidden stores count toward your plan. Partners and developers use any plan free on a development store.</p>
 <p>What a limit means: an upload whose new stores would pass your plan says so on the result page, with the numbers and a Change plan button, and Save stays off. Add store says so too when your plan is full. If you move to a smaller plan and have more stores than it allows, shoppers still see every store; you just cannot upload or edit stores until you delete some or upgrade. Your stores stay on the storefront on every plan. One small thing follows the plan: the line "Store finder by ConvertCPG" under the store finder shows on the Free plan and is hidden on paid plans, free trial included. After you change plans, open the app once and the line changes.</p>
 <p>Plan and usage is in the app's left nav (Plan) and linked from Upload stores. Change plan opens Shopify's plan page, where you upgrade, downgrade or cancel. Shopify bills you with your Shopify bill.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <p><strong>A store says "Adding to map" for a long time.</strong> We place stores from their addresses, up to a daily amount. Big uploads can take until the next day. The store shows in the list meanwhile.</p>
 <p><strong>A store says "Fix address".</strong> We could not find the address. Check the street and ZIP code on the Stores page, or enter the exact spot (latitude and longitude) yourself.</p>
-<p><strong>A store says "Check location".</strong> We found it, but maybe not in the exact spot. Open it and look at the map. If it is wrong, fix the address or enter the exact spot.</p>
+<p><strong>A store says "Check location".</strong> We found it, but maybe not in the exact spot. Open it, look at the map, and click Looks right or fix it. See Check a store's map spot above.</p>
+<p><strong>A store is missing from the store finder.</strong> Check whether it is hidden: on Stores, pick Hidden in the Shoppers list. Also check its map status: stores marked Fix address or Adding to map are not on the map yet.</p>
+<p><strong>Store names show twice ("Murphy USA", then "Murphy USA" again).</strong> Your store finder still shows each store's name, then its retailer. Go to Stores &gt; Review store names to switch to retailer first.</p>
 <p><strong>The store finder says "Search isn't working right now".</strong> The list still shows. Usually it passes in a minute. If it stays, open Settings &gt; Advanced and click "Check this address"; if you changed the app's web address in Shopify, save the one Shopify shows.</p>
 <p><strong>"The map didn't load" or "The map images didn't load".</strong> The list still works. Reload the page. If it stays, email us.</p>
 <p><strong>"Find it at" is empty on a product.</strong> Go to Products and check the retailers that sell it, then Save. It shows nothing on purpose when no retailer is picked.</p>
