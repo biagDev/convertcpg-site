@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store locators | ConvertCPG Blog</title>
+<meta name="description" content="Where to buy pages, store finders and switching locator apps, for CPG brands sold in retail and selling on Shopify.">
+<link rel="canonical" href="https://convertcpg.com/blog/topics/store-locators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ConvertCPG">
+<meta property="og:title" content="Store locators | ConvertCPG Blog">
+<meta property="og:description" content="Where to buy pages, store finders and switching locator apps, for CPG brands sold in retail and selling on Shopify.">
+<meta property="og:url" content="https://convertcpg.com/blog/topics/store-locators/">
+<meta property="og:image" content="https://convertcpg.com/assets/conviction/img/sowfield-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/conviction.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="alternate" type="application/rss+xml" title="ConvertCPG blog" href="/blog/feed.xml">
+<script>
+(function () {
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function inEurope() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z);
+    } catch (e) { return false; }
+  }
+  function load() {
+    if (window.__cpgClarity) return;
+    window.__cpgClarity = 1;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); }
+  function banner() {
+    if (document.getElementById('cpg-cc')) return;
+    var box = document.createElement('div');
+    box.id = 'cpg-cc';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+      + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
+    var st = document.createElement('style');
+    st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
+      + '#cpg-cc p{margin:0 0 12px}#cpg-cc a{color:inherit}#cpg-cc div{display:flex;gap:10px}'
+      + '#cpg-cc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink,#0F0F0E);font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit}'
+      + '#cpg-cc button[data-cc=yes]{background:var(--ink,#0F0F0E);color:var(--paper,#FAFAF7)}'
+      + '@media (max-width:520px){#cpg-cc{left:8px;right:8px;bottom:8px;max-width:none}}';
+    box.appendChild(st);
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-cc');
+      if (!v) return;
+      put(v);
+      if (v === 'yes') load();
+      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      close(box);
+    });
+    document.body.appendChild(box);
+  }
+  window.cpgCookieChoice = banner;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-choice]');
+    if (a) { e.preventDefault(); banner(); }
+  });
+  var c = get();
+  if (c === 'yes' || (c === null && !inEurope())) load();
+  else if (c === null) {
+    if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<div class="site-header__inner">
+<a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/conviction/">Conviction</a>
+<a href="/services/">Services</a>
+<a href="/blog/" aria-current="page">Blog</a>
+<a href="/about/">About</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
+<a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-topics-store-locators">Install the app</a>
+</nav>
+<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+</div>
+</header>
+
+<main id="content">
+<section class="blog-hero">
+<div class="kicker kicker--plain">Blog · Topic</div>
+<h1 class="display" style="font-size:clamp(36px,5vw,60px)">Store locators</h1>
+<p class="lead">Where to buy pages, store finders and switching locator apps, for CPG brands sold in retail and selling on Shopify.</p>
+</section>
+<section class="blog-wrap"><div class="blog-inner blog-inner--wide">
+<nav class="clusters" aria-label="Filter by topic"><a href="/blog/">All posts</a><a href="/blog/topics/store-locators/" aria-current="page">Store locators</a><a href="/blog/topics/teardowns-and-original-data/">Teardowns and original data</a></nav>
+<ul class="post-list"><li class="post-card"><div class="post-card__meta"><time datetime="2026-12-04">December 4, 2026</time><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div><h2><a href="/blog/stockist-alternative/">A Stockist alternative for brands sold in retail stores</a></h2><p>Stockist vs ConvertCPG Store Locator for CPG brands on Shopify: prices, map keys, products per retailer, and what we learned moving a real 1,528-row Stockist list.</p></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+<div class="site-footer__top">
+<div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
+<div class="site-footer__links">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-topics-store-locators">Store Locator on the App Store</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>
+</div>
+</div>
+<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
+</footer>
+<script src="/assets/conviction.js" defer></script>
+</body>
+</html>

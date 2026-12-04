@@ -40,7 +40,7 @@ PAGE_CSS = """<style>
 .fit-list ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7;color:var(--text-2)}
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
 .steps5 li{counter-increment:s;padding:24px 20px;border-top:1px solid var(--ink)}
-.steps5 li::before{content:"0" counter(s);display:block;font-family:var(--serif);font-size:22px;color:var(--sand-text);margin-bottom:8px}
+.steps5 li::before{content:"0" counter(s);display:block;font-family:var(--serif);font-size:22px;color:#7F6139;margin-bottom:8px}
 .steps5 strong{display:block;font-size:17px;margin-bottom:6px}
 .steps5 span{font-size:15px;line-height:1.55;color:var(--text-2)}
 .log{max-width:820px}

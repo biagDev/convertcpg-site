@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_layout import head, header, tail, FOOTER, LISTING, add_clarity, pic, refresh_page  # noqa: E402
+from site_layout import head, header, tail, FOOTER, LISTING, add_clarity, pic, refresh_page, tag_listing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = "/assets/conviction/img/"
@@ -21,7 +21,7 @@ SOON = '<span class="button button--soon" aria-disabled="true">Coming soon to th
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text)
+    p.write_text(tag_listing(text, path))
     print("Wrote", path)
 
 
@@ -301,7 +301,7 @@ HOME_CSS = """<style>
 .app-step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
 .app-step:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
 .app-step:nth-child(even) .app-step__copy{order:2}
-.app-step small{font-family:var(--serif);font-size:22px;color:var(--sand-text)}
+.app-step small{font-family:var(--serif);font-size:22px;color:#7F6139}
 .app-step h3{margin:8px 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1}
 .app-step p{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
 .help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
@@ -747,7 +747,7 @@ def support():
     s = re.sub(r'<header class="site-header">.*?</header>\n', lambda m: header("support"), s, count=1, flags=re.S)
     s = re.sub(r'<footer class="site-footer">.*?</footer>\n(<script src="/assets/conviction.js" defer></script>\n)?', lambda m: FOOTER, s, count=1, flags=re.S)
     s = s.replace('<a href="/">See ConvertCPG services →</a>', '<a href="/services/">See setup and CRO services →</a>')
-    p.write_text(add_clarity(s))
+    p.write_text(tag_listing(add_clarity(s), "conviction/support/index.html"))
     print("Refreshed conviction/support/index.html")
 
 
@@ -768,10 +768,10 @@ if __name__ == "__main__":
     services()
     support()
     docs_header()
-    for path, active in [("conviction/docs/index.html", "docs"), ("apps/where-to-buy/docs/index.html", "app"),
+    for path, active in [("conviction/docs/index.html", "docs"), ("conviction/support/index.html", "support"), ("apps/where-to-buy/docs/index.html", "app"),
                          ("apps/where-to-buy/support/index.html", "app"), ("apps/where-to-buy/privacy/index.html", "app")]:
         f = ROOT / path
-        f.write_text(refresh_page(f.read_text(), active))
+        f.write_text(refresh_page(f.read_text(), active, path, "/assets/conviction/img/sowfield-hero.jpg" if path.startswith("conviction/") else "/assets/apps/locator/finder.jpg"))
         print("Refreshed", path)
     import site_pages
     site_pages.build(HOME_CSS, write)

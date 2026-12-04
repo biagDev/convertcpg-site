@@ -1,5 +1,6 @@
 ---
 title: "We scanned 776 small CPG Shopify stores. Here's what their product pages are missing."
+seo_title: "776 CPG Shopify product pages: what's missing"
 slug: cpg-shopify-product-page-scan-2026
 description: "Original data from 776 small CPG Shopify stores: how many product pages lack reviews, a sticky add to cart, shipping info, photos or a subscription option."
 date: 2026-10-09

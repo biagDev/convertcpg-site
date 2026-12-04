@@ -27,7 +27,7 @@ except ImportError:
     sys.exit("python-markdown is required: pip3 install markdown")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_layout import head, header, tail  # noqa: E402
+from site_layout import tag_listing, head, header, tail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "blog-src"
@@ -41,6 +41,11 @@ DEFAULT_OG = "/assets/conviction/img/sowfield-hero.jpg"
 BLOG_CSS = '<link rel="stylesheet" href="/assets/blog.css">\n'
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="ConvertCPG blog" href="/blog/feed.xml">\n'
 REQUIRED = ("title", "slug", "description", "date", "cluster")
+# Topic page descriptions (meta description and lead). Add one for every new cluster.
+CLUSTER_LEADS = {
+    "store-locators": "Where to buy pages, store finders and switching locator apps, for CPG brands sold in retail and selling on Shopify.",
+    "teardowns-and-original-data": "Original data and store teardowns: what small CPG Shopify stores get right, and what they leave unfinished.",
+}
 
 e = html.escape
 
@@ -172,6 +177,7 @@ def load_posts():
         words = len(re.sub(r"<[^>]+>", " ", body_html).split())
         posts.append({
             "file": path.name, "title": str(meta["title"]), "slug": slug,
+            "seo_title": str(meta.get("seo_title") or meta["title"]),
             "description": str(meta["description"]), "date": date, "updated": updated,
             "tags": as_list(meta.get("tags")), "cluster": str(meta["cluster"]),
             "cluster_slug": slugify(str(meta["cluster"])),
@@ -192,7 +198,7 @@ def load_posts():
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    p.write_text(tag_listing(text, path, "blog") if path.endswith(".html") else text, encoding="utf-8")
     print("Wrote", path)
 
 
@@ -352,7 +358,7 @@ def post_page(p, posts):
                 + "".join(f'<meta property="article:tag" content="{e(t)}">\n' for t in p["tags"])
                 + f'<meta name="author" content="{AUTHOR}">\n')
     extra = BLOG_CSS + FEED_LINK + og_extra + jsonld(article) + jsonld(crumbs_ld)
-    page_head = head(f'{p["title"]} | ConvertCPG', p["description"], p["url"],
+    page_head = head(f'{p["seo_title"]} | ConvertCPG', p["description"], p["url"],
                      og_image=p["cover"] or DEFAULT_OG, extra=extra)
     page_head = page_head.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     write(f"blog/{p['slug']}/index.html", page_head + page + tail())
@@ -426,14 +432,14 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     lead = "Shopify conversion for CPG brands: product pages, store locators, teardowns and what we learn building our apps."
-    list_page(posts, posts, "Blog | ConvertCPG", "blog/index.html", "Notes on pages that sell.", lead)
+    list_page(posts, posts, "Blog: store locators and CPG conversion | ConvertCPG", "blog/index.html", "Notes on pages that sell.", lead)
     clusters = {}
     for p in posts:
         clusters.setdefault(p["cluster_slug"], p["cluster"])
     for cs, name in clusters.items():
         shown = [p for p in posts if p["cluster_slug"] == cs]
         list_page(posts, shown, f"{name} | ConvertCPG Blog", f"blog/topics/{cs}/index.html", name,
-                  f"Posts about {name.lower()} from the ConvertCPG blog.", current=cs)
+                  CLUSTER_LEADS.get(cs, f"Posts about {name.lower()} from the ConvertCPG blog."), current=cs)
     for p in posts:
         post_page(p, posts)
     feed(posts)

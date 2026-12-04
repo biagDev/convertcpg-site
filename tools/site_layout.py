@@ -191,11 +191,29 @@ def pic(base, alt, w, h, widths, sizes, lazy=True, high=False):
             f'width="{w}" height="{h}"{extra}>')
 
 
-def refresh_page(text, active):
-    """Bring a page not built by these scripts up to date: header, footer, no Google Fonts."""
+def tag_listing(text, path, medium="website"):
+    """Add UTM tags to plain links to the App Store listing, so installs can be traced to a page.
+    Only exact href="LISTING" links are touched; links that already carry a query string are left alone.
+    Visible in reports only once the listing has a GA4 ID (Partner Dashboard > app > listing > Tracking)."""
+    slug = path.replace("index.html", "").strip("/").replace("/", "-") or "home"
+    tagged = (f'{LISTING}?utm_source=convertcpg.com&amp;utm_medium={medium}'
+              f'&amp;utm_campaign=store-locator&amp;utm_content={slug}')
+    return text.replace(f'href="{LISTING}"', f'href="{tagged}"')
+
+
+SHARE_DEFAULT = "/assets/apps/locator/finder.jpg"
+
+
+def refresh_page(text, active, path="", og_image=SHARE_DEFAULT):
+    """Bring a page not built by these scripts up to date: header, footer, no Google Fonts,
+    share image tags, tagged App Store links."""
     import re
     text = text.replace(OLD_FONTS, "")
+    if 'property="og:image"' not in text:
+        text = text.replace('<meta name="theme-color"',
+                            f'<meta property="og:image" content="https://convertcpg.com{og_image}">\n'
+                            '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"', 1)
     text = re.sub(r'<header class="site-header">.*?</header>\n', lambda m: header(active), text, count=1, flags=re.S)
     text = re.sub(r'<footer class="site-footer">.*?</footer>\n(<script src="/assets/conviction.js" defer></script>\n)?',
                   lambda m: FOOTER, text, count=1, flags=re.S)
-    return add_clarity(text)
+    return tag_listing(add_clarity(text), path)

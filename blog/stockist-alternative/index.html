@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockist alternative for CPG brands on Shopify | ConvertCPG</title>
+<meta name="description" content="Stockist vs ConvertCPG Store Locator for CPG brands on Shopify: prices, map keys, products per retailer, and what we learned moving a real 1,528-row Stockist list.">
+<link rel="canonical" href="https://convertcpg.com/blog/stockist-alternative/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ConvertCPG">
+<meta property="og:title" content="Stockist alternative for CPG brands on Shopify | ConvertCPG">
+<meta property="og:description" content="Stockist vs ConvertCPG Store Locator for CPG brands on Shopify: prices, map keys, products per retailer, and what we learned moving a real 1,528-row Stockist list.">
+<meta property="og:url" content="https://convertcpg.com/blog/stockist-alternative/">
+<meta property="og:image" content="https://convertcpg.com/assets/conviction/img/sowfield-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/conviction.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="alternate" type="application/rss+xml" title="ConvertCPG blog" href="/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta property="article:author" content="https://convertcpg.com/about/">
+<meta property="article:section" content="Store locators">
+<meta property="article:tag" content="store locator">
+<meta property="article:tag" content="stockist">
+<meta property="article:tag" content="where to buy">
+<meta property="article:tag" content="shopify apps">
+<meta property="article:tag" content="cpg">
+<meta name="author" content="Biagio Mendolia">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://convertcpg.com/blog/stockist-alternative/#post","mainEntityOfPage":"https://convertcpg.com/blog/stockist-alternative/","headline":"A Stockist alternative for brands sold in retail stores","description":"Stockist vs ConvertCPG Store Locator for CPG brands on Shopify: prices, map keys, products per retailer, and what we learned moving a real 1,528-row Stockist list.","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia","url":"https://convertcpg.com/about/"},"publisher":{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG"},"url":"https://convertcpg.com/blog/stockist-alternative/","inLanguage":"en","articleSection":"Store locators","wordCount":1167,"isPartOf":{"@id":"https://convertcpg.com/blog/#blog"},"keywords":"store locator, stockist, where to buy, shopify apps, cpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://convertcpg.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://convertcpg.com/blog/"},{"@type":"ListItem","position":3,"name":"A Stockist alternative for brands sold in retail stores","item":"https://convertcpg.com/blog/stockist-alternative/"}]}</script>
+<script>
+(function () {
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function inEurope() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z);
+    } catch (e) { return false; }
+  }
+  function load() {
+    if (window.__cpgClarity) return;
+    window.__cpgClarity = 1;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); }
+  function banner() {
+    if (document.getElementById('cpg-cc')) return;
+    var box = document.createElement('div');
+    box.id = 'cpg-cc';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+      + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
+    var st = document.createElement('style');
+    st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
+      + '#cpg-cc p{margin:0 0 12px}#cpg-cc a{color:inherit}#cpg-cc div{display:flex;gap:10px}'
+      + '#cpg-cc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink,#0F0F0E);font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit}'
+      + '#cpg-cc button[data-cc=yes]{background:var(--ink,#0F0F0E);color:var(--paper,#FAFAF7)}'
+      + '@media (max-width:520px){#cpg-cc{left:8px;right:8px;bottom:8px;max-width:none}}';
+    box.appendChild(st);
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-cc');
+      if (!v) return;
+      put(v);
+      if (v === 'yes') load();
+      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      close(box);
+    });
+    document.body.appendChild(box);
+  }
+  window.cpgCookieChoice = banner;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-choice]');
+    if (a) { e.preventDefault(); banner(); }
+  });
+  var c = get();
+  if (c === 'yes' || (c === null && !inEurope())) load();
+  else if (c === null) {
+    if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<div class="site-header__inner">
+<a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/conviction/">Conviction</a>
+<a href="/services/">Services</a>
+<a href="/blog/" aria-current="page">Blog</a>
+<a href="/about/">About</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
+<a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-stockist-alternative">Install the app</a>
+</nav>
+<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+</div>
+</header>
+
+<main id="content">
+<article class="post">
+<header class="post-head"><div class="blog-inner">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">A Stockist alternative for brands sold in retail stores</li></ol>
+<h1 class="post-title">A Stockist alternative for brands sold in retail stores</h1>
+<p class="post-dek">Stockist vs ConvertCPG Store Locator for CPG brands on Shopify: prices, map keys, products per retailer, and what we learned moving a real 1,528-row Stockist list.</p>
+<div class="post-meta"><a href="/about/">Biagio Mendolia</a><span>Published <time datetime="2026-12-04">December 4, 2026</time></span><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div>
+
+<details class="post-toc" open><summary>In this post</summary><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#where-stockist-is-the-better-choice">Where Stockist is the better choice</a></li><li><a href="#where-convertcpg-store-locator-fits-better">Where ConvertCPG Store Locator fits better</a></li><li><a href="#what-we-found-moving-a-real-stockist-list">What we found moving a real Stockist list</a></li><li><a href="#how-to-switch-without-losing-a-day">How to switch without losing a day</a></li><li><a href="#which-one-should-you-pick">Which one should you pick?</a></li></ol></details>
+</div></header>
+<div class="blog-wrap"><div class="blog-inner">
+<div class="prose post-body">
+<p>If your products sit on shelves in grocery, pharmacy or convenience stores and your site runs on Shopify, ConvertCPG Store Locator is a Stockist alternative built for that one job: no map key to set up, products picked once per retail chain instead of store by store, and a "Find it at" block on every product page. If you need search analytics, Google Sheets sync, a site that isn't on Shopify, or stores across Europe, stay on Stockist.</p>
+<p>Full disclosure: we make ConvertCPG Store Locator. Stockist is a good app with a long track record, and I say below where it's the better pick. Every Stockist fact here was read on Stockist's own App Store listing, website and help pages on December 4, 2026. Prices change, so check theirs before you decide.</p>
+<h2 id="the-short-version">The short version</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Stockist</th>
+<th>ConvertCPG Store Locator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On the Shopify App Store since</td>
+<td>June 2016, 5.0 from 359 reviews</td>
+<td>December 2026, no reviews yet</td>
+</tr>
+<tr>
+<td>Free plan</td>
+<td>No. 14-day free trial</td>
+<td>Yes, up to 25 stores</td>
+</tr>
+<tr>
+<td>About $10 a month</td>
+<td>100 locations</td>
+<td>250 stores</td>
+</tr>
+<tr>
+<td>About $20 a month</td>
+<td>500 locations</td>
+<td>2,500 stores</td>
+</tr>
+<tr>
+<td>About $40 a month</td>
+<td>2,000 locations</td>
+<td>10,000 stores</td>
+</tr>
+<tr>
+<td>Map key</td>
+<td>You bring your own Mapbox or Google Maps key</td>
+<td>None needed</td>
+</tr>
+<tr>
+<td>Showing which stores carry a product</td>
+<td>Search filters you add to each store</td>
+<td>Pick products once per retailer. Every store of that retailer follows</td>
+</tr>
+<tr>
+<td>On product pages</td>
+<td>Link to the locator with a filter already set</td>
+<td>A "Find it at" block listing the retailers that carry that product</td>
+</tr>
+<tr>
+<td>Search analytics and heatmaps</td>
+<td>Yes, from the $20 plan</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Google Sheets sync</td>
+<td>Yes, on the $40 plan</td>
+<td>No. Upload a spreadsheet instead</td>
+</tr>
+<tr>
+<td>Works outside Shopify</td>
+<td>Yes, with an embed code</td>
+<td>No, Shopify only</td>
+</tr>
+<tr>
+<td>Places stores on the map from the address</td>
+<td>Through your map provider</td>
+<td>US, Canada and Mexico. Elsewhere you enter coordinates</td>
+</tr>
+</tbody>
+</table>
+<p>Stockist also sells yearly plans on its own website at $8, $16 and $32 a month billed annually, and says it can handle up to 100,000 stores per map if you contact them. Our yearly plans on the Shopify App Store are $95.90, $191.90 and $383.90.</p>
+<h2 id="where-stockist-is-the-better-choice">Where Stockist is the better choice</h2>
+<ul>
+<li><strong>You want to know where people search.</strong> Stockist's Plus plan adds visitor heatmaps and search analytics. We don't have that yet.</li>
+<li><strong>Your store list lives in a Google Sheet</strong> that a team or a broker keeps up to date. Stockist's Premium plan syncs with it. With us, you download, edit and upload again.</li>
+<li><strong>Your site isn't on Shopify,</strong> or you sell in many countries outside North America.</li>
+<li><strong>You want the app with years of reviews behind it.</strong> We launched on December 1, 2026. That matters, and I won't pretend it doesn't.</li>
+</ul>
+<h2 id="where-convertcpg-store-locator-fits-better">Where ConvertCPG Store Locator fits better</h2>
+<p><strong>You sell through chains, and not every chain carries every product.</strong> This is the CPG problem. A brand in Sprouts, a regional grocer and a convenience chain usually has a different set of flavors or sizes in each. In Stockist, you tag stores with filters. With us, you tick what each retailer sells once, on one screen, and all of that retailer's stores follow. For a list of 1,400 stores across 7 chains, that's 7 rows to tick instead of 1,400.</p>
+<p><strong>You don't want to set up a map account.</strong> Stockist uses a key you get from Mapbox or Google. Their help page says Mapbox's free tier covers around 10,000 map views a month, which is plenty for most brands. It's still an account, a key and a billing setup you own. Ours has the map and the address lookup built in.</p>
+<p><strong>You want the answer on the product page.</strong> "Find it at" sits on the product page, under the product details, and lists the retailers that carry that exact product, with a button to find one nearby. Shoppers who land on a product from an ad or a search don't have to go looking for your locator.</p>
+<p><strong>You have more stores than budget.</strong> At every price point the store limit is higher. 2,500 stores is $19.99 a month with us. On Stockist, 2,000 is the $40 plan.</p>
+<h2 id="what-we-found-moving-a-real-stockist-list">What we found moving a real Stockist list</h2>
+<p>This month we moved a beverage brand's store locator from Stockist to ours. The brand is sold in about 1,400 convenience and fuel stores across 7 chains. Here's what the export looked like, because it will look like yours.</p>
+<ul>
+<li><strong>1,528 rows came out. 1,421 were real stores.</strong> 106 rows were exact duplicates: the same stores from one chain, listed twice. Stockist showed both copies on the map. One more store was hidden in Stockist, and its export said so in the Visible column.</li>
+<li><strong>There was no retailer column.</strong> Stockist lists stores, not chains, so every row was its own store name ("Hucks # 267"). We added one column, retailer, so the brand could pick products per chain.</li>
+<li><strong>Names needed tidying.</strong> Store names didn't match the chain's own spelling ("Hucks # 267"). We kept each store's own number and standardized the rest ("Huck's #267").</li>
+<li><strong>Small gaps add up.</strong> The country was blank on 659 rows, and one store had no ZIP code. Both had to be filled before every store could be placed on the map.</li>
+</ul>
+<p>None of this is a Stockist problem. It's what a store list looks like after a few years of adding stores by hand and by import. Any switch is a good time to clean it.</p>
+<h2 id="how-to-switch-without-losing-a-day">How to switch without losing a day</h2>
+<ol>
+<li><strong>Export your locations from Stockist</strong> as a spreadsheet.</li>
+<li><strong>Add a retailer column</strong> with the chain name for each store ("Kroger", "CVS"). Fix duplicates and blank countries while you're there.</li>
+<li><strong>Install ConvertCPG Store Locator</strong> and upload the file. We check every row first and show you what we found before anything is saved. We read Stockist's Visible column, so hidden stores stay hidden. Columns we don't use are listed in the preview, then skipped.</li>
+<li><strong>Tick which products each retailer sells</strong> on the Products page.</li>
+<li><strong>Put the new store finder on a hidden page first.</strong> Compare it with your Stockist page: the same ZIP codes, the same stores, on your phone too.</li>
+<li><strong>Swap when they match.</strong> Keep your page's web address so your links still work. The app's setup lets you pick the page you already have.</li>
+<li><strong>Keep Stockist for a week,</strong> then cancel it.</li>
+</ol>
+<p>Our <a href="/apps/where-to-buy/docs/">docs</a> cover the upload file column by column. If you'd rather not do the cleanup yourself, <a href="/#help">send us your export</a> and we'll move it for you.</p>
+<h2 id="which-one-should-you-pick">Which one should you pick?</h2>
+<p>Pick Stockist if search analytics, Google Sheets sync, sites outside Shopify or stores outside North America matter to you. It's a solid app, and its reviews are earned.</p>
+<p>Pick ConvertCPG Store Locator if you're a Shopify brand sold through retail chains, you want products set per chain, and you'd rather not manage a map key. It's <a href="/apps/where-to-buy/#pricing">free up to 25 stores</a>, so you can see your own stores on it before you pay anything.</p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=stockist-alternative">See ConvertCPG Store Locator on the Shopify App Store</a></p>
+</div>
+<footer class="post-foot">
+<div class="author"><img src="/assets/conviction/img/biagio-portrait.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Biagio Mendolia, founder of ConvertCPG</b><span>Ten years building and rebuilding Shopify stores. Maker of the Conviction theme. <a href="/about/">About Biagio →</a></span></div></div>
+<a class="docs-card" href="/conviction/docs/"><div><b>Built on Conviction? Read the docs.</b><span>Every section, block and setting explained in plain language.</span></div><span class="go">Open the docs →</span></a>
+</footer>
+
+</div></div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="site-footer__top">
+<div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
+<div class="site-footer__links">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-stockist-alternative">Store Locator on the App Store</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>
+</div>
+</div>
+<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
+</footer>
+<script src="/assets/conviction.js" defer></script>
+</body>
+</html>
