@@ -36,7 +36,7 @@ SITE = "https://convertcpg.com"
 ORG_ID = SITE + "/#org"
 PERSON_ID = SITE + "/about/#person"
 AUTHOR = "Biagio Mendolia"
-PORTRAIT = "/assets/conviction/img/biagio-portrait.jpg"
+PORTRAIT = "/assets/conviction/img/biagio-portrait-480.webp"
 DEFAULT_OG = "/assets/conviction/img/sowfield-hero.jpg"
 BLOG_CSS = '<link rel="stylesheet" href="/assets/blog.css">\n'
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="ConvertCPG blog" href="/blog/feed.xml">\n'
@@ -298,10 +298,11 @@ def post_page(p, posts):
 
     author = (f'<div class="author"><img src="{PORTRAIT}" alt="" width="64" height="64" loading="lazy" decoding="async">'
               f'<div><b>{AUTHOR}, founder of ConvertCPG</b>'
-              '<span>Ten years building and rebuilding Shopify stores. Maker of the Conviction theme. '
+              '<span>Ten years building Shopify stores for other brands. Founder of ConvertCPG, maker of ConvertCPG Store Locator. '
               '<a href="/about/">About Biagio →</a></span></div></div>')
-    docs_card = ('<a class="docs-card" href="/conviction/docs/"><div><b>Built on Conviction? Read the docs.</b>'
-                 '<span>Every section, block and setting explained in plain language.</span></div><span class="go">Open the docs →</span></a>')
+    docs_card = ('<a class="docs-card" href="/apps/where-to-buy/"><div><b>Sell in stores? Show shoppers where to buy you.</b>'
+                 '<span>ConvertCPG Store Locator: a Where to buy page and “Find it at” on your product pages. Free up to 25 stores.</span></div>'
+                 '<span class="go">See the Store Locator →</span></a>')
 
     page = f"""{header('blog')}
 <main id="content">
@@ -392,7 +393,7 @@ def feed(posts):
            "<channel>\n<title>ConvertCPG Blog</title>\n"
            f"<link>{SITE}/blog/</link>\n"
            f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n'
-           "<description>Shopify conversion for CPG brands: product pages, teardowns and the Conviction theme, from Biagio Mendolia.</description>\n"
+           "<description>Store locators and Shopify conversion for CPG brands: where to buy pages, product pages and teardowns, from Biagio Mendolia.</description>\n"
            f"<language>en</language>\n<lastBuildDate>{last}</lastBuildDate>\n"
            + "\n".join(items) + ("\n" if items else "")
            + "</channel>\n</rss>\n")
