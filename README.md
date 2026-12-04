@@ -19,6 +19,10 @@ robots.txt, sitemap.xml
 tools/build.mjs     regenerates index.html + assets/ from a Claude Design export
 tools/build-site.py builds home, about, FAQ, services and refreshes shared nav/footer
 tools/build-blog.py builds /blog/ from blog-src/*.md (see blog-src/README.md)
+tools/site_pages.py   Store Locator page, What's new, privacy, terms, 404 (called by build-site.py)
+tools/build-sitemap.py rebuilds sitemap.xml from every indexable page, with lastmod
+
+Build order: build-site.py, then build-blog.py, then build-sitemap.py. Commit and push.
 ```
 
 Everything the page needs is served from this repo — there are no CDN or Google Fonts

@@ -425,7 +425,7 @@ def main():
     # Clean generated output so removed or renamed posts do not linger.
     if OUT.exists():
         shutil.rmtree(OUT)
-    lead = "Shopify conversion for CPG brands: product pages, teardowns and what we learn building Conviction."
+    lead = "Shopify conversion for CPG brands: product pages, store locators, teardowns and what we learn building our apps."
     list_page(posts, posts, "Blog | ConvertCPG", "blog/index.html", "Notes on pages that sell.", lead)
     clusters = {}
     for p in posts:

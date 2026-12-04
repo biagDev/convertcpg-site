@@ -1,9 +1,12 @@
 """Shared head, header and footer for the ConvertCPG / Conviction pages."""
 import html
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">')
+# Source Serif 4 is self-hosted: @font-face rules at the top of /assets/conviction.css (2026-12-04).
+# This string is what pages used to carry; refresh_page() removes it from pages not built here.
+OLD_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+             '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">\n')
+FONTS = ""
 
 CLARITY = """<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -25,7 +28,7 @@ def add_clarity(page):
 LISTING = "https://apps.shopify.com/convertcpg-where-to-buy"
 
 NAV = [
-    ("Store Locator", "/#app", "home"),
+    ("Store Locator", "/apps/where-to-buy/", "app"),
     ("Conviction", "/conviction/", "conviction"),
     ("Services", "/services/", "services"),
     ("Blog", "/blog/", "blog"),
@@ -54,7 +57,6 @@ def head(title, description, path, og_image="/assets/conviction/img/sowfield-her
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-{FONTS}
 <link rel="stylesheet" href="/assets/conviction.css">
 {extra}{CLARITY}</head>
 <body>
@@ -72,7 +74,7 @@ def header(active=None, cta=("Install the app", LISTING)):
 <a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
 <nav class="site-nav" id="site-nav" aria-label="Main">
 {chr(10).join(links)}
-<a class="pill pill--ghost" href="/#help">Store Locator support</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
 <a class="pill" href="{cta[1]}">{cta[0]}</a>
 </nav>
 <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
@@ -85,12 +87,17 @@ FOOTER = """<footer class="site-footer">
 <div class="site-footer__top">
 <div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
 <div class="site-footer__links">
-<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
+<a href="/apps/where-to-buy/">Store Locator</a>
 <a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
 <a href="/conviction/">Conviction theme</a>
 <a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
 <a href="/about/">About</a>
 <a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
@@ -101,3 +108,23 @@ FOOTER = """<footer class="site-footer">
 
 def tail():
     return FOOTER + "</body>\n</html>\n"
+
+
+def pic(base, alt, w, h, widths, sizes, lazy=True, high=False):
+    """A responsive WebP <img>. base is the path without extension; files are base-<width>.webp."""
+    srcset = ", ".join(f"{base}-{x}.webp {x}w" for x in widths)
+    mid = widths[min(1, len(widths) - 1)]
+    extra = ' loading="lazy"' if lazy else ""
+    extra += ' fetchpriority="high"' if high else ""
+    return (f'<img src="{base}-{mid}.webp" srcset="{srcset}" sizes="{sizes}" alt="{html.escape(alt)}" '
+            f'width="{w}" height="{h}"{extra}>')
+
+
+def refresh_page(text, active):
+    """Bring a page not built by these scripts up to date: header, footer, no Google Fonts."""
+    import re
+    text = text.replace(OLD_FONTS, "")
+    text = re.sub(r'<header class="site-header">.*?</header>\n', lambda m: header(active), text, count=1, flags=re.S)
+    text = re.sub(r'<footer class="site-footer">.*?</footer>\n(<script src="/assets/conviction.js" defer></script>\n)?',
+                  lambda m: FOOTER, text, count=1, flags=re.S)
+    return add_clarity(text)

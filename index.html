@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ConvertCPG · Store locator and conversion tools for CPG brands on Shopify</title>
+<title>ConvertCPG · Shopify store locator for CPG brands</title>
 <meta name="description" content="ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.">
 <link rel="canonical" href="https://convertcpg.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConvertCPG">
-<meta property="og:title" content="ConvertCPG · Store locator and conversion tools for CPG brands on Shopify">
+<meta property="og:title" content="ConvertCPG · Shopify store locator for CPG brands">
 <meta property="og:description" content="ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.">
 <meta property="og:url" content="https://convertcpg.com/">
 <meta property="og:image" content="https://convertcpg.com/assets/apps/locator/finder.jpg">
@@ -17,10 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/conviction.css">
+<link rel="preload" as="image" href="/assets/apps/locator/finder-800.webp" imagesrcset="/assets/apps/locator/finder-800.webp 800w, /assets/apps/locator/finder-1200.webp 1200w, /assets/apps/locator/finder-1600.webp 1600w" imagesizes="(max-width: 900px) calc(100vw - 32px), 620px" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG","legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/","logo":"https://convertcpg.com/assets/brand/convertcpg-mark-512.png","email":"support@convertcpg.com","founder":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia"}},{"@type":"SoftwareApplication","name":"ConvertCPG Store Locator","applicationCategory":"BusinessApplication","operatingSystem":"Shopify","url":"https://apps.shopify.com/convertcpg-where-to-buy","publisher":{"@id":"https://convertcpg.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}]}</script>
 <style>
 .home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px var(--gutter,32px) 64px;max-width:1280px;margin:0 auto}
@@ -94,12 +92,12 @@
 <div class="site-header__inner">
 <a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
 <nav class="site-nav" id="site-nav" aria-label="Main">
-<a href="/#app">Store Locator</a>
+<a href="/apps/where-to-buy/">Store Locator</a>
 <a href="/conviction/">Conviction</a>
 <a href="/services/">Services</a>
 <a href="/blog/">Blog</a>
 <a href="/about/">About</a>
-<a class="pill pill--ghost" href="/#help">Store Locator support</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
 <a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy">Install the app</a>
 </nav>
 <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
@@ -115,7 +113,7 @@
 <div class="buttons"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="#help" data-topic-link="demo">Book a free demo</a></div>
 <div class="home-hero__micro"><span>Free plan</span><span>No map account or API key</span><span>US, Canada and Mexico</span></div>
 </div>
-<figure class="shot"><img src="/assets/apps/locator/finder.jpg" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
+<figure class="shot"><img src="/assets/apps/locator/finder-1200.webp" srcset="/assets/apps/locator/finder-800.webp 800w, /assets/apps/locator/finder-1200.webp 1200w, /assets/apps/locator/finder-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 620px" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
 </section>
 
 <section class="section section--tint">
@@ -125,18 +123,18 @@
 </div>
 <div class="app-steps"><div class="app-step">
 <div class="app-step__copy"><small>01</small><h3>Add your stores</h3><p>Add them one by one or upload a spreadsheet. Each store is placed on the map for you. No map account or API key.</p></div>
-<figure class="shot"><img src="/assets/apps/locator/admin-home.jpg" alt="The app&#x27;s home page in the Shopify admin: the setup guide with all five steps done, and 307 stores across 8 retailers" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/apps/locator/admin-home-1200.webp" srcset="/assets/apps/locator/admin-home-800.webp 800w, /assets/apps/locator/admin-home-1200.webp 1200w, /assets/apps/locator/admin-home-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 700px" alt="The app&#x27;s home page in the Shopify admin: the setup guide with all five steps done, and 307 stores across 8 retailers" width="1600" height="900" loading="lazy"></figure>
 </div><div class="app-step">
 <div class="app-step__copy"><small>02</small><h3>Pick what each retailer sells</h3><p>Tick the products each retailer carries once. Every store of that retailer follows, so shoppers only see stores that stock what they want.</p></div>
-<figure class="shot"><img src="/assets/apps/locator/admin-products.jpg" alt="The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/apps/locator/admin-products-1200.webp" srcset="/assets/apps/locator/admin-products-800.webp 800w, /assets/apps/locator/admin-products-1200.webp 1200w, /assets/apps/locator/admin-products-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 700px" alt="The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product" width="1600" height="900" loading="lazy"></figure>
 </div><div class="app-step">
 <div class="app-step__copy"><small>03</small><h3>Show it on your store</h3><p>A store finder on your Where to buy page and “Find it at” on your product pages, added from your theme editor. No code.</p></div>
-<figure class="shot"><img src="/assets/apps/locator/find-it-at.jpg" alt="A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/apps/locator/find-it-at-1200.webp" srcset="/assets/apps/locator/find-it-at-800.webp 800w, /assets/apps/locator/find-it-at-1200.webp 1200w, /assets/apps/locator/find-it-at-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 700px" alt="A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button" width="1600" height="900" loading="lazy"></figure>
 </div><div class="app-step">
 <div class="app-step__copy"><small>04</small><h3>Make it look like your store</h3><p>Pick the map style and the colour of your store markers in the app. Changes show on your store as soon as you save.</p></div>
-<figure class="shot"><img src="/assets/apps/locator/customize.jpg" alt="The Customize page in the app: a colour map of Austin with numbered markers, map style options and the store marker colour" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/apps/locator/customize-1200.webp" srcset="/assets/apps/locator/customize-800.webp 800w, /assets/apps/locator/customize-1200.webp 1200w, /assets/apps/locator/customize-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 700px" alt="The Customize page in the app: a colour map of Austin with numbered markers, map style options and the store marker colour" width="1600" height="900" loading="lazy"></figure>
 </div></div>
-<div class="buttons" style="margin-top:56px"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/docs/">Read the docs</a></div>
+<div class="buttons" style="margin-top:56px"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/">See everything it does</a></div>
 </section>
 
 <section class="section" id="help">
@@ -166,7 +164,7 @@
 <section class="section section--tint">
 <div class="founder-home">
 <figure class="portrait" style="margin:0">
-<img src="/assets/conviction/img/biagio-portrait.jpg" alt="Biagio Mendolia" width="960" height="1200" loading="lazy">
+<img src="/assets/conviction/img/biagio-portrait-960.webp" srcset="/assets/conviction/img/biagio-portrait-480.webp 480w, /assets/conviction/img/biagio-portrait-960.webp 960w" sizes="(max-width: 900px) 360px, 420px" alt="Biagio Mendolia" width="960" height="1200" loading="lazy">
 <figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG</span></figcaption>
 </figure>
 <div>
@@ -203,7 +201,7 @@
 <section class="section">
 <div class="section-head"><h2 class="h2">Coming next.</h2><p>Two more ways to help a CPG product page sell.</p></div>
 <div class="next">
-<article><small>Shopify theme · In review</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. In review for the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
+<article><small>Shopify theme · In development</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. Coming to the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
 <article><small>Shopify app · In development</small><h3>A product page app for CPG</h3><p>Our second app, built to turn more product page visitors into buyers on any theme.</p><a href="#help" data-topic-link="next">Tell me when it launches →</a></article>
 </div>
 </section>
@@ -218,12 +216,17 @@
 <div class="site-footer__top">
 <div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
 <div class="site-footer__links">
-<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
+<a href="/apps/where-to-buy/">Store Locator</a>
 <a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
 <a href="/conviction/">Conviction theme</a>
 <a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
 <a href="/about/">About</a>
 <a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>

@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_layout import head, header, tail, FOOTER, LISTING, add_clarity  # noqa: E402
+from site_layout import head, header, tail, FOOTER, LISTING, add_clarity, pic, refresh_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = "/assets/conviction/img/"
@@ -81,7 +81,7 @@ def conviction_page():
     diff = ['<div class="head" aria-hidden="true"></div><div class="head">A typical theme</div><div class="head us">Conviction</div>']
     for k, a, b in DIFF:
         diff.append(f'<div class="k">{e(k)}</div><div>{e(a)}</div><div class="us">{e(b)}</div>')
-    body = f"""<div class="announce">Conviction is in review for the Shopify Theme Store. <a href="/conviction/docs/">Read the docs</a></div>
+    body = f"""<div class="announce">Conviction is coming to the Shopify Theme Store. <a href="/conviction/docs/">Read the docs</a></div>
 {header('conviction')}
 <main id="content">
 <section class="hero" data-rail-hide>
@@ -237,7 +237,7 @@ def conviction_page():
 <div class="mini-faq">
 <div style="display:flex;flex-direction:column;gap:20px"><h2 class="h2">Before you buy.</h2><a href="/conviction/faq/">All questions →</a></div>
 <dl>
-<dt>When can I buy Conviction?</dt><dd>Conviction is in review for the Shopify Theme Store. Once it's approved, it will be sold there and only there.</dd>
+<dt>When can I buy Conviction?</dt><dd>Conviction is in development for the Shopify Theme Store. Once it's approved, it will be sold there and only there.</dd>
 <dt>Will I be able to try it first?</dt><dd>Yes. Shopify lets you add a Theme Store theme to your store and customize it with your own products for free. You pay when you publish.</dd>
 <dt>Is it a one-time payment?</dt><dd>Yes. One payment on the Shopify Theme Store, with free updates.</dd>
 <dt>Does it work with my apps?</dt><dd>Reviews and bundle apps plug in with app blocks. Shopify Subscriptions, Recharge, Skio, Smartrr and other selling plan apps show in the buy box on their own.</dd>
@@ -247,7 +247,7 @@ def conviction_page():
 
 <section class="final" data-rail="Coming soon to the Shopify Theme Store." data-rail-sub="Conviction">
 <h2>Let your product page make the case.</h2>
-<p>Conviction is in review for the Shopify Theme Store.</p>
+<p>Conviction is in development for the Shopify Theme Store.</p>
 <div class="buttons" style="justify-content:center"><span class="button button--soon-dark" aria-disabled="true">Coming soon to the Shopify Theme Store</span><a class="button button--light" href="/conviction/docs/">Read the docs</a></div>
 </section>
 </main>
@@ -279,11 +279,13 @@ TOPICS = [
 ]
 APP_STEPS = [
     ("Add your stores", "Add them one by one or upload a spreadsheet. Each store is placed on the map for you. No map account or API key.", "admin-home.jpg",
-     "The app's home page in the Shopify admin: the setup guide with all five steps done, and 306 stores across 7 retailers"),
+     "The app's home page in the Shopify admin: the setup guide with all five steps done, and 307 stores across 8 retailers"),
     ("Pick what each retailer sells", "Tick the products each retailer carries once. Every store of that retailer follows, so shoppers only see stores that stock what they want.", "admin-products.jpg",
      "The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product"),
     ("Show it on your store", "A store finder on your Where to buy page and “Find it at” on your product pages, added from your theme editor. No code.", "find-it-at.jpg",
      "A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button"),
+    ("Make it look like your store", "Pick the map style and the colour of your store markers in the app. Changes show on your store as soon as you save.", "customize.jpg",
+     "The Customize page in the app: a colour map of Austin with numbered markers, map style options and the store marker colour"),
 ]
 
 HOME_CSS = """<style>
@@ -329,6 +331,8 @@ HOME_CSS = """<style>
 .next a{margin-top:auto;font-weight:500}
 .svc-mini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
 .svc-mini .process{grid-template-columns:1fr 1fr}
+.svc-mini .process>div{padding-bottom:28px}
+.svc-mini .process>div:nth-child(odd){border-left:0;padding-left:0}
 @media (max-width:900px){
 .home-hero,.app-step,.app-step:nth-child(even),.help,.founder-home,.svc-mini,.next{grid-template-columns:minmax(0,1fr);gap:32px}
 .home-hero{padding:40px 16px 40px}
@@ -339,6 +343,7 @@ HOME_CSS = """<style>
 .home-hero .buttons .button{width:100%}
 .founder-home .portrait img{max-width:360px}
 .svc-mini .process{grid-template-columns:minmax(0,1fr)}
+.svc-mini .process>div{border-left:0;padding-left:0}
 }
 </style>
 """
@@ -397,7 +402,7 @@ def home():
     e = html.escape
     steps = "".join(f"""<div class="app-step">
 <div class="app-step__copy"><small>0{i+1}</small><h3>{e(t)}</h3><p>{e(d)}</p></div>
-<figure class="shot"><img src="{APP_IMG}{img}" alt="{e(alt)}" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot">{pic(APP_IMG + img[:-4], alt, 1600, 900, [800, 1200, 1600], "(max-width: 900px) calc(100vw - 32px), 700px")}</figure>
 </div>""" for i, (t, d, img, alt) in enumerate(APP_STEPS))
     options = "".join(f'<option value="{v}" data-product="{e(p)}">{e(l)}</option>' for v, l, p in TOPICS)
     body = f"""{header('home')}
@@ -410,7 +415,7 @@ def home():
 <div class="buttons"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="#help" data-topic-link="demo">Book a free demo</a></div>
 <div class="home-hero__micro"><span>Free plan</span><span>No map account or API key</span><span>US, Canada and Mexico</span></div>
 </div>
-<figure class="shot"><img src="{APP_IMG}finder.jpg" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
+<figure class="shot">{pic(APP_IMG + "finder", "A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins", 1600, 900, [800, 1200, 1600], "(max-width: 900px) calc(100vw - 32px), 620px", lazy=False, high=True)}</figure>
 </section>
 
 <section class="section section--tint">
@@ -419,7 +424,7 @@ def home():
 <p>A setup guide in the app walks you through them and ticks each one off once shoppers can see it.</p>
 </div>
 <div class="app-steps">{steps}</div>
-<div class="buttons" style="margin-top:56px"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/docs/">Read the docs</a></div>
+<div class="buttons" style="margin-top:56px"><a class="button" href="{LISTING}">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/">See everything it does</a></div>
 </section>
 
 <section class="section" id="help">
@@ -449,7 +454,7 @@ def home():
 <section class="section section--tint">
 <div class="founder-home">
 <figure class="portrait" style="margin:0">
-<img src="{IMG}biagio-portrait.jpg" alt="Biagio Mendolia" width="960" height="1200" loading="lazy">
+{pic(IMG + "biagio-portrait", "Biagio Mendolia", 960, 1200, [480, 960], "(max-width: 900px) 360px, 420px")}
 <figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG</span></figcaption>
 </figure>
 <div>
@@ -486,7 +491,7 @@ def home():
 <section class="section">
 <div class="section-head"><h2 class="h2">Coming next.</h2><p>Two more ways to help a CPG product page sell.</p></div>
 <div class="next">
-<article><small>Shopify theme · In review</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. In review for the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
+<article><small>Shopify theme · In development</small><h3>Conviction</h3><p>A theme for brands that teach and sell on the same page. Story sections, and a buy bar that changes its message as shoppers read. Coming to the Shopify Theme Store.</p><a href="/conviction/">See Conviction →</a></article>
 <article><small>Shopify app · In development</small><h3>A product page app for CPG</h3><p>Our second app, built to turn more product page visitors into buyers on any theme.</p><a href="#help" data-topic-link="next">Tell me when it launches →</a></article>
 </div>
 </section>
@@ -505,12 +510,12 @@ def home():
               '{"@type":"SoftwareApplication","name":"ConvertCPG Store Locator","applicationCategory":"BusinessApplication","operatingSystem":"Shopify",'
               '"url":"' + LISTING + '","publisher":{"@id":"https://convertcpg.com/#org"},'
               '"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free plan available"}}]}</script>\n')
-    write("index.html", head("ConvertCPG · Store locator and conversion tools for CPG brands on Shopify",
+    write("index.html", head("ConvertCPG · Shopify store locator for CPG brands",
                              "ConvertCPG Store Locator shows shoppers which stores carry your product, on a map, from your Shopify store. Free plan. Built by a Shopify operator for CPG brands.",
-                             "/", og_image=APP_IMG + "finder.jpg", extra=jsonld + HOME_CSS) + body + FOOTER + HOME_JS + "</body>\n</html>\n")
+                             "/", og_image=APP_IMG + "finder.jpg", extra='<link rel="preload" as="image" href="' + APP_IMG + 'finder-800.webp" imagesrcset="' + APP_IMG + 'finder-800.webp 800w, ' + APP_IMG + 'finder-1200.webp 1200w, ' + APP_IMG + 'finder-1600.webp 1600w" imagesizes="(max-width: 900px) calc(100vw - 32px), 620px" fetchpriority="high">\n' + jsonld + HOME_CSS) + body + FOOTER + HOME_JS + "</body>\n</html>\n")
 
 
-# ---------------------------------------------------------------- ABOUT
+# ---------------------------------------------------------------- ABOUT (rewritten 2026-12-04: apps first)
 def about():
     cases = [("A", "0.52%", "1.19%", "$27,727 to $47,019"), ("B", "1.4%", "4.31%", "$4,000 to $17,000"), ("C", "3.3%", "4.73%", "$84,150 to $138,924")]
     cs = "".join(f'<div class="case"><small>DTC brand on Shopify · {a}</small><div class="nums"><s>{b}</s><b>{c}</b></div><p>Conversion rate. Monthly revenue from {d}.</p></div>' for a, b, c, d in cases)
@@ -519,12 +524,12 @@ def about():
 <section class="section about-hero">
 <div style="display:flex;flex-direction:column;gap:26px">
 <div class="kicker kicker--plain">About ConvertCPG</div>
-<h1>A product page is an argument. I built the theme that makes it.</h1>
-<p class="lead">Ten years of building, fixing and rebuilding Shopify stores. Conviction is what I kept building by hand, finally made into a theme.</p>
+<h1>I build the Shopify tools I kept making by hand.</h1>
+<p class="lead">Ten years of building and fixing Shopify stores for other people's brands. ConvertCPG turns the fixes that worked into apps any brand can install.</p>
 </div>
 <figure class="portrait" style="margin:0">
-<img src="{IMG}biagio-portrait.jpg" alt="Biagio Mendolia" width="960" height="1200">
-<figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG. Builder of Conviction.</span></figcaption>
+{pic(IMG + "biagio-portrait", "Biagio Mendolia", 960, 1200, [480, 960], "(max-width: 900px) 90vw, 460px", lazy=False)}
+<figcaption><strong>Biagio Mendolia</strong><br><span>Founder, ConvertCPG</span></figcaption>
 </figure>
 </section>
 
@@ -532,21 +537,21 @@ def about():
 <div><b>10+</b><span>years in ecommerce, since age 16</span></div>
 <div><b>100s</b><span>of Shopify brands worked on</span></div>
 <div><b>3x</b><span>conversion rate on one client store, 1.4% to 4.31%</span></div>
-<div><b>2</b><span>business days, the most you'll wait for a reply from me</span></div>
+<div><b>1</b><span>business day, the most you'll wait for a reply about the app</span></div>
 </section>
 
 <section class="section letter">
 <div>
 <div class="kicker kicker--plain" style="margin-bottom:16px">The founder note</div>
-<blockquote>“Most themes give your product a price and a button. They don't give it room to make the case.”</blockquote>
+<blockquote>“Each app is something I kept doing by hand for clients.”</blockquote>
 <div class="rule" aria-hidden="true"></div>
 </div>
 <div class="letter__body">
 <p>I built my first online store at 16. I've been doing some version of this ever since.</p>
-<p>I've spent ten years building and fixing Shopify stores for other people's brands. Hundreds of them. Supplements, skincare, drinks, gadgets, food. I built a DTC brand of my own and sold it. Today I work with CPG founders on one thing: getting more of the people who land on their store to buy.</p>
-<p>Over all those stores, the same thing kept happening. A founder picks a beautiful theme. They load their product. The page looks great and sells badly. There's a gallery, a price and a button, and nowhere to make the argument. What this is. Why it's different. Why it's worth the money. What happens if it doesn't work.</p>
-<p>So I'd rebuild the product page by hand. Story first. Proof right next to the claim. Objections answered before anyone asks. A buy button that never leaves the screen and knows what the shopper just read. It worked, over and over, on stores of every size.</p>
-<p>Conviction is that page, built into a theme. So you get it without hiring me to rebuild yours.</p>
+<p>I've spent ten years building and fixing Shopify stores for other people's brands. Hundreds of them. Supplements, skincare, drinks, gadgets, food. I built a DTC brand of my own and sold it.</p>
+<p>ConvertCPG makes Shopify apps and themes for CPG brands. Each one is something I kept doing by hand for clients, built so you can have it without hiring me.</p>
+<p>The first is <a href="/apps/where-to-buy/">ConvertCPG Store Locator</a>: a Where to buy page and “Find it at” on product pages, for brands sold in grocery, pharmacy and specialty retail. Next is an app for the product page itself, built to turn more visitors into buyers. And <a href="/conviction/">Conviction</a>, a theme for brands that teach and sell on the same page, is coming to the Shopify Theme Store.</p>
+<p>I still take on a few <a href="/services/">conversion projects</a> for CPG brands. That work is where the apps come from.</p>
 <p>When you email support, you get me. I'd rather hear what's broken than guess.</p>
 <div class="sig" style="padding-top:8px">Biagio<small>Biagio Mendolia, founder</small></div>
 </div>
@@ -554,37 +559,37 @@ def about():
 
 <section class="section section--tint">
 <div class="section-head">
-<h2 class="h2" style="max-width:720px;font-size:clamp(32px,3.6vw,48px)">What the approach did before it was a theme.</h2>
-<p style="font-size:14px;color:#6B6B68">Client results from my past work. Same brand, before and after a product page rebuild. Not results from the Conviction theme.</p>
+<h2 class="h2" style="max-width:720px;font-size:clamp(32px,3.6vw,48px)">What the work did for clients.</h2>
+<p style="font-size:14px;color:#6B6B68">Client results from my past work. Same brand, before and after a product page rebuild. Not results from our apps or theme.</p>
 </div>
 <div class="cases">{cs}</div>
 </section>
 
 <section class="section values">
-<div><small>01</small><h3>Honest pages only</h3><p>No countdown timers. No fake stock counts. Conviction persuades with the product's real story and real proof.</p></div>
-<div><small>02</small><h3>Native, not bolted on</h3><p>The Rail, bundle tiers and story sections are built into the theme. No extra app to install, pay for or slow you down.</p></div>
-<div><small>03</small><h3>One theme, done well</h3><p>We make one theme. Every update and every support reply goes into making it better.</p></div>
+<div><small>01</small><h3>Honest pages only</h3><p>No countdown timers. No fake stock counts. Nothing we make tricks a shopper into buying.</p></div>
+<div><small>02</small><h3>Native, not bolted on</h3><p>Our app adds blocks you place in your theme editor. It never changes your theme's code.</p></div>
+<div><small>03</small><h3>Small releases, often</h3><p>We watch how setup goes on real stores and fix what's confusing first. Every change is listed on <a href="/apps/where-to-buy/whats-new/">What's new</a>.</p></div>
 </section>
 
 <section class="cta-band">
-<h2>See the page I kept building by hand.</h2>
-<div class="buttons"><a class="button button--light" href="/conviction/#rail">See how it works</a><a class="button button--outline-light" href="/conviction/support/">Ask me a question</a></div>
+<h2>Show shoppers where to buy you.</h2>
+<div class="buttons"><a class="button button--light" href="/apps/where-to-buy/">See the Store Locator</a><a class="button button--outline-light" href="/#help">Ask me a question</a></div>
 </section>
 </main>
 """
     jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://convertcpg.com/about/#person",'
-              '"name":"Biagio Mendolia","jobTitle":"Founder","url":"https://convertcpg.com/about/",'
+              '"name":"Biagio Mendolia","jobTitle":"Founder, ConvertCPG","url":"https://convertcpg.com/about/",'
               '"image":"https://convertcpg.com' + IMG + 'biagio-portrait.jpg",'
               '"worksFor":{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG"},'
-              '"knowsAbout":["Shopify","Conversion rate optimization","Ecommerce product pages","CPG brands"]}</script>\n')
-    write("about/index.html", head("About · ConvertCPG",
-                                   "ConvertCPG is Biagio Mendolia: ten years building and rebuilding Shopify stores, now the maker of the Conviction theme.",
+              '"knowsAbout":["Shopify","Shopify apps","Store locators","Conversion rate optimization","Ecommerce product pages","CPG brands"]}</script>\n')
+    write("about/index.html", head("About Biagio Mendolia, founder of ConvertCPG",
+                                   "ConvertCPG is Biagio Mendolia: ten years building Shopify stores for other brands, now making Shopify apps for CPG brands, starting with ConvertCPG Store Locator.",
                                    "/about/", og_image=IMG + "biagio-portrait.jpg", extra=jsonld) + body + tail())
 
 
 # ---------------------------------------------------------------- FAQ
 FAQS = [
-    ("buying", "When can I buy Conviction?", "Conviction is in review for the Shopify Theme Store. Once it's approved, it will be sold there and only there. Shopify handles the payment and the license."),
+    ("buying", "When can I buy Conviction?", "Conviction is in development for the Shopify Theme Store. Once it's approved, it will be sold there and only there. Shopify handles the payment and the license."),
     ("buying", "Will I be able to try it before I pay?", "Yes. Shopify lets you add a Theme Store theme to your store and customize it with your own products for free. You only pay when you publish it."),
     ("buying", "Is it a one-time payment?", "Yes. One payment on the Shopify Theme Store, no subscription. Updates are free for as long as you use the theme."),
     ("license", "Can I use it on more than one store?", "Each purchase covers one store. One license covers every market inside that store. For a second store, buy Conviction from that store."),
@@ -763,3 +768,10 @@ if __name__ == "__main__":
     services()
     support()
     docs_header()
+    for path, active in [("conviction/docs/index.html", "docs"), ("apps/where-to-buy/docs/index.html", "app"),
+                         ("apps/where-to-buy/support/index.html", "app"), ("apps/where-to-buy/privacy/index.html", "app")]:
+        f = ROOT / path
+        f.write_text(refresh_page(f.read_text(), active))
+        print("Refreshed", path)
+    import site_pages
+    site_pages.build(HOME_CSS, write)

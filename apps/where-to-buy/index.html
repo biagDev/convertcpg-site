@@ -2,11 +2,234 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ConvertCPG Store Locator · ConvertCPG</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://convertcpg.com/#app">
-<meta http-equiv="refresh" content="0; url=/#app">
-<script>location.replace("/#app");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvertCPG Store Locator: Where to buy page for Shopify</title>
+<meta name="description" content="Show shoppers which nearby stores carry each product. A store finder for your Where to buy page and “Find it at” on product pages. Free up to 25 stores.">
+<link rel="canonical" href="https://convertcpg.com/apps/where-to-buy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ConvertCPG">
+<meta property="og:title" content="ConvertCPG Store Locator: Where to buy page for Shopify">
+<meta property="og:description" content="Show shoppers which nearby stores carry each product. A store finder for your Where to buy page and “Find it at” on product pages. Free up to 25 stores.">
+<meta property="og:url" content="https://convertcpg.com/apps/where-to-buy/">
+<meta property="og:image" content="https://convertcpg.com/assets/apps/locator/finder.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/conviction.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://convertcpg.com/apps/where-to-buy/#app","name":"ConvertCPG Store Locator","applicationCategory":"BusinessApplication","applicationSubCategory":"Store locator","operatingSystem":"Shopify","url":"https://convertcpg.com/apps/where-to-buy/","installUrl":"https://apps.shopify.com/convertcpg-where-to-buy","sameAs":["https://apps.shopify.com/convertcpg-where-to-buy"],"description":"Show shoppers which nearby stores carry each product: a store finder for your Where to buy page and “Find it at” on product pages.","datePublished":"2026-12-01","image":"https://convertcpg.com/assets/apps/locator/finder.jpg","publisher":{"@id":"https://convertcpg.com/#org"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"39.99","offerCount":"4"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://convertcpg.com/"},{"@type":"ListItem","position":2,"name":"Store Locator","item":"https://convertcpg.com/apps/where-to-buy/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Google Maps key or a map account?","acceptedAnswer":{"@type":"Answer","text":"No. The map and the address lookup are built in. If you would rather show Google Maps, you can add your own Google key in the app."}},{"@type":"Question","name":"Which countries does it work in?","acceptedAnswer":{"@type":"Answer","text":"The map works everywhere. Stores in the US, Canada and Mexico are placed on the map from their address. For a store anywhere else, enter its latitude and longitude."}},{"@type":"Question","name":"Can I show only the stores that carry a certain product?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick the products each retailer sells, and every store of that retailer follows. Shoppers can filter by product, and “Find it at” on a product page only lists the retailers that sell it."}},{"@type":"Question","name":"I already have a store locator page. Can I keep it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep the page and its web address, pick it in setup step 4, then remove your old locator from it. The Installation tab in the app walks you through it."}},{"@type":"Question","name":"Can I move my stores over from Stockist?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export your locations from Stockist and upload the file. We read its columns as they are, including Visible, and show you anything we skip before you save."}},{"@type":"Question","name":"Is there a free plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free covers up to 25 stores with every feature, and shows a small ConvertCPG credit under the store finder. Paid plans hold more stores, drop the credit, and come with a 14-day free trial."}},{"@type":"Question","name":"What happens to my data if I uninstall?","acceptedAnswer":{"@type":"Answer","text":"Your retailers and stores are saved in your own Shopify store, so reinstalling brings them back. After you uninstall, Shopify asks us to delete your shop's data from our servers, and we do."}},{"@type":"Question","name":"Who answers support?","acceptedAnswer":{"@type":"Answer","text":"The people who built the app. Chat from inside the app or email support@convertcpg.com. We answer within one business day."}}]}]}</script>
+<style>
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px var(--gutter,32px) 64px;max-width:1280px;margin:0 auto}
+.home-hero h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.018em}
+.home-hero .lead{margin:22px 0 0}
+.home-hero .buttons{margin-top:30px}
+.home-hero__micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
+.home-hero__micro span::before{content:"✓ ";color:var(--sand-text)}
+.shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -28px rgba(20,20,18,.35);background:var(--paper)}
+.shot img{display:block;width:100%;height:auto}
+.app-steps{display:grid;gap:72px}
+.app-step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.app-step:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.app-step:nth-child(even) .app-step__copy{order:2}
+.app-step small{font-family:var(--serif);font-size:22px;color:var(--sand-text)}
+.app-step h3{margin:8px 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.app-step p{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
+.help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.help__side p{margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--text-2)}
+.help-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.help-form .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}
+.help-form .field--full{grid-column:1/-1}
+.help-form select{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;font-size:16px;color:inherit}
+.help-form select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.help-form .field textarea{min-height:130px}
+.help-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.help-form button{justify-self:start}
+.help-msg{grid-column:1/-1;margin:0;padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.5}
+.help-msg--err{background:#FBEAE7;color:#8A2A1B}
+.help-thanks{padding:32px;border-radius:18px;background:var(--tint)}
+.help-thanks h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:30px}
+.help-thanks p{margin:0;font-size:16px;line-height:1.6;color:var(--text-2)}
+.founder-home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center}
+.founder-home .portrait{position:relative}
+.founder-home .letter__body{display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--text-2)}
+.founder-home h2{margin:0 0 6px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.next article{display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.next small{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--sand-text)}
+.next h3{margin:0;font-family:var(--serif);font-weight:400;font-size:30px}
+.next p{margin:0;font-size:16px;line-height:1.65;color:var(--text-2)}
+.next a{margin-top:auto;font-weight:500}
+.svc-mini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.svc-mini .process{grid-template-columns:1fr 1fr}
+.svc-mini .process>div{padding-bottom:28px}
+.svc-mini .process>div:nth-child(odd){border-left:0;padding-left:0}
+@media (max-width:900px){
+.home-hero,.app-step,.app-step:nth-child(even),.help,.founder-home,.svc-mini,.next{grid-template-columns:minmax(0,1fr);gap:32px}
+.home-hero{padding:40px 16px 40px}
+.app-step:nth-child(even) .app-step__copy{order:0}
+.app-steps{gap:56px}
+.help-form{grid-template-columns:minmax(0,1fr);padding:22px}
+.help-form button{justify-self:stretch}
+.home-hero .buttons .button{width:100%}
+.founder-home .portrait img{max-width:360px}
+.svc-mini .process{grid-template-columns:minmax(0,1fr)}
+.svc-mini .process>div{border-left:0;padding-left:0}
+}
+</style>
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feat article{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.feat h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2}
+.feat p{margin:0;font-size:16px;line-height:1.6;color:var(--text-2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.two h3{margin:16px 0 8px;font-family:var(--serif);font-weight:400;font-size:28px}
+.two p{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plans article{display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.plans h3{margin:0;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sand-text)}
+.plans .price{font-family:var(--serif);font-size:40px;line-height:1}
+.plans .price small{font-family:var(--sans);font-size:15px;color:var(--muted)}
+.plans p{margin:0;font-size:15px;line-height:1.55;color:var(--text-2)}
+.plans .stores{font-size:17px;font-weight:600;color:var(--ink)}
+.fine{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.fit-list{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fit-list > div{padding:28px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.fit-list h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:26px}
+.fit-list ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7;color:var(--text-2)}
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps5 li{counter-increment:s;padding:24px 20px;border-top:1px solid var(--ink)}
+.steps5 li::before{content:"0" counter(s);display:block;font-family:var(--serif);font-size:22px;color:var(--sand-text);margin-bottom:8px}
+.steps5 strong{display:block;font-size:17px;margin-bottom:6px}
+.steps5 span{font-size:15px;line-height:1.55;color:var(--text-2)}
+.log{max-width:820px}
+.log section{padding:36px 0;border-top:1px solid var(--edge)}
+.log section:first-child{border-top:0;padding-top:0}
+.log h2{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:32px}
+.log .tagline{margin:0 0 18px;color:var(--muted);font-size:15px}
+.log ul{margin:0;padding-left:20px;font-size:17px;line-height:1.7;color:var(--text-2)}
+.log li{margin:8px 0}
+.legal .updated{color:var(--muted);font-size:15px}
+.legal .summary{padding:24px 28px;border-radius:16px;background:var(--tint);margin:0 0 40px}
+.legal .summary ul{margin:0}
+.nf{min-height:60vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:96px var(--gutter)}
+.nf ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){
+.feat,.two,.plans,.fit-list{grid-template-columns:minmax(0,1fr)}
+.steps5{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yrv56geech");
+</script>
 </head>
-<body><p><a href="/#app">ConvertCPG Store Locator</a></p></body>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<div class="site-header__inner">
+<a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="/apps/where-to-buy/" aria-current="page">Store Locator</a>
+<a href="/conviction/">Conviction</a>
+<a href="/services/">Services</a>
+<a href="/blog/">Blog</a>
+<a href="/about/">About</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
+<a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy">Install the app</a>
+</nav>
+<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+</div>
+</header>
+
+<main id="content">
+<section class="home-hero">
+<div>
+<div class="app-lockup"><img src="/assets/apps/locator/icon.png" alt="" width="56" height="56"><div><strong>ConvertCPG Store Locator</strong><span>Shopify app · Launched December 1, 2026</span></div></div>
+<h1>A Where to buy page for brands sold in stores.</h1>
+<p class="lead">Shoppers search by ZIP code, city or their location and see the nearest stores that carry the product they want. Built for brands sold in grocery, pharmacy and specialty retail.</p>
+<div class="buttons"><a class="button" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--ghost" href="/apps/where-to-buy/docs/">Read the docs</a></div>
+<div class="home-hero__micro"><span>Free up to 25 stores</span><span>No map account or API key</span><span>US, Canada and Mexico</span></div>
+</div>
+<figure class="shot"><img src="/assets/apps/locator/finder-1200.webp" srcset="/assets/apps/locator/finder-800.webp 800w, /assets/apps/locator/finder-1200.webp 1200w, /assets/apps/locator/finder-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 620px" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900" fetchpriority="high"></figure>
+</section>
+
+<section class="section section--tint">
+<div class="section-head"><h2 class="h2" style="max-width:640px">Two pieces, both from your theme editor.</h2><p>The app adds blocks you place in your theme. It never changes your theme's code.</p></div>
+<div class="two">
+<div><figure class="shot"><img loading="lazy" src="/assets/apps/locator/finder-1200.webp" srcset="/assets/apps/locator/finder-800.webp 800w, /assets/apps/locator/finder-1200.webp 1200w, /assets/apps/locator/finder-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 620px" alt="A Where to buy page: search for ZIP 78701 with a list of nearby stores and their retailers next to a map with numbered pins" width="1600" height="900"></figure><h3>The store finder</h3><p>Goes on your Where to buy page. A search box, the nearest stores in a list and a map, with filters for distance, retailer and product.</p></div>
+<div><figure class="shot"><img src="/assets/apps/locator/find-it-at-1200.webp" srcset="/assets/apps/locator/find-it-at-800.webp 800w, /assets/apps/locator/find-it-at-1200.webp 1200w, /assets/apps/locator/find-it-at-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 600px" alt="A product page with “Find it in stores at” listing five retailers and a “Find a store near me” button" width="1600" height="900" loading="lazy"></figure><h3>“Find it at”</h3><p>Goes on your product pages. It lists the retailers that sell that product, with a “Find a store near me” button that opens your store finder.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2 class="h2" style="max-width:640px">What it does.</h2><p>Every feature is on every plan, including Free.</p></div>
+<div class="feat"><article><h3>Search by ZIP, city or location</h3><p>Shoppers type a ZIP code or a city, or use their location. Suggestions appear as they type, including neighborhoods of big US cities.</p></article><article><h3>List and map, side by side</h3><p>The nearest stores in a list with distance, address, phone and directions, next to a map with numbered pins.</p></article><article><h3>Only the stores that carry it</h3><p>Tick what each retailer sells once. Every store of that retailer follows. A single store can have its own list too.</p></article><article><h3>“Find it at” on product pages</h3><p>Each product page shows the retailers that sell that product, with a button to find a store nearby.</p></article><article><h3>Spreadsheet upload</h3><p>Upload up to 5,000 stores per file. We check every row first and show what we found. Download your stores, edit, upload again to update.</p></article><article><h3>Placed on the map for you</h3><p>Stores in the US, Canada and Mexico are placed from their address. Any store whose spot looks off is flagged so you can check it.</p></article><article><h3>No map account or key</h3><p>The map and address lookup are built in. Prefer Google Maps? You can add your own Google key.</p></article><article><h3>Hide a store</h3><p>Take a store off the finder without deleting it. It stays saved for later.</p></article><article><h3>Make it look like your store</h3><p>Pick the map style, marker color, layout and how “Find it at” looks. Miles or kilometers.</p></article></div>
+</section>
+
+<section class="section section--tint">
+<div class="section-head"><h2 class="h2" style="max-width:640px">Live in five steps.</h2><p>A setup guide in the app walks you through them.</p></div>
+<ol class="steps5"><li><strong>Add your stores</strong><span>One by one, or upload a spreadsheet.</span></li><li><strong>Pick where each product is sold</strong><span>Once per retailer. Stores follow.</span></li><li><strong>Add “Find it at” to product pages</strong><span>One click opens your theme editor with it added.</span></li><li><strong>Set up your Where to buy page</strong><span>Pick an existing page or let the app make one.</span></li><li><strong>Look at a product page</strong><span>The guide ticks off each step once shoppers can see it.</span></li></ol>
+<div class="two" style="margin-top:48px">
+<figure class="shot"><img src="/assets/apps/locator/admin-home-1200.webp" srcset="/assets/apps/locator/admin-home-800.webp 800w, /assets/apps/locator/admin-home-1200.webp 1200w, /assets/apps/locator/admin-home-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 600px" alt="The app&#x27;s home page in the Shopify admin: the setup guide with all five steps done, and 307 stores across 8 retailers" width="1600" height="900" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/apps/locator/admin-products-1200.webp" srcset="/assets/apps/locator/admin-products-800.webp 800w, /assets/apps/locator/admin-products-1200.webp 1200w, /assets/apps/locator/admin-products-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 600px" alt="The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product" width="1600" height="900" loading="lazy"></figure>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="section-head"><h2 class="h2" style="max-width:640px">Pricing.</h2><p>Every plan has every feature. Paid plans hold more stores and drop the small ConvertCPG credit under the store finder.</p></div>
+<div class="plans"><article><h3>Free</h3><div class="price">$0<small></small></div><p class="stores">Up to 25 stores</p><p>No charge. Shows a small ConvertCPG credit under the store finder.</p><p>Store finder, “Find it at”, spreadsheet upload, chat and email support</p></article><article><h3>Starter</h3><div class="price">$9.99<small> / month</small></div><p class="stores">Up to 250 stores</p><p>or $95.90 a year, 20% less</p><p>Everything in Free</p><p>14-day free trial</p></article><article><h3>Growth</h3><div class="price">$19.99<small> / month</small></div><p class="stores">Up to 2,500 stores</p><p>or $191.90 a year, 20% less</p><p>Everything in Starter</p><p>14-day free trial</p></article><article><h3>Scale</h3><div class="price">$39.99<small> / month</small></div><p class="stores">Up to 10,000 stores</p><p>or $383.90 a year, 20% less</p><p>Everything in Growth</p><p>14-day free trial</p></article></div>
+<p class="fine">Prices as listed on the Shopify App Store on December 4, 2026. Billed by Shopify in US dollars every 30 days. <a href="https://apps.shopify.com/convertcpg-where-to-buy">See the current listing</a>.</p>
+</section>
+
+<section class="section section--tint">
+<div class="fit-list">
+<div><h3>A good fit if</h3><ul>
+<li>Your products sit on shelves in other people's stores: grocery, pharmacy, specialty, convenience.</li>
+<li>Not every store carries every product, and shoppers ask where to find a flavor or size.</li>
+<li>You have a store list in a spreadsheet, from a distributor, a broker or another locator app.</li>
+</ul></div>
+<div><h3>Not the right fit if</h3><ul>
+<li>You need live stock counts per store. The app shows which stores carry a product, not how many are on the shelf.</li>
+<li>You want a separate web page for every location.</li>
+<li>Most of your stores are outside the US, Canada and Mexico. They work, but you enter each store's coordinates yourself.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2 class="h2">Questions.</h2><p>More in the <a href="/apps/where-to-buy/docs/">docs</a>. Every update is on <a href="/apps/where-to-buy/whats-new/">What's new</a>.</p></div>
+<div class="faq"><details open><summary>Do I need a Google Maps key or a map account?</summary><p>No. The map and the address lookup are built in. If you would rather show Google Maps, you can add your own Google key in the app.</p></details><details><summary>Which countries does it work in?</summary><p>The map works everywhere. Stores in the US, Canada and Mexico are placed on the map from their address. For a store anywhere else, enter its latitude and longitude.</p></details><details><summary>Can I show only the stores that carry a certain product?</summary><p>Yes. Tick the products each retailer sells, and every store of that retailer follows. Shoppers can filter by product, and “Find it at” on a product page only lists the retailers that sell it.</p></details><details><summary>I already have a store locator page. Can I keep it?</summary><p>Yes. Keep the page and its web address, pick it in setup step 4, then remove your old locator from it. The Installation tab in the app walks you through it.</p></details><details><summary>Can I move my stores over from Stockist?</summary><p>Yes. Export your locations from Stockist and upload the file. We read its columns as they are, including Visible, and show you anything we skip before you save.</p></details><details><summary>Is there a free plan?</summary><p>Yes. Free covers up to 25 stores with every feature, and shows a small ConvertCPG credit under the store finder. Paid plans hold more stores, drop the credit, and come with a 14-day free trial.</p></details><details><summary>What happens to my data if I uninstall?</summary><p>Your retailers and stores are saved in your own Shopify store, so reinstalling brings them back. After you uninstall, Shopify asks us to delete your shop&#x27;s data from our servers, and we do.</p></details><details><summary>Who answers support?</summary><p>The people who built the app. Chat from inside the app or email support@convertcpg.com. We answer within one business day.</p></details></div>
+</section>
+
+<section class="final">
+<h2>Show shoppers where to buy you.</h2>
+<p>Free up to 25 stores. A setup guide walks you through every step.</p>
+<div class="buttons" style="justify-content:center"><a class="button button--light" href="https://apps.shopify.com/convertcpg-where-to-buy">Install on Shopify</a><a class="button button--outline-light" href="/#help">Ask a question</a></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="site-footer__top">
+<div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
+<div class="site-footer__links">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy">Store Locator on the App Store</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
+</footer>
+<script src="/assets/conviction.js" defer></script>
+</body>
 </html>
