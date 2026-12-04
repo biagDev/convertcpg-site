@@ -290,7 +290,7 @@ PRIVACY = f"""
 <p class="updated">Last updated {UPDATED}</p>
 <div class="summary"><ul>
 <li>This policy covers convertcpg.com. Our Shopify app has its own policy: <a href="/apps/where-to-buy/privacy/">ConvertCPG Store Locator privacy policy</a>.</li>
-<li>We use Microsoft Clarity to see how people use this site. It uses cookies.</li>
+<li>We use Microsoft Clarity to see how people use this site. It uses cookies. Visitors in Europe are asked first, and anyone can turn it off.</li>
 <li>When you write to us or sign up for email, we keep what you send so we can reply.</li>
 <li>We don't sell your personal information and we don't run ad tracking on this site.</li>
 </ul></div>
@@ -313,7 +313,8 @@ PRIVACY = f"""
 <h3>When you book a call</h3>
 <p>Booking links open a <strong>Google Calendar</strong> booking page. Google collects the name and email you enter there and shares them with us so we can meet.</p>
 
-<h2>Cookies</h2>
+<h2 id="cookies">Cookies</h2>
+<p><strong>Your choice.</strong> If your device's time zone is in Europe, including the UK and Switzerland, Clarity only loads after you click Accept on the cookie banner. Everyone else gets Clarity unless they turn it off. Anyone can change their choice with <a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>, also in the footer of every page. We keep your choice in your browser, not on our servers. We tell Clarity not to use its advertising storage.</p>
 <p>Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
 <p>You can block or delete cookies in your browser settings. The site works without them.</p>
 

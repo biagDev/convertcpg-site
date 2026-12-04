@@ -60,12 +60,64 @@
 .steps5{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-<script type="text/javascript">
+<script>
+(function () {
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function inEurope() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z);
+    } catch (e) { return false; }
+  }
+  function load() {
+    if (window.__cpgClarity) return;
+    window.__cpgClarity = 1;
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "yrv56geech");
+    })(window, document, "clarity", "script", ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); }
+  function banner() {
+    if (document.getElementById('cpg-cc')) return;
+    var box = document.createElement('div');
+    box.id = 'cpg-cc';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+      + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
+    var st = document.createElement('style');
+    st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
+      + '#cpg-cc p{margin:0 0 12px}#cpg-cc a{color:inherit}#cpg-cc div{display:flex;gap:10px}'
+      + '#cpg-cc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink,#0F0F0E);font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit}'
+      + '#cpg-cc button[data-cc=yes]{background:var(--ink,#0F0F0E);color:var(--paper,#FAFAF7)}'
+      + '@media (max-width:520px){#cpg-cc{left:8px;right:8px;bottom:8px;max-width:none}}';
+    box.appendChild(st);
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-cc');
+      if (!v) return;
+      put(v);
+      if (v === 'yes') load();
+      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      close(box);
+    });
+    document.body.appendChild(box);
+  }
+  window.cpgCookieChoice = banner;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-choice]');
+    if (a) { e.preventDefault(); banner(); }
+  });
+  var c = get();
+  if (c === 'yes' || (c === null && !inEurope())) load();
+  else if (c === null) {
+    if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+  }
+})();
 </script>
 </head>
 <body>
@@ -96,7 +148,7 @@
 <p class="updated">Last updated December 4, 2026</p>
 <div class="summary"><ul>
 <li>This policy covers convertcpg.com. Our Shopify app has its own policy: <a href="/apps/where-to-buy/privacy/">ConvertCPG Store Locator privacy policy</a>.</li>
-<li>We use Microsoft Clarity to see how people use this site. It uses cookies.</li>
+<li>We use Microsoft Clarity to see how people use this site. It uses cookies. Visitors in Europe are asked first, and anyone can turn it off.</li>
 <li>When you write to us or sign up for email, we keep what you send so we can reply.</li>
 <li>We don't sell your personal information and we don't run ad tracking on this site.</li>
 </ul></div>
@@ -119,7 +171,8 @@
 <h3>When you book a call</h3>
 <p>Booking links open a <strong>Google Calendar</strong> booking page. Google collects the name and email you enter there and shares them with us so we can meet.</p>
 
-<h2>Cookies</h2>
+<h2 id="cookies">Cookies</h2>
+<p><strong>Your choice.</strong> If your device's time zone is in Europe, including the UK and Switzerland, Clarity only loads after you click Accept on the cookie banner. Everyone else gets Clarity unless they turn it off. Anyone can change their choice with <a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>, also in the footer of every page. We keep your choice in your browser, not on our servers. We tell Clarity not to use its advertising storage.</p>
 <p>Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
 <p>You can block or delete cookies in your browser settings. The site works without them.</p>
 
@@ -169,6 +222,7 @@
 <a href="/#help">Contact</a>
 <a href="/privacy/">Privacy</a>
 <a href="/terms/">Terms</a>
+<a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>

@@ -8,7 +8,8 @@ OLD_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">\n')
 FONTS = ""
 
-CLARITY = """<script type="text/javascript">
+# The Clarity snippet as pages carried it before 2026-12-04; add_clarity() swaps it for CLARITY.
+OLD_CLARITY = """<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -17,9 +18,78 @@ CLARITY = """<script type="text/javascript">
 </script>
 """
 
+# Microsoft Clarity with a cookie choice (2026-12-04).
+# - Visitors whose device time zone is in Europe (EEA, UK, Switzerland and neighbours) get a banner;
+#   Clarity loads only after Accept.
+# - Everyone else gets Clarity as before. Anyone can say no with "Cookie choices" in the footer.
+# - A choice is kept in localStorage ("cpg-cookie-choice": yes/no). No means Clarity never loads.
+# - Clarity is told ad storage is denied for everyone (consentv2); analytics is granted only on load.
+CLARITY = """<script>
+(function () {
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function inEurope() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^(Europe\\/|Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\\/Longyearbyen|Asia\\/(Nicosia|Famagusta))/.test(z);
+    } catch (e) { return false; }
+  }
+  function load() {
+    if (window.__cpgClarity) return;
+    window.__cpgClarity = 1;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); }
+  function banner() {
+    if (document.getElementById('cpg-cc')) return;
+    var box = document.createElement('div');
+    box.id = 'cpg-cc';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+      + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
+    var st = document.createElement('style');
+    st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
+      + '#cpg-cc p{margin:0 0 12px}#cpg-cc a{color:inherit}#cpg-cc div{display:flex;gap:10px}'
+      + '#cpg-cc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink,#0F0F0E);font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit}'
+      + '#cpg-cc button[data-cc=yes]{background:var(--ink,#0F0F0E);color:var(--paper,#FAFAF7)}'
+      + '@media (max-width:520px){#cpg-cc{left:8px;right:8px;bottom:8px;max-width:none}}';
+    box.appendChild(st);
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-cc');
+      if (!v) return;
+      put(v);
+      if (v === 'yes') load();
+      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      close(box);
+    });
+    document.body.appendChild(box);
+  }
+  window.cpgCookieChoice = banner;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-choice]');
+    if (a) { e.preventDefault(); banner(); }
+  });
+  var c = get();
+  if (c === 'yes' || (c === null && !inEurope())) load();
+  else if (c === null) {
+    if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+  }
+})();
+</script>
+"""
+
 
 def add_clarity(page):
-    """Put the Microsoft Clarity tag right before </head>, once."""
+    """Put the Microsoft Clarity tag right before </head>, once. Swaps the pre-2026-12-04 tag."""
+    if OLD_CLARITY in page:
+        return page.replace(OLD_CLARITY, CLARITY, 1)
     if "clarity.ms/tag" in page:
         return page
     return page.replace("</head>", CLARITY + "</head>", 1)
@@ -98,6 +168,7 @@ FOOTER = """<footer class="site-footer">
 <a href="/#help">Contact</a>
 <a href="/privacy/">Privacy</a>
 <a href="/terms/">Terms</a>
+<a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>
 </div>
 </div>
 <div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
