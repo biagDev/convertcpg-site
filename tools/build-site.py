@@ -477,7 +477,7 @@ def home():
 <div class="kicker kicker--plain" style="color:var(--sand)">Done for you</div>
 <h2 class="h2" style="margin:14px 0 20px">Want more of your visitors to buy?</h2>
 <p style="margin:0 0 28px;font-size:17px;line-height:1.65;color:#D8D6D0">I also rebuild CPG stores for conversion. We find where your store loses sales, then restructure the pages that matter.</p>
-<div class="buttons"><a class="button button--light" href="/services/">See services and results</a><a class="button button--outline-light" href="/services/#call">Book a free audit</a></div>
+<div class="buttons"><a class="button button--light" href="/services/">See services and results</a><a class="button button--outline-light" href="/services/#call">Book a 20-minute call</a></div>
 </div>
 <div class="process">
 <div><b>01</b><h3>Audit</h3><p>Find exactly where your store loses conversions and revenue.</p></div>
@@ -642,8 +642,78 @@ def jstr(s):
     return json.dumps(s)
 
 
-# ---------------------------------------------------------------- SERVICES
+# ---------------------------------------------------------------- SERVICES (rewritten 2026-12-08: Store Management leads)
 CAL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1MlwJUQRLryfM-Jmb5kQ7xuu3ASUg3G94ceDhWId4oDg8nM4r-BFE31bzVqb5iEkl2EhtcKrH4?gv=true"
+
+SVC_CSS = """<style>
+.svc-hero .lead{max-width:760px;margin:0 auto}
+.svc-hero h1 span{display:block}
+.svc-hero h1 .sand{color:var(--sand-text)}
+.svc-hero__note{margin:0;font-size:15px;color:var(--text-2)}
+.svc-hero__note b{font-weight:600;color:var(--ink)}
+.sm-rows{display:flex;flex-direction:column;gap:14px}
+.sm-row{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;background:var(--white);overflow:hidden}
+.sm-row--first{border:1.5px solid var(--sand)}
+.sm-row__label{padding:26px 24px;background:var(--tint);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;justify-content:center}
+.sm-row__label h3{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.sm-row__label span{font-size:14px;line-height:1.45;color:var(--text-2)}
+.sm-row__label span b{display:block;font-weight:600;color:var(--sand-text)}
+.sm-items{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.sm-items>div{padding:24px 22px;border-left:1px solid var(--edge);font-size:15px;line-height:1.55;color:var(--text-2)}
+.sm-items>div:first-child{border-left:0}
+.sm-items b{display:block;margin-bottom:4px;font-size:16px;font-weight:600;color:var(--ink)}
+.sm-expert{display:flex;gap:14px;align-items:flex-start}
+.sm-expert img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--sand);flex:none}
+.sm-price{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:stretch}
+.sm-pricebox{padding:clamp(28px,3.4vw,44px);border-radius:18px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;gap:16px}
+.sm-pricebox small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.sm-pricebox .now{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.sm-pricebox .now b{font-weight:700;font-size:clamp(64px,7vw,92px);line-height:.95;letter-spacing:-.03em;color:var(--sand);font-variant-numeric:tabular-nums}
+.sm-pricebox .now span{font-size:17px;font-weight:500}
+.sm-pricebox p{margin:0;font-size:16px;line-height:1.6;color:#D8D6D0}
+.sm-pricebox p b{color:var(--paper);font-weight:600}
+.sm-pricebox .rule{height:1px;background:#2E2E2B}
+.sm-tags{display:flex;flex-wrap:wrap;gap:8px}
+.sm-tags span{padding:6px 14px;border-radius:999px;background:var(--sand);color:var(--ink);font-size:13px;font-weight:600}
+.sm-pricebox .button{align-self:flex-start;margin-top:6px}
+.sm-value{padding:clamp(28px,3.4vw,44px);border:1.5px solid var(--sand);border-radius:18px;background:var(--white);display:flex;flex-direction:column;gap:18px}
+.sm-value h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.15}
+.sm-value table{width:100%;border-collapse:collapse;font-size:16px}
+.sm-value td{padding:12px 0;border-bottom:1px solid var(--edge);color:var(--text-2);vertical-align:baseline}
+.sm-value td:last-child{text-align:right;padding-left:12px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.sm-value tr.tot td{border-bottom:0;font-weight:600;color:var(--ink);padding-top:16px}
+.sm-value tr.tot s{font-size:20px;color:var(--text-2);text-decoration-color:var(--sand-text);text-decoration-thickness:1.5px}
+.sm-value p{margin:0;font-size:15px;line-height:1.6;color:var(--text-2)}
+.sm-value p b{color:var(--ink);font-weight:600}
+.sm-promise{margin-top:24px;padding:clamp(24px,3vw,36px);border:1.5px solid var(--sand);border-radius:18px;background:var(--paper);display:flex;gap:20px;align-items:flex-start}
+.sm-promise svg{width:44px;height:44px;flex:none}
+.sm-promise h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+.sm-promise h3 span{color:var(--sand-text)}
+.sm-promise p{margin:0;font-size:15px;line-height:1.65;color:var(--text-2)}
+.sm-not{margin:24px 0 0;font-size:15px;line-height:1.65;color:var(--text-2)}
+.sm-not b{color:var(--ink);font-weight:600}
+.sm-projects{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start;margin-bottom:clamp(40px,5vw,64px)}
+.sm-projects p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--text-2)}
+.sm-strip{margin:0 0 32px}
+.sm-caption{margin:0 0 24px;font-size:14px;color:var(--muted)}
+@media (max-width:960px){
+.sm-row{grid-template-columns:minmax(0,1fr)}
+.sm-row__label{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}
+.sm-items{grid-template-columns:minmax(0,1fr)}
+.sm-items>div{border-left:0;border-top:1px solid var(--edge);padding:18px 22px}
+.sm-items>div:first-child{border-top:0}
+.sm-price,.sm-projects{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+.svc-hero .button,.sm-pricebox .button{width:100%}
+.sm-promise{flex-direction:column;gap:14px}
+.sm-value table{font-size:15px}
+.sm-value tr.tot s{font-size:16px;white-space:nowrap}
+.sm-strip{grid-template-columns:minmax(0,1fr)}
+.sm-strip>div,.sm-strip>div:nth-child(3){border-left:0;padding-left:0}
+}
+</style>
+"""
 
 
 def services():
@@ -655,52 +725,141 @@ def services():
     cc = "".join(f"""<article class="svc-case"><header><small>{n}</small><span>DTC brand on Shopify</span></header>
 <dl><div><dt>CVR</dt><dd><s>{a}</s><b class="big">{b}</b></dd></div><div><dt>AOV</dt><dd><s>{c}</s><b>{d}</b></dd></div><div><dt>Revenue</dt><dd><s>{f}</s><b>{g}</b></dd></div></dl>
 <footer><strong>What we changed</strong>{w}</footer></article>""" for n, a, b, c, d, f, g, w in cases)
-    shead = f"""<header class="site-header">
+    shead = """<header class="site-header">
 <div class="site-header__inner">
-<a class="logo" href="/services/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
+<a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
 <nav class="site-nav" id="site-nav" aria-label="Main">
-<a href="#results">Results</a>
-<a href="#process">Process</a>
-<a href="#call" data-open-cal>Book a Call</a>
-<a class="pill" href="#call" data-open-cal>Book a Free Audit</a>
+<a href="#included">What you get</a>
+<a href="#price">Price</a>
+<a href="#process">How it works</a>
+<a href="#projects">One-time projects</a>
+<a class="pill" href="#call" data-open-cal>Book a 20-minute call</a>
 </nav>
 <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
 </div>
 </header>
 """
+    rows = [
+        ("Month one", "<b>The store overhaul</b>Included in the price. Done in your first 30 days.", True, [
+            ("Speed optimization", "We measure the store, speed it up, and show you before and after."),
+            ("App audit and cleanup", "Every app checked. We remove what you pay for and don't use, and the leftover code with it."),
+            ("Full conversion audit", "Every page a shopper touches, from the home page to checkout. You get the full list, in order of impact."),
+            ("Baseline numbers", "Conversion rate, speed and uptime recorded on day one, so every month after has something to beat."),
+        ]),
+        ("Every week", "", False, [
+            ("Unlimited requests", "Worked one at a time. Most are done within 1 business day."),
+            ("Ongoing improvements, whether you ask or not", "The audit gives us a list of improvements in order of impact. We work through it every week, so the store keeps getting better even when you're too busy to send anything."),
+            ("A short Monday note", "What we shipped, your three numbers, one thing we noticed in how shoppers use the store, and what's next."),
+        ]),
+        ("Every month", "", False, [
+            ("A monthly performance report", "What changed, what the numbers did, and what we recommend. If the next step is outside the store, like traffic or pricing, we say so."),
+            ("A 30-minute call with Biagio", "You talk through the month and what comes next."),
+        ]),
+        ("Every quarter", "", False, [
+            ("A strategy review and a 90-day plan", "We look at what worked and how shoppers are using the store now, then set the next three months."),
+            ("A readiness check before your big sales", "The store gets checked before your biggest days."),
+        ]),
+    ]
+    rr = ""
+    for title, sub, first, items in rows:
+        its = "".join(f"<div><b>{b}</b>{t}</div>" for b, t in items)
+        rr += (f'<div class="sm-row{" sm-row--first" if first else ""}"><div class="sm-row__label"><h3>{title}</h3>'
+               + (f"<span>{sub}</span>" if sub else "") + f'</div><div class="sm-items" style="--n:{len(items)}">{its}</div></div>\n')
+    rr += f"""<div class="sm-row"><div class="sm-row__label"><h3>Always</h3></div><div class="sm-items" style="--n:3">
+<div class="sm-expert">{pic(IMG + "biagio-portrait", "Biagio Mendolia", 960, 1200, [480, 960], "56px")}<span><b>A named expert</b>Biagio Mendolia, 10 years building and running Shopify stores. You talk to him, not a ticket queue.</span></div>
+<div><b>A store that gets watched</b>Uptime, speed and shopper behavior. If something needs attention, you hear it from us first.</div>
+<div><b>Nothing goes live without a yes</b>You see a preview first. Anything that touches prices or discounts needs your approval.</div>
+</div></div>
+"""
     body = f"""{shead}
 <main id="content">
 <section class="svc-hero">
-<span class="badge">Certified Shopify Partner</span>
-<h1>We Help CPG Brands Increase Shopify Conversion Rates</h1>
-<p class="lead" style="margin:0 auto">Website restructuring focused on CVR + AOV lift. Over 10 years of conversion optimization on Shopify.</p>
-<a class="button" href="#call" data-open-cal>Book a Free Audit</a>
+<span class="badge">ConvertCPG Store Management</span>
+<h1><span>Your whole Shopify store, managed.</span><span class="sand">One flat price.</span></h1>
+<p class="lead">For brand owners who want a Shopify expert on call, keeping the store at its best, without agency prices.</p>
+<a class="button" href="#call" data-open-cal>Book a 20-minute call</a>
+<p class="svc-hero__note"><b>$750 a month for the next 5 clients,</b> locked for as long as you stay.</p>
 </section>
 
-<section class="strip strip--3" aria-label="Results in numbers">
-<div><b>3x</b><span>Conversion rate on one client store, 1.4% to 4.31%</span></div>
-<div><b>84%</b><span>Client success rate</span></div>
-<div><b>3.12%</b><span>Avg conversion rate for brands</span></div>
+<section class="section" id="included" style="padding-top:clamp(24px,4vw,56px)">
+<div class="section-head">
+<div><div class="kicker kicker--plain" style="margin-bottom:14px">What you get</div><h2 class="h2">One plan. Everything in it.</h2></div>
+<p>Month one is a full store overhaul. After that, the store keeps getting better every week.</p>
+</div>
+<div class="sm-rows">
+{rr}</div>
 </section>
 
-<section class="section" id="results">
-<div class="kicker kicker--plain">Proven results</div>
-<h2 class="h2" style="margin:14px 0 48px">Case studies</h2>
-<div class="svc-cases">{cc}</div>
+<section class="section section--tint" id="price">
+<div class="section-head">
+<div><div class="kicker kicker--plain" style="margin-bottom:14px">Price</div><h2 class="h2">One flat price.</h2></div>
+<p>No hourly bills, no tiers. Cancel any time with 30 days' notice.</p>
+</div>
+<div class="sm-price">
+<div class="sm-pricebox">
+<small>Next 5 clients</small>
+<div class="now"><b>$750</b><span>a month</span></div>
+<p><b>$750 a month for the next 5 clients, locked for as long as you stay.</b></p>
+<div class="sm-tags"><span>5 spots at this price</span></div>
+<div class="rule" aria-hidden="true"></div>
+<p>No hourly bills, no tiers. Cancel any time with 30 days' notice.</p>
+<a class="button button--light" href="#call" data-open-cal>Book a 20-minute call</a>
+</div>
+<div class="sm-value">
+<h3>What month one would cost you elsewhere</h3>
+<table>
+<tr><td>Speed optimization</td><td>$399 one time</td></tr>
+<tr><td>App audit and cleanup</td><td>$349 one time</td></tr>
+<tr><td>Conversion audit</td><td>$750 one time</td></tr>
+<tr><td>Agency store retainer</td><td>$1,500 to $2,000 a month</td></tr>
+<tr class="tot"><td>Month one, bought separately</td><td><s>About $3,000 to $3,500</s></td></tr>
+</table>
+<p>Typical prices for the same work bought one piece at a time. <b>For the next 5 clients, month one is $750.</b> That is about $2,250 to $2,750 less in month one.</p>
+</div>
+</div>
+<div class="sm-promise">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0F0F0E"/><path d="m20 33 8 8 16-17" fill="none" stroke="#C9A87C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div>
+<h3><span>First-month promise.</span> If the overhaul alone wasn't worth what you paid, tell us in the first 30 days. We refund the month and you keep the work.</h3>
+<p>The promise covers your first month, once. Ask by email within 30 days of your start date. A refund ends the plan, and the work already live on your store stays yours.</p>
+</div>
+</div>
+<p class="sm-not"><b>What it does not cover:</b> paid ads, email and SMS, photo and video, and full store rebuilds. A rebuild is quoted separately as a <a href="#projects">one-time project</a>.</p>
 </section>
 
 <section class="section section--ink" id="process">
 <div class="kicker kicker--plain" style="color:var(--sand)">How it works</div>
-<h2 class="h2" style="margin:14px 0 48px">Simple 4-Step Process</h2>
+<h2 class="h2" style="margin:14px 0 48px">Four steps.</h2>
 <div class="process">
-<div><b>01</b><h3>Audit + Revenue Leak Mapping</h3><p>We identify exactly where your store is losing conversions and revenue.</p></div>
-<div><b>02</b><h3>Custom Structure Rebuild</h3><p>Your site is restructured for maximum conversion from paid traffic.</p></div>
-<div><b>03</b><h3>Offer &amp; Bundle Optimization</h3><p>Strategic offer stacking and bundle logic to lift AOV.</p></div>
-<div><b>04</b><h3>30-Day Performance Check</h3><p>We review the data, optimize further, and lock in your results.</p></div>
+<div><b>01</b><h3>A 20-minute call</h3><p>We look at your store together.</p></div>
+<div><b>02</b><h3>You give access</h3><p>Through a Shopify collaborator request. We never ask for your password.</p></div>
+<div><b>03</b><h3>You send requests</h3><p>Through a simple form. You get a reply within 1 business day.</p></div>
+<div><b>04</b><h3>You approve, it goes live</h3><p>You approve the preview, it goes live, and you get a note of what changed.</p></div>
 </div>
 </section>
 
-<section class="section audit">
+<section class="section" id="projects">
+<div class="sm-projects">
+<div>
+<div class="kicker kicker--plain" style="margin-bottom:14px">One-time projects</div>
+<h2 class="h2" style="font-size:clamp(34px,4vw,54px)">Need a full rebuild?</h2>
+</div>
+<div>
+<p>A full store rebuild is not part of the monthly plan. It is quoted separately as a one-time project: an audit of where the store loses sales, a rebuild of the pages that matter, offer and bundle work, and a 30-day performance check.</p>
+<p>Tell us about your project on a <a href="#call" data-open-cal>20-minute call</a>, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.</p>
+<p><b style="color:var(--ink);font-weight:600">Agencies:</b> I take on overflow and white-label Shopify work at $100 an hour or a fixed price per project. Email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.</p>
+</div>
+</div>
+<p class="sm-caption">Numbers from past client projects. Case studies show the same brand, before and after a rebuild. Not results from Store Management.</p>
+<div class="strip strip--3 sm-strip" aria-label="Past project results in numbers">
+<div><b>3x</b><span>Conversion rate on one client store, 1.4% to 4.31%</span></div>
+<div><b>84%</b><span>Client success rate</span></div>
+<div><b>3.12%</b><span>Avg conversion rate for brands</span></div>
+</div>
+<div class="svc-cases">{cc}</div>
+</section>
+
+<section class="section audit" style="padding-top:0">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="kicker kicker--plain">Free Audit Prompts</div>
 <h2 class="h2" style="font-size:clamp(34px,4vw,54px)">Find your store's leaks in 20 minutes</h2>
@@ -717,27 +876,27 @@ def services():
 </section>
 
 <section class="final" id="call">
-<div class="kicker kicker--plain" style="color:var(--sand)">Schedule a call now</div>
-<h2 style="font-size:clamp(34px,4.6vw,64px)">Ready to Stop Leaving Revenue on the Table?</h2>
-<p style="max-width:680px">Book a free audit call. We'll map your revenue leaks, show you what's broken, and give you a clear plan, whether we work together or not.</p>
-<a class="button button--light" href="{CAL}" data-open-cal>Book a Free Audit</a>
-<p style="font-size:14px;color:#9A9892">No commitment. No pitch deck. Just value.</p>
+<div class="kicker kicker--plain" style="color:var(--sand)">ConvertCPG Store Management</div>
+<h2 style="font-size:clamp(34px,4.6vw,64px)">Start with a <span style="white-space:nowrap">20-minute</span> call.</h2>
+<p style="max-width:680px">We look at your store together. $750 a month for the next 5 clients, locked for as long as you stay.</p>
+<a class="button button--light" href="{CAL}" data-open-cal>Book a 20-minute call</a>
+<p style="font-size:14px;color:#9A9892">Or email <a href="mailto:support@convertcpg.com" style="color:inherit">support@convertcpg.com</a>.</p>
 </section>
 </main>
 
-<dialog class="cal" id="cal" aria-label="Book a free audit">
-<header><span>Book a Free Audit</span><button type="button" data-close-cal aria-label="Close">×</button></header>
+<dialog class="cal" id="cal" aria-label="Book a 20-minute call">
+<header><span>Book a 20-minute call</span><button type="button" data-close-cal aria-label="Close">×</button></header>
 <iframe title="Book an appointment" data-src="{CAL}"></iframe>
 </dialog>
 """
+    desc = "Your whole Shopify store, managed for one flat monthly price. A named Shopify expert, a month-one store overhaul and unlimited requests. Start with a 20-minute call."
     jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ConvertCPG",'
               '"legalName":"The Mendolia Group Corp","url":"https://convertcpg.com/services/","logo":"https://convertcpg.com/assets/convert-cpg.png",'
-              '"image":"https://convertcpg.com/og-image.jpg","description":"Shopify conversion rate optimization for CPG brands. Website restructuring that lifts CVR and AOV.",'
-              '"serviceType":"Conversion rate optimization for Shopify stores","areaServed":"Worldwide"}</script>\n')
+              '"image":"https://convertcpg.com/og-image.jpg","description":"ConvertCPG Store Management. Your whole Shopify store, managed for one flat monthly price.",'
+              '"serviceType":"Shopify store management","areaServed":"Worldwide"}</script>\n')
     foot = FOOTER
-    write("services/index.html", head("ConvertCPG · Shopify Conversion Rate Optimization for CPG Brands",
-                                      "Shopify conversion rate optimization for CPG brands. Website restructuring that lifts CVR and AOV. Book a free audit.",
-                                      "/services/", og_image="/og-image.jpg", extra=jsonld) + body + foot + "</body>\n</html>\n")
+    write("services/index.html", head("Shopify Store Management, One Flat Price · ConvertCPG", desc,
+                                      "/services/", og_image="/og-image.jpg", extra=jsonld + SVC_CSS) + body + foot + "</body>\n</html>\n")
 
 
 # ---------------------------------------------------------------- SUPPORT (refresh shared chrome)
