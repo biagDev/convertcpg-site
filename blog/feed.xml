@@ -6,7 +6,81 @@
 <atom:link href="https://convertcpg.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Store locators and Shopify conversion for CPG brands: where to buy pages, product pages and teardowns, from Biagio Mendolia.</description>
 <language>en</language>
-<lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0000</lastBuildDate>
+<item>
+<title>How to add a Where to buy page to your Shopify store</title>
+<link>https://convertcpg.com/blog/where-to-buy-page-shopify/</link>
+<guid isPermaLink="true">https://convertcpg.com/blog/where-to-buy-page-shopify/</guid>
+<pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+<dc:creator>Biagio Mendolia</dc:creator>
+<category>Store locators</category>
+<category>where to buy</category>
+<category>store locator</category>
+<category>shopify</category>
+<category>cpg</category>
+<category>retail</category>
+<description>Three ways to add a Where to buy page to a Shopify store: a simple page, a Google My Maps embed, or a store locator app. What each is good for, step by step.</description>
+<content:encoded><![CDATA[<p>Shopify doesn't come with a store locator, so a Where to buy page is something you add yourself. There are three ways to do it. A plain page that lists your retailers takes ten minutes and is fine if you're in a handful of chains. A free Google My Maps embed puts your stores on a map. A store locator app lets shoppers type a ZIP code and see the nearest stores that carry the product they want, and it's the only one of the three that can show that on your product pages too.</p>
+<p>Full disclosure: we make ConvertCPG Store Locator, one of those apps. I'll walk through all three, because the first two are the right answer for plenty of brands.</p>
+<h2 id="what-a-good-where-to-buy-page-does">What a good Where to buy page does</h2>
+<p>Whatever you build, check it against this list. It's what shoppers are trying to do when they land on the page.</p>
+<ul>
+<li><strong>Find a store near them fast.</strong> Search by ZIP code or city, or use their location.</li>
+<li><strong>See the nearest stores first,</strong> with the distance, address, phone number and a link for directions.</li>
+<li><strong>Only see stores that carry what they want.</strong> Most CPG brands aren't in every store with every product. A shopper who drives to a store that doesn't carry their flavor may not try again.</li>
+<li><strong>Find the page from anywhere.</strong> In the main menu, in the footer, and on every product page.</li>
+<li><strong>Work on a phone.</strong> Check it on yours before you call it done.</li>
+</ul>
+<h2 id="option-1-a-simple-page-listing-your-retailers">Option 1: a simple page listing your retailers</h2>
+<p>Good for: a brand in a few chains, where "find it at any Kroger" is the whole answer.</p>
+<ol>
+<li>In your Shopify admin, go to <strong>Online Store &gt; Pages</strong> and click <strong>Add page</strong>.</li>
+<li>Call it "Where to buy". List each retailer, which products they carry, and a link to the retailer's own store finder. Add online retailers too, like Amazon or the retailer's delivery app.</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Go to <strong>Online Store &gt; Navigation</strong>, open your main menu, click <strong>Add menu item</strong>, and link it to your new page. Do the same in your footer menu.</li>
+</ol>
+<p>That's it. It costs nothing, it loads fast, and it's easy to keep current. What it can't do is tell someone in Tulsa which store near them has your product.</p>
+<h2 id="option-2-a-google-my-maps-embed">Option 2: a Google My Maps embed</h2>
+<p>Good for: a brand in a few dozen or a few hundred independent stores, where a map helps but you don't need search.</p>
+<ol>
+<li>Put your stores in a spreadsheet: name, address, city, state, ZIP.</li>
+<li>In <a href="https://www.google.com/maps/d/">Google My Maps</a>, create a map and import the spreadsheet. Google places a pin for each address. Its help pages say one import can hold up to 2,000 rows, and a map can have up to 10 layers.</li>
+<li>Make the map public, then open the map's menu and choose <strong>Embed on my site</strong>. Copy the code.</li>
+<li>In your theme editor, open your Where to buy page, add a <strong>Custom Liquid</strong> section (most current Shopify themes have one), paste the code and click <strong>Save</strong>.</li>
+</ol>
+<p>It's free and it looks familiar. The limits: shoppers pan, zoom and click pins, but it won't list the nearest stores for a ZIP code, and it can't filter by product. Every change means editing the map by hand, and there's nothing for your product pages.</p>
+<h2 id="option-3-a-store-locator-app">Option 3: a store locator app</h2>
+<p>Good for: a brand in chains and independent stores, where not every store carries every product, or where the list changes often.</p>
+<p>An app gives you the search, the list of nearest stores and the map in one block, and most can filter by product. There are many on the Shopify App Store. If you're weighing ours against Stockist, the most common one, we wrote an <a href="https://convertcpg.com/blog/stockist-alternative/">honest comparison</a>.</p>
+<p>Here's how it works in ours, with real screenshots from our demo store. There's also a short <a href="https://youtu.be/Q3NEdrK0j38">setup video</a>.</p>
+<p><strong>1. Add your stores.</strong> Upload a spreadsheet, or add stores one by one. We check every row before anything is saved, then place each store on the map from its address.</p>
+<p><img decoding="async" loading="lazy" width="1200" height="675" alt="The app's home page in the Shopify admin: a setup guide with five steps done, and 307 stores across 8 retailers" src="https://convertcpg.com/assets/blog/where-to-buy-page-shopify/admin-home.webp" /></p>
+<p><strong>2. Pick what each retailer sells.</strong> On the Products page, tick the retailers that carry each product. Every store of that retailer follows, so you set it once per chain, not once per store.</p>
+<p><img decoding="async" loading="lazy" width="1200" height="675" alt="The Products page in the app: products in rows, retailers in columns, with a tick where a retailer sells the product" src="https://convertcpg.com/assets/blog/where-to-buy-page-shopify/admin-products.webp" /></p>
+<p><strong>3. Add "Find it at" to your product pages.</strong> One click opens your theme editor with it added under the product information. Click <strong>Save</strong>.</p>
+<p><img decoding="async" loading="lazy" width="1200" height="675" alt="A product page with &quot;Find it in stores at&quot; listing five retailers and a &quot;Find a store near me&quot; button" src="https://convertcpg.com/assets/blog/where-to-buy-page-shopify/find-it-at.webp" /></p>
+<p><strong>4. Pick your Where to buy page.</strong> Choose the page you already have, or let the app make a new one. Your theme editor opens with the store finder on it. Click <strong>Save</strong>.</p>
+<p><img decoding="async" loading="lazy" width="1200" height="675" alt="A Where to buy page: a search for ZIP 78701 with nearby stores in a list next to a map with numbered pins" src="https://convertcpg.com/assets/blog/where-to-buy-page-shopify/finder.webp" /></p>
+<p><strong>5. Check it.</strong> Open a product page and look for "Find it at". Then open your Where to buy page and search a ZIP code you know.</p>
+<p>It's free up to 25 stores. Paid plans hold more stores.</p>
+<h2 id="what-we-learned-launching-one-this-week">What we learned launching one this week</h2>
+<p>This week we moved a beverage brand, sold in about 1,400 convenience and fuel stores, to a new Where to buy page. Four things are worth knowing before you launch yours.</p>
+<ul>
+<li><strong>Keep the web address you already have.</strong> Their old locator lived at /pages/store-locator, and six links across the site pointed to it, plus whatever Google had indexed. We put the new store finder on that same page instead of making a new one, so nothing broke.</li>
+<li><strong>Look for a forgotten page.</strong> The store also had an empty, unlinked page at /pages/where-to-buy. Delete strays like that so Google and your team don't land on the wrong one.</li>
+<li><strong>Hide the old locator, don't delete it.</strong> On their page the old one was hidden, not removed, so it could come back in a minute if anything looked wrong.</li>
+<li><strong>Say what the map can't.</strong> A store list shows who carries a product, not what's on the shelf today. Their page says: "Type a ZIP or city, or use your location. Call ahead if it's a long drive." One line saves a wasted trip.</li>
+</ul>
+<p>One more: check the finished page with your other apps running. On their store, a floating rewards button sat over the corner of the store finder on some screens. It's an easy fix once you've seen it.</p>
+<h2 id="which-option-should-you-pick">Which option should you pick?</h2>
+<ul>
+<li><strong>A few chains, and every store carries everything:</strong> Option 1. Link to each retailer's own finder.</li>
+<li><strong>A few hundred stores, one product line, rarely changes:</strong> Option 2 will do.</li>
+<li><strong>Different products in different stores, a list that keeps changing, or you want it on product pages:</strong> Option 3.</li>
+</ul>
+<p>Whichever you choose, put the link in your main menu and on every product page. A Where to buy page nobody can find doesn't send anyone to a store.</p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=where-to-buy-page-shopify">See ConvertCPG Store Locator on the Shopify App Store</a></p>]]></content:encoded>
+</item>
 <item>
 <title>A Stockist alternative for brands sold in retail stores</title>
 <link>https://convertcpg.com/blog/stockist-alternative/</link>
