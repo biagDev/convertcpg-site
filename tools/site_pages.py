@@ -284,7 +284,7 @@ def whats_new(write):
 
 
 # ---------------------------------------------------------------- Privacy (website)
-UPDATED = "December 4, 2026"
+UPDATED = "December 12, 2026"
 
 PRIVACY = f"""
 <p class="updated">Last updated {UPDATED}</p>
@@ -292,7 +292,7 @@ PRIVACY = f"""
 <li>This policy covers convertcpg.com. Our Shopify app has its own policy: <a href="/apps/where-to-buy/privacy/">ConvertCPG Store Locator privacy policy</a>.</li>
 <li>We use Microsoft Clarity to see how people use this site. It uses cookies. Visitors in Europe are asked first, and anyone can turn it off.</li>
 <li>When you write to us or sign up for email, we keep what you send so we can reply.</li>
-<li>We don't sell your personal information and we don't run ad tracking on this site.</li>
+<li>We don't sell your personal information. We use Google Ads only to count which of our ads bring people here. We don't build ad audiences from your visit.</li>
 </ul></div>
 
 <h2>Who we are</h2>
@@ -301,6 +301,7 @@ PRIVACY = f"""
 <h2>What we collect</h2>
 <h3>When you visit the site</h3>
 <p>We use <strong>Microsoft Clarity</strong> to understand how visitors use our pages, so we can make them better. Clarity records things like the pages you view, how you scroll, click and move the mouse, your device and browser type, and your approximate location from your IP address. It uses cookies to tell visits apart. Microsoft collects this data for us and also uses it as described in the <a href="https://www.microsoft.com/en-us/privacy/privacystatement" rel="noopener">Microsoft Privacy Statement</a>.</p>
+<p>We also use <strong>Google Analytics</strong> to count visits and see which pages and buttons people use, including clicks on our booking buttons and help form sends. When you arrive from one of our Google ads, the <strong>Google Ads</strong> part of the same Google tag keeps the ad click ID so we can see whether the ad led to a booked call. We turn ad personalization off, so your visit is not used for remarketing or ad audiences.</p>
 <p>The site is hosted by <strong>GitHub Pages</strong>. Like any web host, GitHub receives your IP address and browser details when you load a page, and may keep them in its logs for security.</p>
 <p>Fonts and images load from our own site. We don't use Google Fonts or other font services.</p>
 
@@ -315,7 +316,7 @@ PRIVACY = f"""
 
 <h2 id="cookies">Cookies</h2>
 <p><strong>Your choice.</strong> If your device's time zone is in Europe, including the UK and Switzerland, Clarity only loads after you click Accept on the cookie banner. Everyone else gets Clarity unless they turn it off. Anyone can change their choice with <a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>, also in the footer of every page. We keep your choice in your browser, not on our servers. We tell Clarity not to use its advertising storage.</p>
-<p>Google Analytics sets cookies that start with <code>_ga</code> to count visits and tell returning browsers apart; Google lists them in its <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Analytics cookie list</a>. Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
+<p>Google Analytics sets cookies that start with <code>_ga</code> to count visits and tell returning browsers apart; Google lists them in its <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Analytics cookie list</a>. When you come from one of our Google ads, Google also sets cookies that start with <code>_gcl</code> to remember the ad click. Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
 <p>You can block or delete cookies in your browser settings. The site works without them.</p>
 
 <h2>How we use it</h2>

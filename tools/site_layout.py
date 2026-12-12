@@ -24,9 +24,13 @@ OLD_CLARITY = """<script type="text/javascript">
 # - Everyone else gets Clarity as before. Anyone can say no with "Cookie choices" in the footer.
 # - A choice is kept in localStorage ("cpg-cookie-choice": yes/no). No means Clarity never loads.
 # - Clarity is told ad storage is denied for everyone (consentv2); analytics is granted only on load.
+# - 2026-12-12 PM (Google Search ads start 12/14): GA4 loads with ad_storage + ad_user_data GRANTED once it
+#   loads (outside Europe, or after Accept) so the Google tag keeps the ad click id and Google Ads can count a
+#   booking from an ad. ad_personalization stays denied: no remarketing lists. Decline denies everything.
+#   Events: book_call_click (booking buttons), generate_lead (home help form sent). CPG_TAG_V marks the version.
 CLARITY = """<script>
 (function () {
-  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech', GA = 'G-6X5W4J8Y2T';
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech', GA = 'G-6X5W4J8Y2T'; /* CPG_TAG_V2 */
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function inEurope() {
@@ -41,7 +45,7 @@ CLARITY = """<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
     window.gtag = gtag;
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', GA, { anonymize_ip: true });
     var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
@@ -69,7 +73,7 @@ CLARITY = """<script>
     box.id = 'cpg-cc';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>We use Microsoft Clarity and Google Analytics to see how people use this site, so we can fix what confuses them. They set cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+    box.innerHTML = '<p>We use Microsoft Clarity and Google Analytics to see how people use this site, and Google Ads to count which ads bring people here. They set cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
       + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
     var st = document.createElement('style');
     st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
@@ -83,7 +87,7 @@ CLARITY = """<script>
       if (!v) return;
       put(v);
       if (v === 'yes') load();
-      else { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); }
+      else { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' }); }
       close(box);
     });
     document.body.appendChild(box);
@@ -108,9 +112,9 @@ def add_clarity(page):
     if OLD_CLARITY in page:
         return page.replace(OLD_CLARITY, CLARITY, 1)
     if "clarity.ms/tag" in page:
-        if "G-6X5W4J8Y2T" in page:
+        if "CPG_TAG_V2" in page:
             return page
-        # an older cookie-choice script (pre 2026-12-12, no GA4): swap it for the current one
+        # an older cookie-choice script (before CPG_TAG_V2): swap it for the current one
         swapped = re.sub(r"<script>\n\(function \(\) \{\n  var KEY = 'cpg-cookie-choice'.*?</script>\n", lambda m: CLARITY, page, count=1, flags=re.S)
         return swapped
     return page.replace("</head>", CLARITY + "</head>", 1)

@@ -389,6 +389,7 @@ HOME_JS = """<script>
       document.getElementById('help-thanks-email').textContent = v('email');
       form.hidden = true;
       var t = document.getElementById('help-thanks'); t.hidden = false; t.focus();
+      if (window.gtag) window.gtag('event', 'generate_lead', { form: 'help', topic: topic.value });
     }).catch(function () {
       showError('Something went wrong sending your message. Please try again, or email <a href="mailto:support@convertcpg.com">support@convertcpg.com</a>.');
     }).then(function () { send.disabled = false; send.textContent = 'Send'; });
