@@ -62,7 +62,7 @@
 </style>
 <script>
 (function () {
-  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech', GA = 'G-6X5W4J8Y2T';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function inEurope() {
@@ -71,7 +71,24 @@
       return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z);
     } catch (e) { return false; }
   }
+  function loadGA() {
+    if (window.__cpgGA) return;
+    window.__cpgGA = 1;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA, { anonymize_ip: true });
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(g);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-open-cal], a[href*="calendar.google.com/calendar/appointments"]');
+      if (b) gtag('event', 'book_call_click', { page_path: location.pathname });
+    });
+  }
   function load() {
+    loadGA();
     if (window.__cpgClarity) return;
     window.__cpgClarity = 1;
     (function(c,l,a,r,i,t,y){
@@ -88,7 +105,7 @@
     box.id = 'cpg-cc';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+    box.innerHTML = '<p>We use Microsoft Clarity and Google Analytics to see how people use this site, so we can fix what confuses them. They set cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
       + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
     var st = document.createElement('style');
     st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
@@ -102,7 +119,7 @@
       if (!v) return;
       put(v);
       if (v === 'yes') load();
-      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      else { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); }
       close(box);
     });
     document.body.appendChild(box);
@@ -173,7 +190,7 @@
 
 <h2 id="cookies">Cookies</h2>
 <p><strong>Your choice.</strong> If your device's time zone is in Europe, including the UK and Switzerland, Clarity only loads after you click Accept on the cookie banner. Everyone else gets Clarity unless they turn it off. Anyone can change their choice with <a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>, also in the footer of every page. We keep your choice in your browser, not on our servers. We tell Clarity not to use its advertising storage.</p>
-<p>Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
+<p>Google Analytics sets cookies that start with <code>_ga</code> to count visits and tell returning browsers apart; Google lists them in its <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Analytics cookie list</a>. Microsoft Clarity sets cookies on this site, including <code>_clck</code> and <code>_clsk</code>, and Microsoft may set its own cookies such as <code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>SM</code> and <code>MR</code>. They let Clarity group the pages of one visit and recognize a returning browser. Microsoft lists them in its <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Clarity cookie list</a>.</p>
 <p>You can block or delete cookies in your browser settings. The site works without them.</p>
 
 <h2>How we use it</h2>

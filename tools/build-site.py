@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_layout import head, header, tail, FOOTER, LISTING, add_clarity, pic, refresh_page, tag_listing  # noqa: E402
+from site_layout import head, header, tail, FOOTER, LISTING, add_clarity, pic, refresh_page, tag_listing, CLARITY  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = "/assets/conviction/img/"
@@ -721,7 +721,11 @@ def services():
     # Remove that file to fall back to the generated v1 page below.
     tpl = ROOT / "tools/templates/services-v2.html"
     if tpl.exists():
-        write("services/index.html", tpl.read_text())
+        import re as _re
+        page = tpl.read_text()
+        # keep the template's consent script current: swap whatever cookie-choice script it carries for CLARITY
+        page = _re.sub(r"<script>\n\(function \(\) \{\n  var KEY = 'cpg-cookie-choice'.*?</script>\n", lambda m: CLARITY, page, count=1, flags=_re.S)
+        write("services/index.html", add_clarity(page))
         return
     cases = [
         ("Case Study 01", "1.4%", "4.31%", "$69.40", "$85.07", "$4,000/m", "$17,000/m", "Complete conversion-focused rebuild · Clear offer stack · Urgency layering · Proper mobile hierarchy"),

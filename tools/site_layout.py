@@ -1,5 +1,5 @@
 """Shared head, header and footer for the ConvertCPG / Conviction pages."""
-import html
+import html, re
 
 # Source Serif 4 is self-hosted: @font-face rules at the top of /assets/conviction.css (2026-12-04).
 # This string is what pages used to carry; refresh_page() removes it from pages not built here.
@@ -18,7 +18,7 @@ OLD_CLARITY = """<script type="text/javascript">
 </script>
 """
 
-# Microsoft Clarity with a cookie choice (2026-12-04).
+# Microsoft Clarity and Google Analytics 4 (G-6X5W4J8Y2T, added 2026-12-12) with a cookie choice (2026-12-04).
 # - Visitors whose device time zone is in Europe (EEA, UK, Switzerland and neighbours) get a banner;
 #   Clarity loads only after Accept.
 # - Everyone else gets Clarity as before. Anyone can say no with "Cookie choices" in the footer.
@@ -26,7 +26,7 @@ OLD_CLARITY = """<script type="text/javascript">
 # - Clarity is told ad storage is denied for everyone (consentv2); analytics is granted only on load.
 CLARITY = """<script>
 (function () {
-  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech';
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech', GA = 'G-6X5W4J8Y2T';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function inEurope() {
@@ -35,7 +35,24 @@ CLARITY = """<script>
       return /^(Europe\\/|Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\\/Longyearbyen|Asia\\/(Nicosia|Famagusta))/.test(z);
     } catch (e) { return false; }
   }
+  function loadGA() {
+    if (window.__cpgGA) return;
+    window.__cpgGA = 1;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA, { anonymize_ip: true });
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(g);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-open-cal], a[href*="calendar.google.com/calendar/appointments"]');
+      if (b) gtag('event', 'book_call_click', { page_path: location.pathname });
+    });
+  }
   function load() {
+    loadGA();
     if (window.__cpgClarity) return;
     window.__cpgClarity = 1;
     (function(c,l,a,r,i,t,y){
@@ -52,7 +69,7 @@ CLARITY = """<script>
     box.id = 'cpg-cc';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>We use Microsoft Clarity to see how people use this site, so we can fix what confuses them. It sets cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+    box.innerHTML = '<p>We use Microsoft Clarity and Google Analytics to see how people use this site, so we can fix what confuses them. They set cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
       + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
     var st = document.createElement('style');
     st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
@@ -66,7 +83,7 @@ CLARITY = """<script>
       if (!v) return;
       put(v);
       if (v === 'yes') load();
-      else if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      else { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); }
       close(box);
     });
     document.body.appendChild(box);
@@ -91,7 +108,11 @@ def add_clarity(page):
     if OLD_CLARITY in page:
         return page.replace(OLD_CLARITY, CLARITY, 1)
     if "clarity.ms/tag" in page:
-        return page
+        if "G-6X5W4J8Y2T" in page:
+            return page
+        # an older cookie-choice script (pre 2026-12-12, no GA4): swap it for the current one
+        swapped = re.sub(r"<script>\n\(function \(\) \{\n  var KEY = 'cpg-cookie-choice'.*?</script>\n", lambda m: CLARITY, page, count=1, flags=re.S)
+        return swapped
     return page.replace("</head>", CLARITY + "</head>", 1)
 
 
