@@ -717,6 +717,12 @@ SVC_CSS = """<style>
 
 
 def services():
+    # v2 page (approved 2026-12-12): rendered from a full-page template kept in tools/templates/services-v2.html.
+    # Remove that file to fall back to the generated v1 page below.
+    tpl = ROOT / "tools/templates/services-v2.html"
+    if tpl.exists():
+        write("services/index.html", tpl.read_text())
+        return
     cases = [
         ("Case Study 01", "1.4%", "4.31%", "$69.40", "$85.07", "$4,000/m", "$17,000/m", "Complete conversion-focused rebuild · Clear offer stack · Urgency layering · Proper mobile hierarchy"),
         ("Case Study 02", "3.3%", "4.73%", "$78.04", "$91.00", "$84,150/m", "$138,924/m", "Structured proof · Full PDP restructuring · Clear offer stack · Bundle logic and AOV lift strategy"),
