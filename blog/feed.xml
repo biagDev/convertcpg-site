@@ -6,7 +6,121 @@
 <atom:link href="https://convertcpg.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Store locators and Shopify conversion for CPG brands: where to buy pages, product pages and teardowns, from Biagio Mendolia.</description>
 <language>en</language>
-<lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0000</lastBuildDate>
+<item>
+<title>We checked 771 small CPG Shopify stores for a where-to-buy page</title>
+<link>https://convertcpg.com/blog/cpg-where-to-buy-page-scan-2026/</link>
+<guid isPermaLink="true">https://convertcpg.com/blog/cpg-where-to-buy-page-scan-2026/</guid>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+<dc:creator>Biagio Mendolia</dc:creator>
+<category>Store locators</category>
+<category>original data</category>
+<category>where to buy</category>
+<category>store locator</category>
+<category>shopify</category>
+<category>cpg</category>
+<description>Original data from 771 small CPG Shopify stores: how many link to a where-to-buy page, where they put the link, what the page runs on, and how few mention it on product pages.</description>
+<content:encoded><![CDATA[<p>Of the 455 small CPG Shopify stores in our scan that were never filtered for quality, 42% link to a where-to-buy page from their homepage. Most put that link in the main menu. But a third of those pages show no map or store finder at all, just a list or a block of text, and only 17% of the brands with a where-to-buy page say anything about it on their product pages, where shoppers decide.</p>
+<h2 id="how-we-got-the-data">How we got the data</h2>
+<p>This is the same set of stores as our <a href="https://convertcpg.com/blog/cpg-shopify-product-page-scan-2026/">October scan of 776 CPG product pages</a>: small, founder-run food, beverage, pet and body care brands on Shopify, found through state "made in" directories, farmers-market vendor lists, trade associations and startup showcases. On December 4, 2026 we read the homepage of each one again. 771 answered.</p>
+<p>For each store we:</p>
+<ol>
+<li>Looked for a link to a where-to-buy page: a page named like "store locator", "where to buy", "stockists", "find us" or "retailers".</li>
+<li>Noted where the link sat: the header or main menu, the footer, or only in the page body.</li>
+<li>Read that page and checked what it runs on: a store locator app, a map, or neither.</li>
+<li>Read one product page and checked whether its main content mentions where to buy or finding the product in stores.</li>
+</ol>
+<p>Two notes on the numbers. First, 316 of these stores come from a list we had scored as needing conversion work, so they skew weak by design. The fair numbers are the other 455, and those lead below. Second, we can't tell from a website whether a brand is sold in stores at all. Some of these brands only sell online or at markets. So "42% have a where-to-buy page" does not mean "58% are missing one".</p>
+<p>We read plain HTML without running scripts, so a store finder that only appears after the page loads can be missed. The full method and caveats are at the end.</p>
+<h2 id="1-42-link-to-a-where-to-buy-page">1. 42% link to a where-to-buy page</h2>
+<p>Fair set: 42% (191 of 455). All 771 stores: 37%. The stores scored as weak: 30%.</p>
+<p>If your products are on shelves anywhere, this is the page that tells a shopper where. A brand in 40 stores with no where-to-buy page is relying on shoppers to find it by accident.</p>
+<p><strong>What to do:</strong> if you're in stores, add the page. Our guide to <a href="https://convertcpg.com/blog/where-to-buy-page-shopify/">adding a Where to buy page to Shopify</a> walks through three ways, from a ten-minute list to a full store finder.</p>
+<h2 id="2-most-brands-put-it-in-the-main-menu-which-is-right">2. Most brands put it in the main menu, which is right</h2>
+<p>Of the stores with a where-to-buy page, 79% link to it from the header or main menu and 54% from the footer. Only 8% link to it only from somewhere in the page body.</p>
+<p>The main menu is where a shopper looks for "where can I buy this". Brands with retail distribution mostly get this right.</p>
+<p><strong>What to do:</strong> put it in both the main menu and the footer. Name it what shoppers say: "Where to buy" or "Find a store", not "Stockists" or "Retail partners".</p>
+<h2 id="3-a-third-of-where-to-buy-pages-have-no-map-or-store-finder">3. A third of where-to-buy pages have no map or store finder</h2>
+<p>Of the where-to-buy pages we could read in the fair set, 35% (66 of 189) show no map or store locator we could detect. They're a list of store names, a block of text, or an image of logos.</p>
+<p>That can be fine. If you're in three chains and every store carries everything, "find us at any Kroger, Sprouts or Wegmans" answers the question. It stops working when you're in dozens of independent stores, or when not every store carries every product. A shopper can't search a logo.</p>
+<p><strong>What to do:</strong> if your list is longer than a phone screen, give shoppers a way to search it by ZIP code.</p>
+<h2 id="4-only-17-mention-it-on-the-product-page">4. Only 17% mention it on the product page</h2>
+<p>Of the fair-set brands with a where-to-buy page, 17% (31 of 185) mention where to buy, or finding the product in stores, in the main content of their product page. Across all 455 fair-set stores, it's 9%.</p>
+<p>This is the biggest gap in the data. A shopper reading about your product is the one most ready to buy it. If the product page only has an Add to cart button, a shopper who'd rather pick it up today has to go hunting in the menu, or leave.</p>
+<p><strong>What to do:</strong> add one line or block under the buy button. "Also at Kroger and CVS. Find a store near you." with a link is enough. A block that lists the retailers carrying that exact product is better.</p>
+<h2 id="5-stockist-is-the-most-common-app-and-most-use-none">5. Stockist is the most common app, and most use none</h2>
+<p>Of the 189 fair-set where-to-buy pages, here's what they run on:</p>
+<table>
+<thead>
+<tr>
+<th>What the page runs on</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No map or store finder found (a list, text or image)</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Stockist</td>
+<td>50</td>
+</tr>
+<tr>
+<td>A map we couldn't name (custom or another tool)</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Storepoint</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Storeify</td>
+<td>7</td>
+</tr>
+<tr>
+<td>RP ProMap</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Closeby</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Storemapper</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Google My Maps embed</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elfsight</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Progus</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Others (1 or 2 pages each)</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>Stockist is on 26% of these pages, more than all the other named apps together. If you're comparing it with other options, we wrote a <a href="https://convertcpg.com/blog/stockist-alternative/">Stockist alternative</a> piece with a dated comparison.</p>
+<h2 id="method-and-caveats">Method and caveats</h2>
+<ul>
+<li><strong>Stores:</strong> the 776 live Shopify stores from our October 7, 2026 scan; 771 homepages answered on December 4, 2026. The fair set is the 455 stores never filtered for quality.</li>
+<li><strong>What counts as a where-to-buy page:</strong> a link from the homepage to a page named for finding the brand in stores. Pages for a brand's own shop or café locations, contact pages, wholesale pages and pop-up event pages were not counted, so our share is a floor.</li>
+<li><strong>Plain HTML only:</strong> a store finder injected entirely by script after the page loads can be missed, so "no map found" is an upper bound. Apps were recognized by their names in the page code.</li>
+<li><strong>Product pages:</strong> one product page per store, the first purchasable product, read without the header, menu or footer.</li>
+<li><strong>Not a random sample of Shopify.</strong> These are small, founder-run brands. Bigger brands likely do better.</li>
+<li>We don't name any store from this data.</li>
+</ul>
+<p>If you're adding a where-to-buy page now, start with <a href="https://convertcpg.com/blog/where-to-buy-page-shopify/">how to add one to Shopify</a>. We make ConvertCPG Store Locator, which puts a store finder on that page and a "Find it at" block on your product pages.</p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=cpg-where-to-buy-page-scan-2026">See ConvertCPG Store Locator on the Shopify App Store</a></p>]]></content:encoded>
+</item>
 <item>
 <title>How to show which stores carry each product</title>
 <link>https://convertcpg.com/blog/show-which-stores-carry-each-product/</link>
