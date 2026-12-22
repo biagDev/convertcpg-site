@@ -1,0 +1,4 @@
+store_name,retailer,address1,address2,city,region,postal_code,country,phone,store_label,visible
+Fernbrook Grocers #412,Fernbrook Grocers,1111 W 6th St,,Austin,TX,78703,US,512-555-0142,#412,Yes
+Kestrel Natural Foods Downtown,Kestrel Natural Foods,489 Congress Ave,Suite 100,Austin,TX,78701,US,512-555-0108,Downtown,Yes
+Corner Market,Corner Market,12 Main St,,Hoboken,NJ,07030,US,201-555-0177,,Yes

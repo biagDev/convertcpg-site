@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a distributor store list into a store locator | ConvertCPG</title>
+<meta name="description" content="Got a spreadsheet of stores from your distributor or broker? How to clean it into a list any store locator can use, with a free template file.">
+<link rel="canonical" href="https://convertcpg.com/blog/distributor-store-list-to-store-locator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ConvertCPG">
+<meta property="og:title" content="Turn a distributor store list into a store locator | ConvertCPG">
+<meta property="og:description" content="Got a spreadsheet of stores from your distributor or broker? How to clean it into a list any store locator can use, with a free template file.">
+<meta property="og:url" content="https://convertcpg.com/blog/distributor-store-list-to-store-locator/">
+<meta property="og:image" content="https://convertcpg.com/assets/conviction/img/sowfield-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/conviction.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="alternate" type="application/rss+xml" title="ConvertCPG blog" href="/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:author" content="https://convertcpg.com/about/">
+<meta property="article:section" content="Store locators">
+<meta property="article:tag" content="store locator">
+<meta property="article:tag" content="store list">
+<meta property="article:tag" content="door list">
+<meta property="article:tag" content="csv">
+<meta property="article:tag" content="cpg">
+<meta property="article:tag" content="distributors">
+<meta name="author" content="Biagio Mendolia">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://convertcpg.com/blog/distributor-store-list-to-store-locator/#post","mainEntityOfPage":"https://convertcpg.com/blog/distributor-store-list-to-store-locator/","headline":"Turn your distributor's store list into a store locator","description":"Got a spreadsheet of stores from your distributor or broker? How to clean it into a list any store locator can use, with a free template file.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","@id":"https://convertcpg.com/about/#person","name":"Biagio Mendolia","url":"https://convertcpg.com/about/"},"publisher":{"@type":"Organization","@id":"https://convertcpg.com/#org","name":"ConvertCPG"},"url":"https://convertcpg.com/blog/distributor-store-list-to-store-locator/","inLanguage":"en","articleSection":"Store locators","wordCount":797,"isPartOf":{"@id":"https://convertcpg.com/blog/#blog"},"keywords":"store locator, store list, door list, csv, cpg, distributors"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://convertcpg.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://convertcpg.com/blog/"},{"@type":"ListItem","position":3,"name":"Turn your distributor's store list into a store locator","item":"https://convertcpg.com/blog/distributor-store-list-to-store-locator/"}]}</script>
+<script>
+(function () {
+  var KEY = 'cpg-cookie-choice', ID = 'yrv56geech', GA = 'G-6X5W4J8Y2T'; /* CPG_TAG_V2 */
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function inEurope() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z);
+    } catch (e) { return false; }
+  }
+  function loadGA() {
+    if (window.__cpgGA) return;
+    window.__cpgGA = 1;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA, { anonymize_ip: true });
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(g);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-open-cal], a[href*="calendar.google.com/calendar/appointments"]');
+      if (b) gtag('event', 'book_call_click', { page_path: location.pathname });
+    });
+  }
+  function load() {
+    loadGA();
+    if (window.__cpgClarity) return;
+    window.__cpgClarity = 1;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); }
+  function banner() {
+    if (document.getElementById('cpg-cc')) return;
+    var box = document.createElement('div');
+    box.id = 'cpg-cc';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Microsoft Clarity and Google Analytics to see how people use this site, and Google Ads to count which ads bring people here. They set cookies. Is that OK? <a href="/privacy/#cookies">Privacy policy</a></p>'
+      + '<div><button type="button" data-cc="yes">Accept</button><button type="button" data-cc="no">Decline</button></div>';
+    var st = document.createElement('style');
+    st.textContent = '#cpg-cc{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:420px;padding:18px 20px;border:1px solid var(--line,#CFCCC4);border-radius:14px;background:var(--paper,#FAFAF7);color:var(--ink,#0F0F0E);box-shadow:0 18px 50px -20px rgba(20,20,18,.45);font-size:15px;line-height:1.5}'
+      + '#cpg-cc p{margin:0 0 12px}#cpg-cc a{color:inherit}#cpg-cc div{display:flex;gap:10px}'
+      + '#cpg-cc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink,#0F0F0E);font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit}'
+      + '#cpg-cc button[data-cc=yes]{background:var(--ink,#0F0F0E);color:var(--paper,#FAFAF7)}'
+      + '@media (max-width:520px){#cpg-cc{left:8px;right:8px;bottom:8px;max-width:none}}';
+    box.appendChild(st);
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-cc');
+      if (!v) return;
+      put(v);
+      if (v === 'yes') load();
+      else { if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' }); }
+      close(box);
+    });
+    document.body.appendChild(box);
+  }
+  window.cpgCookieChoice = banner;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-choice]');
+    if (a) { e.preventDefault(); banner(); }
+  });
+  var c = get();
+  if (c === 'yes' || (c === null && !inEurope())) load();
+  else if (c === null) {
+    if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<div class="site-header__inner">
+<a class="logo" href="/"><span class="logo__mark" aria-hidden="true"></span>ConvertCPG</a>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/conviction/">Conviction</a>
+<a href="/services/">Services</a>
+<a href="/blog/" aria-current="page">Blog</a>
+<a href="/about/">About</a>
+<a class="pill pill--ghost" href="/apps/where-to-buy/support/">Store Locator support</a>
+<a class="pill" href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-distributor-store-list-to-store-locator">Install the app</a>
+</nav>
+<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+</div>
+</header>
+
+<main id="content">
+<article class="post">
+<header class="post-head"><div class="blog-inner">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Turn your distributor&#x27;s store list into a store locator</li></ol>
+<h1 class="post-title">Turn your distributor&#x27;s store list into a store locator</h1>
+<p class="post-dek">Got a spreadsheet of stores from your distributor or broker? How to clean it into a list any store locator can use, with a free template file.</p>
+<div class="post-meta"><a href="/about/">Biagio Mendolia</a><span>Published <time datetime="2026-12-22">December 22, 2026</time></span><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div>
+
+<details class="post-toc" open><summary>In this post</summary><ol><li><a href="#what-you-probably-have">What you probably have</a></li><li><a href="#the-columns-a-store-locator-needs">The columns a store locator needs</a></li><li><a href="#six-fixes-that-matter-most">Six fixes that matter most</a></li><li><a href="#save-it-the-right-way">Save it the right way</a></li><li><a href="#load-it-into-your-store-locator">Load it into your store locator</a></li><li><a href="#keep-it-current">Keep it current</a></li></ol></details>
+</div></header>
+<div class="blog-wrap"><div class="blog-inner">
+<div class="prose post-body">
+<p>A distributor or broker store list is almost ready for a store locator, but not quite. You need one row per store, with the chain name, a full street address, city, state, ZIP code and country in separate columns, and no duplicates, warehouses or closed stores. Clean those few things, save the file as CSV, and any store locator can read it. Below is how, with a <a href="/assets/blog/distributor-store-list-to-store-locator/store-list-template.csv">free template file</a> to copy your stores into.</p>
+<h2 id="what-you-probably-have">What you probably have</h2>
+<p>Store lists for a CPG brand come from a few places, and they rarely look alike:</p>
+<ul>
+<li><strong>Your distributor's report</strong> of which stores ordered your products.</li>
+<li><strong>Your broker's list of authorized stores,</strong> sometimes called a door list.</li>
+<li><strong>A retailer's list</strong> of the stores that will carry you, from your buyer.</li>
+<li><strong>Your own sheet,</strong> built up by hand over the years.</li>
+</ul>
+<p>Each one has its own columns, its own spelling of each chain, and its own gaps. Here's what to fix.</p>
+<h2 id="the-columns-a-store-locator-needs">The columns a store locator needs</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What goes in it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>store_name</td>
+<td>The name shoppers see</td>
+<td>Fernbrook Grocers #412</td>
+</tr>
+<tr>
+<td>retailer</td>
+<td>The chain. Same spelling every time</td>
+<td>Fernbrook Grocers</td>
+</tr>
+<tr>
+<td>address1</td>
+<td>Street address only</td>
+<td>1111 W 6th St</td>
+</tr>
+<tr>
+<td>address2</td>
+<td>Suite or unit, if any</td>
+<td>Suite 100</td>
+</tr>
+<tr>
+<td>city</td>
+<td>City</td>
+<td>Austin</td>
+</tr>
+<tr>
+<td>region</td>
+<td>State or province</td>
+<td>TX</td>
+</tr>
+<tr>
+<td>postal_code</td>
+<td>ZIP or postal code</td>
+<td>78703</td>
+</tr>
+<tr>
+<td>country</td>
+<td>Country</td>
+<td>US</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>Store phone, if you have it</td>
+<td>512-555-0142</td>
+</tr>
+</tbody>
+</table>
+<p>The template has these columns plus two our app uses: store_label (a short store number or area) and visible (Yes to show the store). Other apps call the columns by different names, but the same data goes in them.</p>
+<h2 id="six-fixes-that-matter-most">Six fixes that matter most</h2>
+<p><strong>1. Split the address.</strong> If the whole address sits in one cell ("1111 W 6th St, Austin, TX 78703"), split it into street, city, state and ZIP. In Excel or Google Sheets, Text to Columns on the commas gets you most of the way. Check the rows with a suite number by hand.</p>
+<p><strong>2. Keep the zeros in ZIP codes.</strong> Spreadsheets treat ZIP codes as numbers and drop the leading zero, so 07030 in New Jersey becomes 7030. That ZIP doesn't exist, and the store lands in the wrong place or nowhere. Format the ZIP column as text before you paste, and check any ZIP shorter than five digits.</p>
+<p><strong>3. One spelling per chain.</strong> "Hucks # 267" and "Huck's #267" are the same chain. Pick one name for the retailer column and keep each store's own number in the store name or label. This matters most if your locator sets products per chain: three spellings means three chains to set up.</p>
+<p><strong>4. Remove duplicates.</strong> Sort by address and ZIP code and look for repeats. Some reports list a store more than once. When we moved one brand's 1,528-row list, 106 rows were exact duplicates.</p>
+<p><strong>5. Take out what isn't a store.</strong> Distribution centers, warehouses, head offices and closed stores can show up in distributor reports. A shopper can't buy anything at a warehouse. If you're not sure, search the address.</p>
+<p><strong>6. Fill the blanks.</strong> An empty country or ZIP code is the most common reason a store won't land on a map. In that same 1,528-row list, the country was blank on 659 rows.</p>
+<h2 id="save-it-the-right-way">Save it the right way</h2>
+<ul>
+<li><strong>Save as CSV.</strong> In Excel, choose File &gt; Save As and pick "CSV UTF-8 (Comma delimited)". In Google Sheets, File &gt; Download &gt; Comma-separated values. In Numbers, File &gt; Export To &gt; CSV.</li>
+<li><strong>Upload 20 rows first.</strong> Check they land where they should on the map, then upload the rest.</li>
+<li><strong>Keep your clean copy.</strong> Next time the distributor sends a new list, you only need to compare and add the new stores.</li>
+</ul>
+<h2 id="load-it-into-your-store-locator">Load it into your store locator</h2>
+<p>Most store locator apps take a CSV upload. In ConvertCPG Store Locator, go to Upload stores and drop the file. We check every row before anything is saved and show you what we found: rows we'll skip and why, rows to double-check, and any columns we don't use. Then each store is placed on the map from its address. Stores in the US, Canada and Mexico need no coordinates.</p>
+<p>After that, set which products each retailer carries, so shoppers only see stores that stock what they want. We covered that in <a href="/blog/show-which-stores-carry-each-product/">how to show which stores carry each product</a>.</p>
+<h2 id="keep-it-current">Keep it current</h2>
+<p>Store lists go stale. Chains open and close stores, and they add and drop items. Ask for a fresh list every quarter, or when a chain changes what it carries, and update your locator the same week. Many apps, ours included, let you download your current stores, edit them, and upload the file again to update them in place.</p>
+<p><a href="/assets/blog/distributor-store-list-to-store-locator/store-list-template.csv">Download the free store list template (CSV)</a></p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=distributor-store-list-to-store-locator">See ConvertCPG Store Locator on the Shopify App Store</a></p>
+</div>
+<footer class="post-foot">
+<div class="author"><img src="/assets/conviction/img/biagio-portrait-480.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>Biagio Mendolia, founder of ConvertCPG</b><span>Ten years building Shopify stores for other brands. Founder of ConvertCPG, maker of ConvertCPG Store Locator. <a href="/about/">About Biagio →</a></span></div></div>
+<a class="docs-card" href="/apps/where-to-buy/"><div><b>Sell in stores? Show shoppers where to buy you.</b><span>ConvertCPG Store Locator: a Where to buy page and “Find it at” on your product pages. Free up to 25 stores.</span></div><span class="go">See the Store Locator →</span></a>
+</footer>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More on Store locators</h2><ul class="post-list"><li class="post-card"><div class="post-card__meta"><time datetime="2026-12-18">December 18, 2026</time><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div><h2><a href="/blog/cpg-where-to-buy-page-scan-2026/">We checked 771 small CPG Shopify stores for a where-to-buy page</a></h2><p>Original data from 771 small CPG Shopify stores: how many link to a where-to-buy page, where they put the link, what the page runs on, and how few mention it on product pages.</p></li><li class="post-card"><div class="post-card__meta"><time datetime="2026-12-15">December 15, 2026</time><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div><h2><a href="/blog/show-which-stores-carry-each-product/">How to show which stores carry each product</a></h2><p>Most CPG brands aren&#x27;t in every store with every product. Three ways to show shoppers which stores carry the one they want, and how much work each takes.</p></li><li class="post-card"><div class="post-card__meta"><time datetime="2026-12-11">December 11, 2026</time><a class="tag" href="/blog/topics/store-locators/">Store locators</a></div><h2><a href="/blog/where-to-buy-page-shopify/">How to add a Where to buy page to your Shopify store</a></h2><p>Three ways to add a Where to buy page to a Shopify store: a simple page, a Google My Maps embed, or a store locator app. What each is good for, step by step.</p></li></ul></section>
+</div></div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="site-footer__top">
+<div><div class="site-footer__brand">ConvertCPG<span class="site-footer__partner">Shopify Partner</span></div><div>Shopify apps and themes for CPG brands.</div></div>
+<div class="site-footer__links">
+<a href="/apps/where-to-buy/">Store Locator</a>
+<a href="/apps/where-to-buy/docs/">Store Locator docs</a>
+<a href="/apps/where-to-buy/whats-new/">What's new</a>
+<a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=store-locator&amp;utm_content=blog-distributor-store-list-to-store-locator">Store Locator on the App Store</a>
+<a href="/conviction/">Conviction theme</a>
+<a href="/services/">Setup and CRO Services</a>
+<a href="/blog/">Blog</a>
+<a href="/about/">About</a>
+<a href="/#help">Contact</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/#cookies" data-cookie-choice>Cookie choices</a>
+</div>
+</div>
+<div class="site-footer__bottom"><span>© 2026 The Mendolia Group Corp, d/b/a ConvertCPG. All rights reserved.</span><a href="mailto:support@convertcpg.com">support@convertcpg.com</a></div>
+</footer>
+<script src="/assets/conviction.js" defer></script>
+</body>
+</html>
