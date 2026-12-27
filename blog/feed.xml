@@ -616,7 +616,7 @@
 <h2 id="1-35-show-no-reviews-on-the-product-page">1. 35% show no reviews on the product page</h2>
 <p>Raw-only: 35%. Pool: 60%. All 752 pages: 45% (340 of 752). "Reviews present" means the widget markup is on the page, not that it holds reviews, so the real gap is larger.</p>
 <p>The shopper's first question is whether it is any good. No stars, no answer. Spiegel Research Center found a product with five reviews had a 270% higher purchase likelihood than one with none, and most of the gain came from the first five. Grade B: a large observational dataset, one research group.</p>
-<p>The fix: a star summary with a count by the title, full reviews lower down. If you already pay for a review app, check the widget block is actually in your product template. 25 stores (3% of 752) had a review app installed and nothing on the page.</p>
+<p>The fix: a star summary with a count by the title, full reviews lower down. If you already pay for a review app, check the widget block is actually in your product template.</p>
 <h2 id="2-62-show-no-sticky-add-to-cart-an-upper-bound">2. 62% show no sticky add to cart (an upper bound)</h2>
 <p>Raw-only: 62%. Pool: 90%. Our lowest-confidence signal: we matched class and setting names like sticky-add-to-cart, so a theme that names it differently was missed. Treat 62% as a ceiling.</p>
 <p>The shopper scrolls down to read the ingredients and the buy button is gone. The evidence for sticky bars is grade B. One agency test on a supplement brand saw +7.9% orders on desktop and +5.2% on mobile when the bar opened an add-to-cart drawer in place. The same client's mobile bar that only scrolled back to the top did nothing. Vendor ranges like "5 to 12%" trace to no study.</p>

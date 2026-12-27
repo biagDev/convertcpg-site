@@ -23,7 +23,7 @@ Raw-only: 35%. Pool: 60%. All 752 pages: 45% (340 of 752). "Reviews present" mea
 
 The shopper's first question is whether it is any good. No stars, no answer. Spiegel Research Center found a product with five reviews had a 270% higher purchase likelihood than one with none, and most of the gain came from the first five. Grade B: a large observational dataset, one research group.
 
-The fix: a star summary with a count by the title, full reviews lower down. If you already pay for a review app, check the widget block is actually in your product template. 25 stores (3% of 752) had a review app installed and nothing on the page.
+The fix: a star summary with a count by the title, full reviews lower down. If you already pay for a review app, check the widget block is actually in your product template.
 
 ## 2. 62% show no sticky add to cart (an upper bound)
 
