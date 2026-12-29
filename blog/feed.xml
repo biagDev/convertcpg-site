@@ -6,7 +6,68 @@
 <atom:link href="https://convertcpg.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Store locators and Shopify conversion for CPG brands: where to buy pages, product pages and teardowns, from Biagio Mendolia.</description>
 <language>en</language>
-<lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
+<item>
+<title>You just got into a new retailer. Update your site in a day</title>
+<link>https://convertcpg.com/blog/new-retailer-website-checklist/</link>
+<guid isPermaLink="true">https://convertcpg.com/blog/new-retailer-website-checklist/</guid>
+<pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+<dc:creator>Biagio Mendolia</dc:creator>
+<category>Store locators</category>
+<category>retail launch</category>
+<category>where to buy</category>
+<category>store locator</category>
+<category>cpg</category>
+<category>shopify</category>
+<description>A one-day checklist for CPG brands that just landed a new retailer: when to announce, what to add to your store finder and product pages, and what to skip.</description>
+<content:encoded><![CDATA[<p>When you land a new retailer, update your site the day your product is actually on shelves, not the day you sign. Add the chain's stores to your store finder, mark which products they carry, put the retailer on your product pages, and tell your customers with a link to find the nearest store. Everything below fits in a day once you have the store list.</p>
+<h2 id="before-you-touch-the-site-get-three-answers">Before you touch the site: get three answers</h2>
+<p>Ask your buyer or broker:</p>
+<ol>
+<li><strong>Which stores, exactly?</strong> A new chain rarely means every store. Get the list of stores that will carry you, with addresses.</li>
+<li><strong>Which products?</strong> Often a chain starts with two or three items, not your whole line.</li>
+<li><strong>When will it be on the shelf?</strong> Product moves from the retailer's warehouse to stores over days or weeks. Ask when most stores will have it.</li>
+</ol>
+<p>Announcing before shelves are stocked sends people to empty shelves. That's the one mistake to avoid.</p>
+<h2 id="the-one-day-checklist">The one-day checklist</h2>
+<h3 id="morning-the-store-finder">Morning: the store finder</h3>
+<ul>
+<li><strong>Add the stores.</strong> Clean the list first: one row per store, chain name spelled the same every time, full address, ZIP codes with their leading zeros. Our guide to <a href="https://convertcpg.com/blog/distributor-store-list-to-store-locator/">turning a store list into a store locator</a> covers it, with a template.</li>
+<li><strong>Set the products.</strong> Mark which of your products this chain carries, so shoppers only see its stores for those products. See <a href="https://convertcpg.com/blog/show-which-stores-carry-each-product/">how to show which stores carry each product</a>.</li>
+<li><strong>Search it yourself.</strong> Try three ZIP codes near the new stores, on your phone. Make sure the stores show up and the pins are in the right places.</li>
+</ul>
+<h3 id="midday-the-product-pages">Midday: the product pages</h3>
+<ul>
+<li><strong>Add the retailer to "where to buy" on each product it carries.</strong> If your store finder has a product page block, that's automatic once the products are set. If not, add a line under the buy button: "Now at [Retailer]. Find a store."</li>
+<li><strong>Add the retailer's logo</strong> if your block shows logos. Use the version the retailer gives vendors.</li>
+<li><strong>Check online options.</strong> If the retailer sells your product on its own website or delivery app, link to it. Some shoppers want it delivered today.</li>
+</ul>
+<h3 id="afternoon-tell-people">Afternoon: tell people</h3>
+<ul>
+<li><strong>Email your list.</strong> One short email: "Now at [Retailer]", which products, and a button to find the nearest store. If your email tool knows where subscribers are, send it to the states where the new stores are first.</li>
+<li><strong>Post it.</strong> A photo of your product on the shelf beats a logo graphic. Ask your team or a friend near a store for one.</li>
+<li><strong>Update your homepage.</strong> A one-line banner for a few weeks: "Now at [Retailer]. Find a store near you."</li>
+<li><strong>Add a QR code to anything in the store,</strong> like a shelf tag or a demo table sign, if the retailer allows it. Point it at your Where to buy page, not your homepage.</li>
+</ul>
+<h3 id="end-of-day-tell-the-retailer">End of day: tell the retailer</h3>
+<ul>
+<li><strong>Send your buyer the links:</strong> your Where to buy page and your launch post or email. Retailers want brands that send shoppers into their stores.</li>
+</ul>
+<h2 id="what-to-skip">What to skip</h2>
+<ul>
+<li><strong>A separate landing page for every retailer.</strong> One good Where to buy page, linked from every product page, does the job. Retailer pages are worth it later, for a big launch with paid ads behind it.</li>
+<li><strong>Ads before shelves are full.</strong> Wait until most stores have the product.</li>
+<li><strong>Every store at once if the list is messy.</strong> Launch with the stores you're sure of. Add the rest as you confirm them.</li>
+</ul>
+<h2 id="a-week-later">A week later</h2>
+<ul>
+<li><strong>Search again</strong> in a few new markets. Ask a rep or a customer to confirm one or two stores have it on the shelf.</li>
+<li><strong>Check your store finder's searches,</strong> if it shows you what people search for. A cluster of searches with no nearby stores is a sign of where to sell next.</li>
+<li><strong>Remove stores that didn't get the product.</strong> It happens. A stale listing costs more trust than a missing one.</li>
+</ul>
+<p>If you don't have a store finder yet, start with <a href="https://convertcpg.com/blog/where-to-buy-page-shopify/">how to add a Where to buy page to Shopify</a>.</p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=new-retailer-website-checklist">See ConvertCPG Store Locator on the Shopify App Store</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Store locator without a Google Maps key: what the key costs and how to skip it</title>
 <link>https://convertcpg.com/blog/store-locator-without-google-maps-key/</link>
