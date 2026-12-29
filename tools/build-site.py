@@ -945,3 +945,5 @@ if __name__ == "__main__":
         print("Refreshed", path)
     import site_pages
     site_pages.build(HOME_CSS, write)
+    import check_page
+    check_page.build(write)
