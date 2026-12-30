@@ -6,7 +6,130 @@
 <atom:link href="https://convertcpg.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Store locators and Shopify conversion for CPG brands: where to buy pages, product pages and teardowns, from Biagio Mendolia.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0000</lastBuildDate>
+<item>
+<title>A Storemapper alternative for brands sold in retail stores</title>
+<link>https://convertcpg.com/blog/storemapper-alternative/</link>
+<guid isPermaLink="true">https://convertcpg.com/blog/storemapper-alternative/</guid>
+<pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+<dc:creator>Biagio Mendolia</dc:creator>
+<category>Store locators</category>
+<category>store locator</category>
+<category>storemapper</category>
+<category>where to buy</category>
+<category>shopify apps</category>
+<category>cpg</category>
+<description>Storemapper vs ConvertCPG Store Locator for CPG brands on Shopify: cost by store count, map keys, products per store, and how to switch without losing a day.</description>
+<content:encoded><![CDATA[<p>If you're a Shopify brand sold through retail chains, ConvertCPG Store Locator is a Storemapper alternative that costs less at every store count, needs no map key, and lets you pick products once per chain instead of store by store. If you need Google Business Profile or Google Drive sync, an analytics suite, several team logins, or a locator on a site outside Shopify, stay on Storemapper.</p>
+<p>Full disclosure: we make ConvertCPG Store Locator. Storemapper has been on the Shopify App Store since 2013 and has a 4.9 rating from 98 reviews. Every Storemapper fact here was last checked on its App Store listing, website and help center on December 27, 2026. Prices change, so check theirs before you decide.</p>
+<h2 id="the-short-version">The short version</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Storemapper</th>
+<th>ConvertCPG Store Locator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On the Shopify App Store since</td>
+<td>February 2013, 4.9 from 98 reviews</td>
+<td>December 2026, 5.0 from 1 review (a brand we work with)</td>
+</tr>
+<tr>
+<td>Free plan</td>
+<td>1 location</td>
+<td>25 stores</td>
+</tr>
+<tr>
+<td>100 stores</td>
+<td>$24.99 a month (Micro)</td>
+<td>$9.99 a month (Starter, up to 250)</td>
+</tr>
+<tr>
+<td>1,000 stores</td>
+<td>$49.99 a month (Pro)</td>
+<td>$19.99 a month (Growth, up to 2,500)</td>
+</tr>
+<tr>
+<td>10,000 stores</td>
+<td>$69.99 a month (Premium)</td>
+<td>$39.99 a month (Scale)</td>
+</tr>
+<tr>
+<td>Map key</td>
+<td>Free during the 7-day trial. After that, your own Google key, or Mapbox</td>
+<td>None needed</td>
+</tr>
+<tr>
+<td>Which stores carry which product</td>
+<td>Products synced from Shopify, then turned on store by store, by hand. On Premium, per the listing</td>
+<td>Pick products once per retailer. Every store of that retailer follows. All plans</td>
+</tr>
+<tr>
+<td>On product pages</td>
+<td>Not found</td>
+<td>"Find it at" block, all plans</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Analytics suite on Premium</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Google Drive and Google Business Profile sync</td>
+<td>Yes. Drive sync on Premium and up, Business Profile sync on some plans</td>
+<td>No. Upload a spreadsheet instead</td>
+</tr>
+<tr>
+<td>Team logins</td>
+<td>5 users on Premium</td>
+<td>Through your Shopify staff accounts</td>
+</tr>
+<tr>
+<td>Works outside Shopify</td>
+<td>Yes</td>
+<td>No, Shopify only</td>
+</tr>
+<tr>
+<td>Places stores on the map from the address</td>
+<td>Through your map provider</td>
+<td>US, Canada and Mexico. Elsewhere you enter coordinates</td>
+</tr>
+</tbody>
+</table>
+<p>Prices are from Storemapper's Shopify App Store listing. Its own website shows two different prices for the Pro plan ($49.99 on the plan cards, $39.99 in the comparison table), so we used the listing.</p>
+<h2 id="where-storemapper-is-the-better-choice">Where Storemapper is the better choice</h2>
+<ul>
+<li><strong>Your stores live in Google.</strong> Storemapper can import locations from Google Business Profile and sync from Google Drive. If that's where your list is kept, that's real time saved.</li>
+<li><strong>You want visitor analytics</strong> to see where people search. That's on its Premium plan. We don't have it.</li>
+<li><strong>Several people manage the locator</strong> outside Shopify. Premium includes 5 users.</li>
+<li><strong>Your site isn't on Shopify,</strong> or many of your stores are outside North America.</li>
+<li><strong>You want a long track record.</strong> More than thirteen years on the App Store counts. We launched December 1, 2026.</li>
+</ul>
+<h2 id="where-convertcpg-store-locator-fits-better">Where ConvertCPG Store Locator fits better</h2>
+<p><strong>You pay by store count, and you have a lot of stores.</strong> At 1,000 stores, Storemapper's Pro plan is $49.99 a month. Our Growth plan is $19.99 and holds 2,500. The gap holds at every size.</p>
+<p><strong>You don't want a map account.</strong> Storemapper's help center answers "Do I need a Google Maps API key?" with "Yes, a manual setup is required", and Google's setup includes turning on billing. Mapbox is its option without Google billing. Ours has the map and address lookup built in.</p>
+<p><strong>Your products aren't in every store.</strong> Storemapper's help center describes its product feature like this: once products are imported from Shopify, "you will however need to go into the particular store in which you want that product to show and enable this product", and notes "this is currently a manual process (there is no option on the CSV just yet...)". For a brand in hundreds of chain stores, store by store is a lot of clicking. With us, you tick what each retailer carries once.</p>
+<p><strong>You want the answer on the product page.</strong> "Find it at" lists the retailers that carry that exact product, with a button to find a store nearby. We didn't find a product page block in Storemapper's listing or docs.</p>
+<h2 id="how-to-switch">How to switch</h2>
+<ol>
+<li><strong>Download your stores from Storemapper.</strong> Its bulk uploader has a "Download CSV" button.</li>
+<li><strong>Check the address columns.</strong> If the whole address is in one column, split it into street, city, state and ZIP code. Our importer needs them separate.</li>
+<li><strong>Take out stores you've hidden.</strong> Storemapper has its own "Hide store" field, which our importer doesn't read. Delete those rows, or add a visible column with No.</li>
+<li><strong>Add a retailer column</strong> with the chain name for each store, spelled the same way every time. That's what lets you set products once per chain.</li>
+<li><strong>Install ConvertCPG Store Locator and upload the file.</strong> We check every row and show you what we found before anything is saved. Columns we don't use are listed, then skipped.</li>
+<li><strong>Tick which products each retailer sells</strong> on the Products page.</li>
+<li><strong>Put the new store finder on the page your Storemapper embed lives on.</strong> Keep the same web address, so your menu links and search results keep working. Check a few ZIP codes against the old map, then remove the old embed code from the page.</li>
+<li><strong>Cancel Storemapper</strong> once you're happy.</li>
+</ol>
+<p>Our <a href="https://convertcpg.com/apps/where-to-buy/docs/">docs</a> cover the upload file column by column, and <a href="https://convertcpg.com/blog/where-to-buy-page-shopify/">how to add a Where to buy page</a> walks through the page itself. If you'd rather not do the cleanup, <a href="https://convertcpg.com/#help">send us your export</a> and we'll move it for you.</p>
+<h2 id="which-one-should-you-pick">Which one should you pick?</h2>
+<p>Pick Storemapper if Google Business Profile or Drive sync, visitor analytics, several team logins, or a site outside Shopify matter to you.</p>
+<p>Pick ConvertCPG Store Locator if you're a Shopify brand sold through retail chains, your products differ by chain, and you'd rather not manage a map key. It's <a href="https://convertcpg.com/apps/where-to-buy/#pricing">free up to 25 stores</a>, so you can load your own stores before you pay.</p>
+<p><a href="https://apps.shopify.com/convertcpg-where-to-buy?utm_source=convertcpg.com&amp;utm_medium=blog&amp;utm_campaign=storemapper-alternative">See ConvertCPG Store Locator on the Shopify App Store</a></p>]]></content:encoded>
+</item>
 <item>
 <title>You just got into a new retailer. Update your site in a day</title>
 <link>https://convertcpg.com/blog/new-retailer-website-checklist/</link>
